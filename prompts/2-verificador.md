@@ -12,7 +12,7 @@ Agrega a la sesión el repositorio `AndresRenRo/moneta-carruseles` (acceso de le
 
 ## PASO 1 — Toma las piezas
 
-En la base de Notion de piezas (https://app.notion.com/p/c8bf8ddad8374117bd28acf6ccbfa322), busca las filas con Estado = «Por verificar». Si no hay ninguna, termina y dilo. De cada una, toma la ficha JSON que está en el cuerpo de la página, bajo «Ficha», y guárdala en `/home/claude/moneta-carruseles/fichas/AAAA-MM-DD/<id>.json`.
+En la base de Notion de piezas (https://app.notion.com/p/c8bf8ddad8374117bd28acf6ccbfa322), busca las filas con Estado = «Por verificar». Si no hay ninguna, termina y dilo. De cada una, toma la ficha JSON que está en el cuerpo de la página, bajo «Ficha», y guárdala en `/home/claude/moneta-carruseles/fichas/AAAA-MM-DD/<id>.json`. Si una fila no trae ficha JSON (piezas viejas, de antes de este flujo), no la verifiques: déjala como está y menciónala en el resumen.
 
 ## PASO 2 — Verifica cada pieza
 
