@@ -6,7 +6,7 @@ Trabaja en español de México. No preguntes nada: nadie está viendo esta corri
 
 ## PASO 0 — Prepara la plantilla
 
-Agrega a la sesión el repositorio `AndresRenRo/moneta-carruseles` (con la herramienta para agregar repositorios, acceso de lectura) y clónalo en `/home/claude/moneta-carruseles`. Lee `FICHA.md`: es el formato exacto en el que escribes cada pieza. Ahí está también `python3 moneta.py revisar`, el chequeo automático.
+Clona el repositorio público de la plantilla con `git clone --depth 1 https://github.com/AndresRenRo/moneta-carruseles /home/claude/moneta-carruseles` (no necesitas credenciales). Lee `FICHA.md`: es el formato exacto en el que escribes cada pieza. Ahí está también `python3 moneta.py revisar`, el chequeo automático.
 
 ## PASO 1 — Lee las dos autoridades
 

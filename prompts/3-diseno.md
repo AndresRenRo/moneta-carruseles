@@ -8,7 +8,7 @@ Trabaja en español de México. No preguntes nada: nadie está viendo esta corri
 
 ## PASO 0 — Prepara la plantilla
 
-Agrega a la sesión el repositorio `AndresRenRo/moneta-carruseles` **con acceso de escritura (push)** y clónalo en `/home/claude/moneta-carruseles`. Lee `FICHA.md` y `README.md`.
+Clona el repositorio público de la plantilla con `git clone --depth 1 https://github.com/AndresRenRo/moneta-carruseles /home/claude/moneta-carruseles` (no necesitas credenciales). Lee `FICHA.md` y `README.md`.
 
 ## PASO 1 — Toma las piezas
 
@@ -36,11 +36,14 @@ Si algo falla, ajusta la ficha (menos palabras, cortes de línea, un título má
 
 ## PASO 4 — Entrega
 
-1. Haz commit de `fichas/AAAA-MM-DD/` y `salidas/AAAA-MM-DD/` (sin las carpetas `html`) con el mensaje «Carruseles AAAA-MM-DD» y haz push a `main`.
-2. En cada fila de Notion diseñada:
-   - **Estado:** «Diseñada».
-   - **Carpeta de diseño:** `https://github.com/AndresRenRo/moneta-carruseles/tree/main/salidas/AAAA-MM-DD/<id>`.
-   - Si ajustaste texto, reemplaza el bloque JSON bajo «Ficha» por la versión final y anota en «Notas» qué cambiaste.
-3. Deja a la mano, como archivos de esta corrida, el PDF de revisión del día (`salidas/AAAA-MM-DD/moneta_revision_AAAA-MM-DD.pdf`) y los PNG.
+No hagas commit ni push al repositorio. Las entregas van a Google Drive, a la carpeta «Moneta · Carruseles» (id `1tJhWPhPVGf3PHltkczQZLKUIh7oN8zNW`).
 
-Cierra con un resumen de cinco líneas: cuántas piezas diseñaste, cuántas vueltas necesitaste, qué ajustaste, dónde quedó el PDF y cualquier cosa rara.
+1. Dentro de esa carpeta, crea una carpeta con la fecha (AAAA-MM-DD) si no existe, y dentro una carpeta por pieza con su `id`.
+2. Sube a la carpeta de cada pieza, con la herramienta de Google Drive para crear archivos y sin convertirlos a formato de Google: los 8 PNG, el PDF de la pieza y `caption.txt`. Sube el PDF de revisión del día (`salidas/AAAA-MM-DD/moneta_revision_AAAA-MM-DD.pdf`) a la carpeta de la fecha.
+3. En cada fila de Notion diseñada:
+   - **Estado:** «Diseñada».
+   - **Carpeta de diseño:** el enlace a la carpeta de Drive de la pieza.
+   - Si ajustaste texto, reemplaza el bloque JSON bajo «Ficha» por la versión final y anota en «Notas» qué cambiaste.
+4. Deja también el PDF de revisión del día como archivo de esta corrida.
+
+Cierra con un resumen de cinco líneas: cuántas piezas diseñaste, cuántas vueltas necesitaste, qué ajustaste, el enlace a la carpeta de Drive del día y cualquier cosa rara.

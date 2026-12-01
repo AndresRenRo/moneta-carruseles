@@ -8,7 +8,7 @@ No confíes en lo que escribió el agente de info. No lo leas como «probablemen
 
 ## PASO 0 — Prepara la plantilla
 
-Agrega a la sesión el repositorio `AndresRenRo/moneta-carruseles` (acceso de lectura) y clónalo en `/home/claude/moneta-carruseles`. Lee `FICHA.md`.
+Clona el repositorio público de la plantilla con `git clone --depth 1 https://github.com/AndresRenRo/moneta-carruseles /home/claude/moneta-carruseles` (no necesitas credenciales). Lee `FICHA.md`.
 
 ## PASO 1 — Toma las piezas
 

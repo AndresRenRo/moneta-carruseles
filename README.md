@@ -10,7 +10,7 @@ Tres agentes corren solos de lunes a viernes, hora de Ciudad de México. Se pasa
 |---|---|---|---|
 | 5:15 | Info (`prompts/1-info.md`) | Noticias de 24 a 72 horas e inventario | Piezas en «Por verificar», con su ficha JSON |
 | 6:20 | Verificador (`prompts/2-verificador.md`) | «Por verificar» | «Verificada», «Corregida» o «Rechazada», con su nota |
-| 7:25 | Diseño (`prompts/3-diseno.md`) | «Verificada» y «Corregida» | PNG y PDF en `salidas/`, pieza en «Diseñada» |
+| 7:25 | Diseño (`prompts/3-diseno.md`) | «Verificada» y «Corregida» | PNG y PDF en Google Drive («Moneta · Carruseles»), pieza en «Diseñada» |
 
 Andrés revisa el PDF antes de publicar y cambia la pieza a «Publicada».
 
