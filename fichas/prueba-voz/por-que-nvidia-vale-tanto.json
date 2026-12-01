@@ -1,0 +1,80 @@
+{
+  "id": "por-que-nvidia-vale-tanto",
+  "fecha": "2026-12-01",
+  "seccion": "Big players",
+  "personaje": "ganzulfo",
+  "slides": [
+    {
+      "tipo": "portada",
+      "titulo": "¿Por qué NVIDIA vale tanto?",
+      "pista": "Spoiler: ya casi no vive de los gamers.",
+      "nota": "síguele la pista."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "Lo que vale",
+      "cifra": "5",
+      "titulo": "billones de dólares llegó a valer el 29 de octubre de 2025.",
+      "cuerpo": "La primera empresa del mundo en llegar ahí. Un billón es un millón de millones. Sí, de dólares."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "Lo que vende",
+      "cifra": "215,900",
+      "titulo": "millones de dólares vendió en un solo año.",
+      "cuerpo": "65 % más que el año anterior. Su año fiscal 2026 cerró el 25 de enero de 2026."
+    },
+    {
+      "tipo": "cuenta",
+      "etiqueta": "De dónde sale",
+      "titulo": "De cada 100 dólares que vende NVIDIA:",
+      "filas": [
+        [
+          "Centros de datos",
+          "$89.70"
+        ],
+        [
+          "Videojuegos",
+          "$7.40"
+        ],
+        [
+          "Todo lo demás",
+          "$2.90"
+        ]
+      ],
+      "nota": "los gamers ya son lo de menos.",
+      "fuente": "Cálculo propio con su reporte del año fiscal 2026."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "Lo que le queda",
+      "cifra": "71 %",
+      "titulo": "de lo que vende se le queda después de fabricar.",
+      "cuerpo": "Margen bruto. Por eso todo el mundo quiere ser NVIDIA y casi nadie puede."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "Lo que gana",
+      "cifra": "120,100",
+      "titulo": "millones de dólares de ganancia neta en el año.",
+      "cuerpo": "Más de la mitad de todo lo que vendió, ya pagado todo."
+    },
+    {
+      "tipo": "leccion",
+      "etiqueta": "Saca la cuenta",
+      "titulo": "A ese precio, comprarla costaría [[42 años de sus ganancias.]]",
+      "cuerpo": "El mercado apuesta a que la IA apenas empieza. Si tiene razón, sale barata. Si se enfría, no tanto."
+    },
+    {
+      "tipo": "cierre",
+      "titulo": "Sigue a los grandes con nosotros.",
+      "cuerpo": "Cómo se mueven los gigantes, con sus números."
+    }
+  ],
+  "caption": "¿Por qué NVIDIA vale tanto? Porque ya casi no vive de los gamers.\n\nEl 29 de octubre de 2025 fue la primera empresa del mundo en valer 5 billones de dólares. En su año fiscal 2026 vendió 215,900 millones, 65 % más que el año anterior, y casi 90 de cada 100 dólares salieron de centros de datos: los chips con los que se entrena la IA. Le queda 71 % de margen bruto y ganó 120,100 millones.\n\nSaca la cuenta: a 5 billones, comprarla entera costaría unos 42 años de sus ganancias. El mercado apuesta a que la IA apenas empieza.\n\n¿Qué gigante quieres que abramos después? Te leemos en los comentarios.\n\nNada de lo que publica Moneta es recomendación de inversión.",
+  "fuentes": [
+    "NVIDIA, «NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2026», 25 de febrero de 2026: https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx",
+    "Al Jazeera, «Chipmaker Nvidia hits $5 trillion valuation», 29 de octubre de 2025: https://www.aljazeera.com/economy/2025/10/29/chipmaker-nvidia-hits-5-trillion-valuation",
+    "Cálculo propio: 193.7 / 215.9 = 89.7 %; 16.0 / 215.9 = 7.4 %; 5,000,000 / 120,100 = 41.6 años."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "solopreneurs-con-ia",
+  "fecha": "2026-12-01",
+  "seccion": "Para tu negocio",
+  "personaje": "vulpes",
+  "slides": [
+    {
+      "tipo": "portada",
+      "titulo": "¿Negocios de una sola persona con IA? ¿Son reales?",
+      "pista": "Unos sí. La mayoría son anuncios de cursos.",
+      "nota": "enséñame los números."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "El sueño que te venden",
+      "titulo": "«Facturo millones yo solo, con IA, desde la playa.»",
+      "cuerpo": "Lo has visto mil veces. Casi nunca viene con un reporte, una venta o un comprador que lo confirme."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "El caso que sí existe",
+      "cifra": "80",
+      "titulo": "millones de dólares pagó Wix por Base44, en efectivo, en junio de 2025.",
+      "cuerpo": "Un programador israelí, Maor Shlomo, la había lanzado seis meses antes. Sin inversionistas."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "Lo que ganaba",
+      "cifra": "189,000",
+      "titulo": "dólares de utilidad en mayo de 2025, según su fundador.",
+      "cuerpo": "Con 250,000 usuarios. Un mes antes de venderla."
+    },
+    {
+      "tipo": "cuenta",
+      "etiqueta": "La letra chica",
+      "titulo": "¿Era de una sola persona?",
+      "filas": [
+        [
+          "Dueño",
+          "1"
+        ],
+        [
+          "Empleados al vender",
+          "8"
+        ],
+        [
+          "Bono para ellos",
+          "25 millones de dólares"
+        ]
+      ],
+      "nota": "solo, solo, no tanto.",
+      "fuente": "TechCrunch, 18 de junio de 2025."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Lo que sí es cierto",
+      "titulo": "La IA hace que un equipo chiquito rinda como uno grande.",
+      "cuerpo": "Un dueño y ocho personas armaron en seis meses algo que Wix pagó en 80 millones. El «yo solo desde la playa» lo siguen enseñando los que venden cursos."
+    },
+    {
+      "tipo": "leccion",
+      "etiqueta": "Lo que te llevas",
+      "titulo": "Si alguien presume millones él solo, [[pídele los números.]]",
+      "cuerpo": "Ventas, clientes, quién le compró. Si no los enseña, su negocio es el curso."
+    },
+    {
+      "tipo": "cierre",
+      "titulo": "¿Conoces a uno de verdad?",
+      "cuerpo": "Etiquétalo en los comentarios. Le sacamos la cuenta a su modelo de negocio."
+    }
+  ],
+  "caption": "¿Negocios de una sola persona con IA? Existen, pero casi nunca como te los venden.\n\nEl caso que sí aguanta números: Base44. Maor Shlomo la lanzó sin inversionistas y seis meses después, en junio de 2025, Wix la compró por 80 millones de dólares en efectivo. En mayo había tenido 189,000 dólares de utilidad, según el propio fundador, con 250,000 usuarios. La letra chica: no era tan de una sola persona. Al vender tenía ocho empleados, que se repartieron un bono de 25 millones.\n\nLo que sí es cierto: la IA hace que un equipo chiquito rinda como uno grande. Lo de «facturo millones yo solo desde la playa» casi siempre termina en un curso.\n\n¿Conoces a un solopreneur con IA de verdad? Etiquétalo en los comentarios. Si sus números aguantan, le hacemos su carrusel.",
+  "fuentes": [
+    "TechCrunch, «6-month-old, solo-owned vibe coder Base44 sells to Wix for $80M cash», 18 de junio de 2025: https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash"
+  ]
+}

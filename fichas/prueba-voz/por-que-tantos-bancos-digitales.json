@@ -1,0 +1,74 @@
+{
+  "id": "por-que-tantos-bancos-digitales",
+  "fecha": "2026-12-01",
+  "seccion": "Big players",
+  "personaje": "ganzulfo",
+  "slides": [
+    {
+      "tipo": "portada",
+      "titulo": "¿Por qué de repente todos quieren ser banco?",
+      "pista": "Nu, Revolut, Plata y la fila que viene atrás.",
+      "nota": "huele a nómina."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "Nu México",
+      "cifra": "15",
+      "titulo": "millones de clientes en México, a abril de 2026.",
+      "cuerpo": "Cerca de 15 % de los adultos del país. En julio de 2026 recibió permiso para operar como banco."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "La fila",
+      "titulo": "Plata, Revolut, Openbank, Hey Banco y bineo ya son bancos.",
+      "cuerpo": "Mercado Pago, Finsus y Konfío están pidiendo la licencia."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "El hueco",
+      "cifra": "76.5 %",
+      "titulo": "de los mexicanos de 18 a 70 años tenía al menos un producto financiero en 2024.",
+      "cuerpo": "En 2021 era 67.8 %. Casi nueve puntos en tres años."
+    },
+    {
+      "tipo": "cuenta",
+      "etiqueta": "Saca la cuenta",
+      "titulo": "Usan la app del banco (de los que tienen cuenta):",
+      "filas": [
+        [
+          "2021",
+          "54.3 %"
+        ],
+        [
+          "2024",
+          "69.1 %"
+        ]
+      ],
+      "nota": "el banco ya vive en tu celular.",
+      "fuente": "INEGI, ENIF 2024, publicada el 13 de marzo de 2025."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "¿Para qué la licencia?",
+      "titulo": "Con licencia pueden guardar tu sueldo y tus ahorros.",
+      "cuerpo": "Plata solo podía darte una tarjeta de crédito. Como banco ya puede abrirte una cuenta que paga intereses."
+    },
+    {
+      "tipo": "leccion",
+      "etiqueta": "Lo que te llevas",
+      "titulo": "La pelea es [[por tu nómina.]]",
+      "cuerpo": "Quien recibe tu sueldo te vende todo lo demás: tarjeta, crédito, inversión. Por eso todos quieren ser banco."
+    },
+    {
+      "tipo": "cierre",
+      "titulo": "Sigue a los grandes con nosotros.",
+      "cuerpo": "Cómo se mueven los gigantes, con sus números."
+    }
+  ],
+  "caption": "¿Por qué de repente todos quieren ser banco? Porque la pelea es por tu nómina.\n\nNu ya pasa de 15 millones de clientes en México (abril de 2026) y en julio de 2026 recibió permiso para operar como banco. Plata, Revolut, Openbank, Hey Banco y bineo ya lo son, y Mercado Pago, Finsus y Konfío están en la fila.\n\nEl mercado estaba ahí: según el INEGI, 76.5 % de los mexicanos de 18 a 70 años tenía al menos un producto financiero en 2024, contra 67.8 % en 2021, y entre los que tienen cuenta, 69.1 % ya usa la app del banco.\n\nCon licencia pueden guardar tu sueldo y tus ahorros. Y quien recibe tu sueldo te vende todo lo demás.\n\n¿En qué banco digital estás tú? Cuéntanos en los comentarios.\n\nNada de lo que publica Moneta es recomendación de inversión.",
+  "fuentes": [
+    "El Cronista, «Nu ya es banco en México y consolida su imperio digital con 15 millones de clientes», 10 de julio de 2026: https://www.cronista.com/mexico/finanzas-economia/nu-ya-es-banco-en-mexico-y-consolida-su-imperio-digital-con-15-millones-de-clientes/",
+    "Expansión, «Plata es el quinto neobanco en México», 19 de febrero de 2026: https://expansion.mx/economia/2026/02/19/plata-es-quinto-neobanco-en-mexico",
+    "INEGI, Encuesta Nacional de Inclusión Financiera 2024, comunicado del 13 de marzo de 2025: https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/enif/ENIF2024_CP.pdf"
+  ]
+}

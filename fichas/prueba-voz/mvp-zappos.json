@@ -1,0 +1,78 @@
+{
+  "id": "mvp-zappos",
+  "fecha": "2026-12-01",
+  "seccion": "Para tu negocio",
+  "personaje": "ganzulfo",
+  "slides": [
+    {
+      "tipo": "portada",
+      "titulo": "Zappos empezó con fotos de zapatos ajenos.",
+      "pista": "Y Amazon la acabó comprando por 1,200 millones de dólares.",
+      "nota": "así se valida."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "¿MVP? ¿Qué es eso?",
+      "titulo": "Lo más chiquito que te dice si alguien va a pagar.",
+      "cuerpo": "Producto mínimo viable. Antes de rentar bodega, contratar gente o programar seis meses."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "1999",
+      "titulo": "Nick Swinmurn quería vender zapatos por internet.",
+      "cuerpo": "Nadie sabía si la gente iba a comprar zapatos sin probárselos. Él tampoco."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "El truco",
+      "titulo": "Fue a una zapatería y les propuso un trato.",
+      "cuerpo": "«Les tomo fotos, las subo, y si alguien las compra, se las pago a precio completo.» Le dijeron que sí."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Cero bodega",
+      "titulo": "No tenía ni un par propio.",
+      "cuerpo": "Llegaba un pedido, iba a la tienda, compraba el par y lo mandaba. Sin margen. Pero con la respuesta que buscaba: sí compraban."
+    },
+    {
+      "tipo": "cuenta",
+      "etiqueta": "Saca la cuenta",
+      "titulo": "Lo que vendió Zappos ya en serio:",
+      "filas": [
+        [
+          "2003",
+          "70 millones"
+        ],
+        [
+          "2004",
+          "184 millones"
+        ],
+        [
+          "2005",
+          "370 millones"
+        ],
+        [
+          "2006",
+          "597 millones"
+        ]
+      ],
+      "nota": "y todo empezó con fotos.",
+      "fuente": "Fortune, 5 de septiembre de 2012. Ventas en dólares."
+    },
+    {
+      "tipo": "leccion",
+      "etiqueta": "Lo que te llevas",
+      "titulo": "Antes de construir, [[averigua si te van a comprar.]]",
+      "cuerpo": "Una foto, una página, una preventa. Si nadie paga por la versión fea, nadie va a pagar por la bonita."
+    },
+    {
+      "tipo": "cierre",
+      "titulo": "Valida antes de gastar.",
+      "cuerpo": "Más métodos de startup, con casos reales y sus números."
+    }
+  ],
+  "caption": "¿MVP? Producto mínimo viable: lo más chiquito que te dice si alguien va a pagar, antes de gastar en bodega, gente o meses de programación.\n\nEl ejemplo clásico es Zappos. En 1999, Nick Swinmurn quería vender zapatos por internet y nadie sabía si la gente los iba a comprar sin probárselos. Fue a una zapatería y les propuso un trato: «Les tomo fotos, las subo, y si alguien las compra, se las pago a precio completo». Cuando llegaba un pedido, compraba el par en la tienda y lo mandaba. Sin margen, pero con la respuesta que buscaba.\n\nYa en serio, Zappos vendió 70 millones de dólares en 2003 y 597 millones en 2006. Amazon la terminó comprando por unos 1,200 millones de dólares.\n\nAntes de construir, averigua si te van a comprar. ¿Qué MVP le harías a tu idea? Cuéntanos en los comentarios.",
+  "fuentes": [
+    "Fortune, «Nick Swinmurn: Zappos' silent founder», 5 de septiembre de 2012 (el trato con la zapatería, ventas de 2003 a 2006 y la compra de Amazon por 1,200 millones de dólares): https://fortune.com/2012/09/05/nick-swinmurn-zappos-silent-founder"
+  ]
+}

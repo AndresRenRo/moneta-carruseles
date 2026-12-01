@@ -152,7 +152,7 @@ html,body{{margin:0;padding:0}}
 .row{{display:flex;justify-content:space-between;align-items:baseline;gap:30px;border-bottom:3px solid currentColor;padding:20px 0 16px;font-family:'DM Mono',monospace;font-weight:500}}
 .row:last-child{{border-bottom:none}}
 .btn{{display:inline-block;background:{ROSA};color:{TINTA};font-weight:700;line-height:1;padding:26px 38px 28px}}
-.hl{{background:linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%)}}
+.hl{{background:linear-gradient(transparent 72%, var(--hl) 72%, var(--hl) 100%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
 """
 
 AJUSTE = """<script>
@@ -202,7 +202,7 @@ def slide_html(f, i):
                + (f'<p class="b" style="font-size:{px(44)};margin-top:{px(36)}">{tx(s.get("pista"))}</p>' if s.get("pista") else ""))
         top, bottom = 86, 700
         if f.get("personaje") == "vulpes":
-            extra = zorro(420, 600, 640)
+            extra = zorro(360, 650, 760)
         else:
             extra = cara(sec["traje"], 600, 470, 640)
         if s.get("nota"):

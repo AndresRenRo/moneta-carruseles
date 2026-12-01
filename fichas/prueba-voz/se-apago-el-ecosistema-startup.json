@@ -1,0 +1,79 @@
+{
+  "id": "se-apago-el-ecosistema-startup",
+  "fecha": "2026-12-01",
+  "seccion": "Noticias",
+  "personaje": "ganzulfo",
+  "slides": [
+    {
+      "tipo": "portada",
+      "titulo": "¿Se apagó la fiesta de las startups en México?",
+      "pista": "La música sigue. Lo que se acabó fue la barra libre.",
+      "nota": "se acabó el dinero fácil."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "2021",
+      "titulo": "El año de los unicornios.",
+      "cuerpo": "En enero, México no tenía ni uno. En diciembre ya presumía seis: Kavak, Bitso, Clip, Konfío, Clara e Incode."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "El más caro",
+      "cifra": "8,700",
+      "titulo": "millones de dólares llegó a valer Kavak en 2021.",
+      "cuerpo": "Una empresa de autos usados. El dinero sobraba."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "2025",
+      "cifra": "1,518",
+      "titulo": "millones de dólares se invirtieron en startups mexicanas en 2025.",
+      "cuerpo": "En 73 operaciones. 9.35 % menos dinero que en 2024."
+    },
+    {
+      "tipo": "cuenta",
+      "etiqueta": "Saca la cuenta",
+      "titulo": "De 2024 a 2025:",
+      "filas": [
+        [
+          "Operaciones",
+          "85 a 73"
+        ],
+        [
+          "Inversión (millones de dólares)",
+          "1,674 a 1,518"
+        ],
+        [
+          "Promedio por operación",
+          "19.7 a 20.8"
+        ]
+      ],
+      "nota": "menos apuestas, un poco más grandes.",
+      "fuente": "TTR Data, reporte anual 2025, vía Mexico Business News (28 de enero de 2026). Promedio: cálculo propio."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Lo que cambió",
+      "titulo": "Ahora el inversionista quiere ver números antes de firmar.",
+      "cuerpo": "Hay menos rondas y cada una es un poco más grande. La lectura de Moneta: pasa el filtro el que ya vende."
+    },
+    {
+      "tipo": "leccion",
+      "etiqueta": "Lo que te llevas",
+      "titulo": "No se apagó. [[Se acabó la barra libre.]]",
+      "cuerpo": "Y para ti es buena noticia: un negocio que ya gana dinero hoy pesa más que una idea con diapositivas bonitas."
+    },
+    {
+      "tipo": "cierre",
+      "titulo": "¿Qué startup mexicana quieres que abramos?",
+      "cuerpo": "Déjala en los comentarios."
+    }
+  ],
+  "caption": "¿Se apagó la fiesta de las startups en México? No. Se acabó la barra libre.\n\nEn 2021, México pasó de cero unicornios a seis: Kavak, Bitso, Clip, Konfío, Clara e Incode. Kavak, que vende autos usados, llegó a valer 8,700 millones de dólares.\n\nEn 2025, según TTR Data, entraron 1,518 millones de dólares a startups mexicanas en 73 operaciones: 9.35 % menos dinero y 14.12 % menos operaciones que en 2024. Pero el promedio por operación subió un poco, de 19.7 a 20.8 millones (cálculo propio). Menos apuestas, un poco más grandes.\n\nPara ti es buena noticia: un negocio que ya gana dinero pesa más que una idea con diapositivas bonitas.\n\n¿Qué startup mexicana quieres que abramos? Déjala en los comentarios.",
+  "fuentes": [
+    "Bloomberg Línea, «2021: el año de los unicornios y el boom de la inversión de startups en México», 23 de diciembre de 2021: https://www.bloomberglinea.com/2021/12/23/2021-el-ano-de-los-unicornios-y-el-boom-de-la-inversion-de-startups-en-mexico/",
+    "Bloomberg Línea, «Financiación de startups en LatAm se triplica y alcanza récord de US$15.000 millones», 24 de enero de 2022 (Kavak, 8,700 millones de dólares): https://www.bloomberglinea.com/2022/01/24/financiacion-de-startups-en-latam-se-triplica-y-alcanza-record-de-us15000-millones/",
+    "Mexico Business News con datos de TTR Data, «Venture Capital Activity in Mexico Declines in 2025», 28 de enero de 2026: https://mexicobusiness.news/trade-and-investment/news/venture-capital-activity-mexico-declines-2025",
+    "Cálculo propio: 1,674 / 85 = 19.7; 1,518 / 73 = 20.8 millones de dólares por operación."
+  ]
+}

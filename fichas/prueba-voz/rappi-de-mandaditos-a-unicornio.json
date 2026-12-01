@@ -1,0 +1,81 @@
+{
+  "id": "rappi-de-mandaditos-a-unicornio",
+  "fecha": "2026-12-01",
+  "seccion": "Big players",
+  "personaje": "ganzulfo",
+  "slides": [
+    {
+      "tipo": "portada",
+      "titulo": "De mandaditos en Colombia a 5,000 millones de dólares.",
+      "pista": "La historia de Rappi, con números.",
+      "nota": "puro mandado."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "2015",
+      "titulo": "Una app para pedir lo que sea.",
+      "cuerpo": "Nació en Colombia con una idea simple: que alguien te trajera lo que quisieras, del súper a la farmacia."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "Julio de 2021",
+      "cifra": "500",
+      "titulo": "millones de dólares levantó en una sola ronda.",
+      "cuerpo": "Con T. Rowe Price, Baillie Gifford, Third Point y Octahedron al frente, y SoftBank adentro."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "La valuación",
+      "cifra": "5,250",
+      "titulo": "millones de dólares llegó a valer con esa ronda.",
+      "cuerpo": "Cinco veces un unicornio. Por entregar cosas en moto."
+    },
+    {
+      "tipo": "cuenta",
+      "etiqueta": "Saca la cuenta",
+      "titulo": "Rappi en cuatro números:",
+      "filas": [
+        [
+          "Fundación",
+          "2015"
+        ],
+        [
+          "Ronda de 2021",
+          "500 millones"
+        ],
+        [
+          "Valuación en 2021",
+          "5,250 millones"
+        ],
+        [
+          "Valuación en 2026",
+          "más de 5,000 millones"
+        ]
+      ],
+      "nota": "cinco años quieta.",
+      "fuente": "Portafolio (19 de julio de 2021) y La República (16 de julio de 2026). Cifras en dólares."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Lo que pasó después",
+      "titulo": "Dejó de quemar dinero.",
+      "cuerpo": "Según La República, Rappi cerró 2025 con utilidad por segundo año seguido. Para una app de entregas, eso es casi un milagro."
+    },
+    {
+      "tipo": "leccion",
+      "etiqueta": "Lo que te llevas",
+      "titulo": "Primero creció a lo loco. [[Luego aprendió a ganar.]]",
+      "cuerpo": "Su valuación casi no se movió desde 2021. El premio de esos años fue otro: sobrevivir y empezar a ganar dinero."
+    },
+    {
+      "tipo": "cierre",
+      "titulo": "Sigue a los grandes con nosotros.",
+      "cuerpo": "Cómo se mueven los gigantes de Latinoamérica, con sus números."
+    }
+  ],
+  "caption": "Rappi nació en Colombia en 2015 con una idea simple: que alguien te trajera lo que quisieras.\n\nEn julio de 2021 levantó un poco más de 500 millones de dólares en una sola ronda y llegó a valer 5,250 millones. En julio de 2026, La República reporta que su valuación sigue arriba de 5,000 millones y que cerró 2025 con utilidad por segundo año seguido.\n\nCinco años con la valuación casi quieta, pero pasando de quemar dinero a ganarlo. Primero creció a lo loco. Luego aprendió a ganar.\n\n¿Qué unicornio latino quieres que abramos? Te leemos en los comentarios.",
+  "fuentes": [
+    "Portafolio, «Rappi recibe inyección económica y su valoración llega a los 5.250 millones de dólares», 19 de julio de 2021: https://www.portafolio.co/negocios/empresas/rappi-recibe-inyeccion-economica-y-su-valoracion-llega-a-los-5-250-millones-de-dolares-554184",
+    "La República, «Rappi ganó $210.176 millones en 2025 y tuvo utilidad por segundo año consecutivo», 16 de julio de 2026: https://www.larepublica.co/empresas/rappi-gano-210-176-millones-en-2025-y-tuvo-utilidad-por-segundo-ano-consecutivo-4437171"
+  ]
+}

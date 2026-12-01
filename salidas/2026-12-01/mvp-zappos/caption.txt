@@ -1,0 +1,10 @@
+¿MVP? Producto mínimo viable: lo más chiquito que te dice si alguien va a pagar, antes de gastar en bodega, gente o meses de programación.
+
+El ejemplo clásico es Zappos. En 1999, Nick Swinmurn quería vender zapatos por internet y nadie sabía si la gente los iba a comprar sin probárselos. Fue a una zapatería y les propuso un trato: «Les tomo fotos, las subo, y si alguien las compra, se las pago a precio completo». Cuando llegaba un pedido, compraba el par en la tienda y lo mandaba. Sin margen, pero con la respuesta que buscaba.
+
+Ya en serio, Zappos vendió 70 millones de dólares en 2003 y 597 millones en 2006. Amazon la terminó comprando por unos 1,200 millones de dólares.
+
+Antes de construir, averigua si te van a comprar. ¿Qué MVP le harías a tu idea? Cuéntanos en los comentarios.
+
+Fuentes:
+- Fortune, «Nick Swinmurn: Zappos' silent founder», 5 de septiembre de 2012 (el trato con la zapatería, ventas de 2003 a 2006 y la compra de Amazon por 1,200 millones de dólares): https://fortune.com/2012/09/05/nick-swinmurn-zappos-silent-founder
