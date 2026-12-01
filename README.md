@@ -1,0 +1,31 @@
+# Moneta · carruseles
+
+Plantilla y flujo de producción diaria de los carruseles de Instagram de Moneta.
+
+## El flujo
+
+Tres agentes corren solos de lunes a viernes, hora de Ciudad de México. Se pasan el trabajo por la base de Notion de piezas.
+
+| Hora | Agente | Toma | Deja |
+|---|---|---|---|
+| 5:15 | Info (`prompts/1-info.md`) | Noticias de 24 a 72 horas e inventario | Piezas en «Por verificar», con su ficha JSON |
+| 6:20 | Verificador (`prompts/2-verificador.md`) | «Por verificar» | «Verificada», «Corregida» o «Rechazada», con su nota |
+| 7:25 | Diseño (`prompts/3-diseno.md`) | «Verificada» y «Corregida» | PNG y PDF en `salidas/`, pieza en «Diseñada» |
+
+Andrés revisa el PDF antes de publicar y cambia la pieza a «Publicada».
+
+## La plantilla
+
+```
+python3 moneta.py revisar fichas/AAAA-MM-DD/*.json   # chequeo automático, sin IA
+python3 moneta.py disenar fichas/AAAA-MM-DD/*.json   # 8 PNG de 1080 x 1350 por pieza y PDF de revisión
+```
+
+- `FICHA.md`: el formato de cada pieza.
+- `moneta.py`: el chequeo y el diseño. Colores, fondos y trajes por sección están en `SECCIONES`.
+- `render.js`: el renderizador (Playwright).
+- `assets/`: fuentes, dibujos de Ganzulfo y Vulpes, y logos.
+- `fichas/ejemplo/`: una ficha de ejemplo («¿Por qué NVIDIA vale tanto?»).
+- `salidas/AAAA-MM-DD/<id>/`: los PNG, el caption con fuentes y el PDF de cada pieza; `moneta_revision_AAAA-MM-DD.pdf` junta las del día.
+
+La marca manda: el manual de Moneta está en el proyecto Moneta de claude.ai (`moneta-manual.md`).

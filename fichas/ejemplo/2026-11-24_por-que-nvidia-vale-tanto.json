@@ -1,0 +1,22 @@
+{
+  "id": "por-que-nvidia-vale-tanto",
+  "fecha": "2026-11-24",
+  "seccion": "Big players",
+  "personaje": "ganzulfo",
+  "slides": [
+    {"tipo": "portada", "titulo": "¿Por qué NVIDIA vale tanto?", "pista": "Pista: por lo que todavía no gana.", "nota": "síguele la pista."},
+    {"tipo": "cifra", "etiqueta": "Lo que vale", "cifra": "5", "titulo": "billones de dólares llegó a valer el 29 de octubre de 2025.", "cuerpo": "Fue la primera empresa del mundo en llegar ahí. Un billón es un millón de millones."},
+    {"tipo": "cifra", "etiqueta": "Lo que vende", "cifra": "215,900", "titulo": "millones de dólares vendió en su año fiscal 2026.", "cuerpo": "65 % más que el año anterior. Ese año cerró el 25 de enero de 2026."},
+    {"tipo": "cuenta", "etiqueta": "De dónde sale", "titulo": "De cada 100 dólares que vende NVIDIA:", "filas": [["Centros de datos", "$89.70"], ["Videojuegos", "$7.40"], ["Todo lo demás", "$2.90"]], "nota": "los gamers ya son lo de menos.", "fuente": "Cálculo propio con el reporte del año fiscal 2026."},
+    {"tipo": "cifra", "etiqueta": "Lo que le queda", "cifra": "71 %", "titulo": "de margen bruto.", "cuerpo": "De cada 100 dólares que vende, le quedan 71 después de pagar lo que cuesta fabricar."},
+    {"tipo": "cifra", "etiqueta": "Lo que gana", "cifra": "120,100", "titulo": "millones de dólares de ganancia neta en el año.", "cuerpo": "Más de la mitad de lo que vendió, ya pagado todo."},
+    {"tipo": "leccion", "etiqueta": "Saca la cuenta", "titulo": "A ese valor, comprarla costaría [[lo que gana en 42 años.]]", "cuerpo": "El precio apuesta a que va a ganar mucho más. Si la IA sigue creciendo, la cuenta cierra; si se enfría, no."},
+    {"tipo": "cierre", "titulo": "Sigue a los grandes con nosotros.", "cuerpo": "Cómo se mueven los gigantes, con sus números, también en tu correo."}
+  ],
+  "caption": "¿Por qué NVIDIA vale tanto? El 29 de octubre de 2025 fue la primera empresa en valer 5 billones de dólares. En su año fiscal 2026 vendió 215,900 millones, 65 % más que el año anterior, y casi 90 de cada 100 dólares salieron de centros de datos. Saca la cuenta: a ese valor, comprarla entera costaría lo que gana en unos 42 años. Síguenos y suscríbete gratis a la newsletter: link en el perfil.\n\nNada de lo que publica Moneta es recomendación de inversión.",
+  "fuentes": [
+    "NVIDIA, «NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2026», 25 de febrero de 2026: https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx",
+    "Al Jazeera, «Chipmaker Nvidia hits $5 trillion valuation», 29 de octubre de 2025: https://www.aljazeera.com/economy/2025/10/29/chipmaker-nvidia-hits-5-trillion-valuation",
+    "Cálculo propio: 193.7 / 215.9 = 89.7 %; 16.0 / 215.9 = 7.4 %; 5,000,000 / 120,100 = 41.6 años."
+  ]
+}

@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""Moneta · plantilla de carruseles.
+
+Uso:
+  python3 moneta.py revisar FICHA.json [FICHA2.json ...]     chequeo automático (sin IA)
+  python3 moneta.py disenar FICHA.json [FICHA2.json ...]     PNG 1080 x 1350 + PDF de revisión
+
+La salida va a salidas/AAAA-MM-DD/<id>/ (la fecha sale de la ficha).
+El formato de la ficha está en FICHA.md.
+"""
+import html as H
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+RAIZ = pathlib.Path(__file__).resolve().parent
+DIB = RAIZ / "assets" / "dibujos"
+FUENTES = RAIZ / "assets" / "fuentes" / "fuentes.css"
+SALIDAS = RAIZ / "salidas"
+
+ROSA, PAPEL, NOCHE, TINTA, PICO, ROSA_T, GRIS = "#FF5FA8", "#F2ECDF", "#20243A", "#1C1A17", "#F5A623", "#B0175F", "#5A554D"
+USUARIO = "@moneta.negocios"
+W, HT = 1080, 1350
+
+SECCIONES = {
+    "Noticias":          dict(base=ROSA,  alt=PAPEL, traje="cara_leyendo"),
+    "¿De qué vive?":     dict(base=PAPEL, alt=ROSA,  traje="cara_detective"),
+    "Big players":       dict(base=NOCHE, alt=PAPEL, traje="cara_vigia"),
+    "Para tu negocio":   dict(base=ROSA,  alt=PAPEL, traje="cara_lab"),
+    "¿Cómo le hiciste?": dict(base=TINTA, alt=PAPEL, traje="cara_graznando"),
+}
+TIPOS = {"portada", "cifra", "cuenta", "texto", "leccion", "cierre"}
+DISCLAIMER = "Nada de lo que publica Moneta es recomendación de inversión."
+
+# ------------------------------------------------------------------ chequeo automático
+EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿️]")
+NO_ES = re.compile(r"\bno es\b[^.!?;]{1,80}?,\s*es\b", re.I)
+GROSERIAS = re.compile(r"\b(verga|pinche|chingad\w*|chingon\w*|cabr[oó]n\w*|pendej\w*|mierda|puta\w*|culer\w*|joder)\b", re.I)
+MILES_PUNTO = re.compile(r"\b\d{1,3}(\.\d{3})+\b")
+DECIMAL_COMA = re.compile(r"\b\d+,\d{1,2}\b(?!\d)")
+
+
+def textos(f):
+    for i, s in enumerate(f.get("slides", []), 1):
+        for k, v in s.items():
+            if isinstance(v, str):
+                yield f"slide {i} · {k}", v
+            elif isinstance(v, list):
+                for fila in v:
+                    for x in (fila if isinstance(fila, list) else [fila]):
+                        yield f"slide {i} · {k}", str(x)
+    yield "caption", f.get("caption", "")
+
+
+def revisar(f):
+    err, avi = [], []
+    for k in ("id", "fecha", "seccion", "slides", "caption", "fuentes"):
+        if k not in f:
+            err.append(f"falta el campo «{k}»")
+    if err:
+        return err, avi
+    if not re.fullmatch(r"[a-z0-9-]{3,60}", f["id"]):
+        err.append("«id» debe ser minúsculas, números y guiones")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", f["fecha"]):
+        err.append("«fecha» debe ser AAAA-MM-DD")
+    if f["seccion"] not in SECCIONES:
+        err.append(f"sección desconocida: {f['seccion']}")
+    sl = f["slides"]
+    if len(sl) != 8:
+        err.append(f"deben ser 8 slides y hay {len(sl)}")
+    for i, s in enumerate(sl, 1):
+        t = s.get("tipo")
+        if t not in TIPOS:
+            err.append(f"slide {i}: tipo desconocido «{t}»")
+        if t == "cifra" and not s.get("cifra"):
+            err.append(f"slide {i}: el tipo cifra necesita «cifra»")
+        if t == "cuenta" and not s.get("filas"):
+            err.append(f"slide {i}: el tipo cuenta necesita «filas»")
+        if not s.get("titulo") and t != "cifra":
+            err.append(f"slide {i}: falta «titulo»")
+    if sl and sl[0].get("tipo") != "portada":
+        err.append("el slide 1 debe ser portada")
+    if sl and sl[-1].get("tipo") != "cierre":
+        err.append("el slide 8 debe ser cierre")
+    if not any(s.get("tipo") == "cuenta" for s in sl) and f["seccion"] != "Noticias":
+        avi.append("no hay slide de «Saca la cuenta»")
+    if not f["fuentes"]:
+        err.append("no hay fuentes")
+    for donde, t in textos(f):
+        if EMOJI.search(t):
+            err.append(f"{donde}: tiene emoji")
+        if NO_ES.search(t):
+            err.append(f"{donde}: contraste «No es X, es Y»: «{NO_ES.search(t).group(0)}»")
+        if GROSERIAS.search(t):
+            err.append(f"{donde}: grosería «{GROSERIAS.search(t).group(0)}»")
+        if MILES_PUNTO.search(t):
+            avi.append(f"{donde}: «{MILES_PUNTO.search(t).group(0)}» parece miles con punto; en México van con coma")
+        if DECIMAL_COMA.search(t):
+            avi.append(f"{donde}: «{DECIMAL_COMA.search(t).group(0)}» parece decimal con coma; en México va con punto")
+        if re.search(r"\bactualmente\b", t, re.I):
+            avi.append(f"{donde}: «actualmente»; usa una fecha")
+    if f["seccion"] == "Big players" and DISCLAIMER not in f["caption"]:
+        avi.append("Big players: el caption debería cerrar con el aviso de que no es recomendación de inversión")
+    p = sl[0] if sl else {}
+    if len(p.get("titulo", "")) > 70:
+        avi.append("el título de la portada pasa de 70 caracteres")
+    return err, avi
+
+
+# ------------------------------------------------------------------ diseño
+def frag(nombre):
+    return (DIB / f"{nombre}.svgfrag").read_text(encoding="utf-8")
+
+
+def cara(nombre, size, left, top):
+    h = round(size * 168 / 160)
+    return (f'<svg aria-hidden="true" viewBox="168 10 160 168" style="position:absolute;left:{left}px;top:{top}px;width:{size}px;height:{h}px;'
+            f'color:{TINTA};--cuerpo:{PAPEL};--mezcla:normal;--trazo:4.4;--fino:3;--visera:#2F8A5B">{frag(nombre)}</svg>')
+
+
+def zorro(width, left, top):
+    x, y, w, h = 30, 20, 241, 323
+    return (f'<svg aria-hidden="true" viewBox="{x} {y} {w} {h}" style="position:absolute;left:{left}px;top:{top}px;width:{width}px;height:{round(width * h / w)}px;'
+            f'color:{TINTA};--cuerpo:{PAPEL};--mezcla:normal;--trazo:4.4;--fino:3">{frag("zorro")}</svg>')
+
+
+def tx(s):
+    s = H.escape(s or "")
+    s = re.sub(r"(\d) (%|USD|MXN)", r"\1&nbsp;\2", s)
+    s = re.sub(r"\[\[(.+?)\]\]", r'<span class="hl">\1</span>', s)
+    return s
+
+
+def cifra_px(c):
+    n = len(re.sub(r"&nbsp;", " ", c))
+    return 400 if n <= 3 else 300 if n <= 5 else 240 if n <= 7 else 190
+
+
+CSS = f"""
+html,body{{margin:0;padding:0}}
+.sl{{position:relative;width:{W}px;height:{HT}px;overflow:hidden;font-family:'DM Sans',sans-serif;box-sizing:border-box}}
+.sl *{{box-sizing:border-box}} .sl p{{margin:0}}
+.k{{font-family:'DM Mono',monospace;font-weight:500;font-size:28px;letter-spacing:.16em;text-transform:uppercase;line-height:1.3}}
+.pie{{position:absolute;left:80px;right:80px;bottom:62px;display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-weight:500;font-size:24px;letter-spacing:.14em;text-transform:uppercase}}
+.col{{position:absolute;left:80px;width:920px;display:flex;flex-direction:column;--k:1}}
+.t{{font-family:'Fraunces',serif;font-weight:900;line-height:1.03;letter-spacing:-.005em;text-wrap:balance}}
+.b{{line-height:1.34}}
+.big{{font-family:'DM Mono',monospace;font-weight:500;line-height:.92;letter-spacing:-.045em;white-space:nowrap}}
+.mano{{font-family:'Reenie Beanie',cursive;line-height:1;position:absolute}}
+.row{{display:flex;justify-content:space-between;align-items:baseline;gap:30px;border-bottom:3px solid currentColor;padding:20px 0 16px;font-family:'DM Mono',monospace;font-weight:500}}
+.row:last-child{{border-bottom:none}}
+.btn{{display:inline-block;background:{ROSA};color:{TINTA};font-weight:700;line-height:1;padding:26px 38px 28px}}
+.hl{{background:linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%)}}
+"""
+
+AJUSTE = """<script>
+(async () => {
+  await document.fonts.ready;
+  const warn = [];
+  for (const big of document.querySelectorAll('.big')) {
+    let px = parseFloat(getComputedStyle(big).fontSize);
+    while (big.scrollWidth > 920 && px > 60) { px -= 4; big.style.fontSize = px + 'px'; }
+  }
+  for (const col of document.querySelectorAll('.col')) {
+    let k = 1;
+    while (col.scrollHeight > col.clientHeight + 1 && k > 0.62) { k -= 0.03; col.style.setProperty('--k', k.toFixed(2)); }
+    if (col.scrollHeight > col.clientHeight + 1) warn.push('el texto no cabe ni reducido');
+    else if (k < 0.97) warn.push('texto reducido al ' + Math.round(k * 100) + ' %');
+  }
+  window.__warn = warn; window.__listo = true;
+})();
+</script>"""
+
+
+def px(base):
+    return f"calc({base}px * var(--k))"
+
+
+def slide_html(f, i):
+    sec = SECCIONES[f["seccion"]]
+    s = f["slides"][i]
+    t = s["tipo"]
+    n = len(f["slides"])
+    if t == "portada":
+        bg = sec["base"]
+    elif t == "cierre":
+        bg = TINTA
+    else:
+        bg = sec["alt"] if i % 2 == 1 else sec["base"]
+    oscuro = bg in (NOCHE, TINTA)
+    fg = PAPEL if oscuro else TINTA
+    acento = ROSA if oscuro else (ROSA_T if bg == PAPEL else TINTA)
+    hl = ROSA if bg == PAPEL else (PAPEL if bg == ROSA else ROSA)
+    gris = "#C9C3BA" if oscuro else GRIS
+    etiqueta = s.get("etiqueta") or (f["seccion"] if t == "portada" else "")
+    k = f'<p class="k" style="color:{acento};margin-bottom:{px(40)}">{tx(etiqueta)}</p>' if etiqueta and t != "cierre" else ""
+    extra = ""
+    if t == "portada":
+        col = (k + f'<p class="t" style="font-size:{px(118)}">{tx(s["titulo"])}</p>'
+               + (f'<p class="b" style="font-size:{px(44)};margin-top:{px(36)}">{tx(s.get("pista"))}</p>' if s.get("pista") else ""))
+        top, bottom = 86, 700
+        if f.get("personaje") == "vulpes":
+            extra = zorro(420, 600, 640)
+        else:
+            extra = cara(sec["traje"], 600, 470, 640)
+        if s.get("nota"):
+            extra += f'<p class="mano" style="left:92px;top:930px;width:420px;font-size:84px;color:{acento};transform:rotate(-6deg)">{tx(s["nota"])}</p>'
+    elif t == "cifra":
+        col = (k + f'<p class="big" style="font-size:{cifra_px(s["cifra"])}px;color:{acento}">{tx(s["cifra"]).replace("&nbsp;%", "%")}</p>'
+               + (f'<p class="t" style="font-size:{px(76)};margin-top:{px(50)}">{tx(s.get("titulo"))}</p>' if s.get("titulo") else "")
+               + (f'<p class="b" style="font-size:{px(44)};margin-top:{px(44)}">{tx(s.get("cuerpo"))}</p>' if s.get("cuerpo") else ""))
+        top, bottom = 86, 1210
+    elif t == "cuenta":
+        filas = "".join(f'<div class="row" style="font-size:{px(50)}"><span>{tx(a)}</span><span>{tx(b)}</span></div>' for a, b in s["filas"])
+        col = (k + f'<p class="t" style="font-size:{px(70)}">{tx(s["titulo"])}</p>'
+               + f'<div style="margin-top:{px(50)}">{filas}</div>'
+               + (f'<p class="mano" style="position:static;font-size:{px(76)};color:{acento};margin-top:{px(40)};transform:rotate(-3deg)">{tx(s["nota"])}</p>' if s.get("nota") else "")
+               + (f'<p class="b" style="font-size:{px(28)};color:{gris};margin-top:auto;padding-top:{px(30)}">{tx(s["fuente"])}</p>' if s.get("fuente") else ""))
+        top, bottom = 86, 1210
+    elif t in ("texto", "leccion"):
+        col = (k + f'<p class="t" style="font-size:{px(96)};--hl:{hl}">{tx(s["titulo"])}</p>'
+               + (f'<p class="b" style="font-size:{px(44)};margin-top:{px(56)}">{tx(s.get("cuerpo"))}</p>' if s.get("cuerpo") else ""))
+        top, bottom = 86, 1210
+    else:  # cierre
+        col = (f'<p class="t" style="font-size:{px(96)}">{tx(s["titulo"])}</p>'
+               + (f'<p class="b" style="font-size:{px(44)};margin-top:{px(40)};width:620px">{tx(s.get("cuerpo"))}</p>' if s.get("cuerpo") else "")
+               + f'<div style="margin-top:{px(60)}"><p class="btn" style="font-size:{px(40)}">Suscríbete gratis</p></div>'
+               + f'<p class="k" style="font-size:24px;margin-top:22px;color:{PAPEL}">Link en el perfil</p>')
+        top, bottom = 150, 1210
+        extra = cara(sec["traje"], 500, 580, 790)
+    pie = f'<div class="pie" style="color:{gris}"><span>{USUARIO}</span><span>{i + 1}/{n}</span></div>'
+    return (f'<div class="sl" style="background:{bg};color:{fg}">'
+            f'<div class="col" style="top:{top}px;height:{bottom - top}px">{col}</div>{extra}{pie}</div>')
+
+
+def documento(cuerpo, w=W, h=HT, extra_css=""):
+    fuentes = FUENTES.read_text(encoding="utf-8").replace("url(./", f"url(file://{FUENTES.parent}/")
+    return (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{fuentes}{CSS}{extra_css}'
+            f'html,body{{width:{w}px;height:{h}px;overflow:hidden}}</style></head><body>{cuerpo}{AJUSTE}</body></html>')
+
+
+REVISION_CSS = """
+@page{size:1920px 1080px;margin:0}
+.pg{position:relative;width:1920px;height:1080px;overflow:hidden;page-break-after:always;background:#F2ECDF;color:#1C1A17;font-family:'DM Sans',sans-serif}
+.pg p{margin:0}
+"""
+
+
+def disenar(fichas):
+    jobs, piezas = [], []
+    for fp in fichas:
+        f = json.loads(pathlib.Path(fp).read_text(encoding="utf-8"))
+        err, _ = revisar(f)
+        if err:
+            print(f"NO SE DISEÑA {fp}: " + "; ".join(err))
+            continue
+        out = SALIDAS / f["fecha"] / f["id"]
+        (out / "html").mkdir(parents=True, exist_ok=True)
+        pngs = []
+        for i in range(len(f["slides"])):
+            hp = out / "html" / f"{i + 1:02d}.html"
+            hp.write_text(documento(slide_html(f, i)), encoding="utf-8")
+            png = out / f"moneta_{f['id']}_{i + 1:02d}.png"
+            jobs.append({"html": str(hp), "png": str(png), "w": W, "h": HT})
+            pngs.append(png)
+        (out / "caption.txt").write_text(f["caption"].strip() + "\n\nFuentes:\n" + "\n".join("- " + x for x in f["fuentes"]) + "\n", encoding="utf-8")
+        piezas.append((f, out, pngs))
+    if not jobs:
+        return 1
+    jf = SALIDAS / "_jobs.json"
+    jf.write_text(json.dumps(jobs), encoding="utf-8")
+    r = subprocess.run(["node", str(RAIZ / "render.js"), str(jf)], capture_output=True, text=True)
+    print(r.stdout.strip())
+    if r.returncode:
+        print(r.stderr)
+        return 1
+    # PDF de revisión por día: una página por pieza
+    por_fecha = {}
+    for f, out, pngs in piezas:
+        tn = "".join(f'<img src="file://{p}" style="position:absolute;left:{60 + (j % 4) * 336}px;top:{110 + (j // 4) * 450}px;width:320px;height:400px;box-shadow:0 0 0 2px rgba(28,26,23,.15)">'
+                     for j, p in enumerate(pngs))
+        cap = H.escape(f["caption"]).replace("\n", "<br>")
+        fu = "".join(f"<p style='margin-top:8px'>{H.escape(x)}</p>" for x in f["fuentes"])
+        pg = (f'<section class="pg"><p style="position:absolute;left:60px;top:40px;font-family:DM Mono;font-weight:500;font-size:20px;letter-spacing:.14em;text-transform:uppercase">'
+              f'{H.escape(f["seccion"])} · {H.escape(f["fecha"])} · {H.escape(f["id"])}</p>{tn}'
+              f'<div style="position:absolute;left:1420px;top:110px;width:440px;font-size:17px;line-height:1.45"><p style="font-family:DM Mono;font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px">Caption</p>{cap}'
+              f'<p style="font-family:DM Mono;font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin:24px 0 4px">Fuentes</p><div style="font-size:14px">{fu}</div></div></section>')
+        por_fecha.setdefault(f["fecha"], []).append(pg)
+        (out / "html" / "revision.html").write_text(documento(pg, 1920, 1080, REVISION_CSS).replace(AJUSTE, ""), encoding="utf-8")
+        subprocess.run(["node", str(RAIZ / "render.js"), "--pdf", str(out / "html" / "revision.html"), str(out / f"moneta_{f['id']}.pdf")], check=True)
+    for fecha, pgs in por_fecha.items():
+        hp = SALIDAS / fecha / "revision.html"
+        hp.write_text(documento("".join(pgs), 1920, 1080, REVISION_CSS).replace(AJUSTE, "").replace("height:1080px;overflow:hidden}", "}"), encoding="utf-8")
+        subprocess.run(["node", str(RAIZ / "render.js"), "--pdf", str(hp), str(SALIDAS / fecha / f"moneta_revision_{fecha}.pdf")], check=True)
+        hp.unlink()
+    return 0
+
+
+def main():
+    if len(sys.argv) < 3 or sys.argv[1] not in ("revisar", "disenar"):
+        print(__doc__)
+        return 2
+    if sys.argv[1] == "revisar":
+        malo = 0
+        for fp in sys.argv[2:]:
+            f = json.loads(pathlib.Path(fp).read_text(encoding="utf-8"))
+            err, avi = revisar(f)
+            print(f"== {fp}: {'BIEN' if not err else 'CON ERRORES'}")
+            for e in err:
+                print("  ERROR  " + e)
+            for a in avi:
+                print("  AVISO  " + a)
+            malo |= bool(err)
+        return 1 if malo else 0
+    return disenar(sys.argv[2:])
+
+
+if __name__ == "__main__":
+    sys.exit(main())
