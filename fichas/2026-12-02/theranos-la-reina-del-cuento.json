@@ -1,0 +1,162 @@
+{
+  "id": "theranos-la-reina-del-cuento",
+  "fecha": "2026-12-02",
+  "seccion": "Para tu negocio",
+  "personaje": "ganzulfo",
+  "slides": [
+    {
+      "tipo": "portada",
+      "titulo": "Valía 9,000 millones de dólares. [[Su máquina no hacía lo que prometía.]]",
+      "pista": "Elizabeth Holmes y Theranos: la lección que todo emprendedor debería tatuarse.",
+      "nota": "la reina del cuento",
+      "foto": "assets/fotos/holmes.jpg",
+      "filtro": "rosa",
+      "modo": "arriba",
+      "foto_pos": "60% 25%",
+      "credito": "[crédito pendiente]"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "2003",
+      "titulo": "Tenía 19 años y dejó Stanford para fundar Theranos.",
+      "cuerpo": "La promesa: cientos de análisis de sangre con unas gotas de un piquete en el dedo. Sin agujas, rápido y barato."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "El personaje",
+      "titulo": "Cuello de tortuga negro, voz grave y un consejo de pesos pesados.",
+      "cuerpo": "En su consejo se sentaban exsecretarios de Estado como George Shultz y Henry Kissinger. Nadie quería quedarse fuera."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "La cima",
+      "cifra": "9,000",
+      "titulo": "millones de dólares llegó a valer Theranos, según Forbes, en 2014.",
+      "cuerpo": "Holmes tenía la mitad. En papel, era multimillonaria antes de cumplir 31."
+    },
+    {
+      "tipo": "grafica",
+      "etiqueta": "Lo prometido",
+      "grafica": "barras",
+      "titulo": "Prometió vender más de 100 millones de dólares en 2014. Vendió poco más de 100,000.",
+      "serie": [
+        [
+          "Lo que prometió",
+          100000000,
+          "100 millones"
+        ],
+        [
+          "Lo que vendió",
+          100000,
+          "100,000"
+        ]
+      ],
+      "unidad": "Ingresos de 2014, en dólares",
+      "nota": "¿mil veces menos? ajá.",
+      "fuente": "SEC, comunicado 2018-41, 14 de marzo de 2018."
+    },
+    {
+      "tipo": "grafica",
+      "etiqueta": "La máquina",
+      "grafica": "barras",
+      "titulo": "De más de 240 análisis que ofrecía, solo 15 corrían en su máquina.",
+      "serie": [
+        [
+          "Análisis que ofrecía",
+          240,
+          "240"
+        ],
+        [
+          "En su máquina, Edison",
+          15,
+          "15"
+        ]
+      ],
+      "cuerpo": "El resto se hacía en aparatos de otras marcas. Así lo contó un exempleado a The Wall Street Journal sobre finales de 2014.",
+      "fuente": "The Wall Street Journal vía TIME, 15 de octubre de 2015."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Octubre de 2015",
+      "titulo": "Un reportero de The Wall Street Journal destapó todo.",
+      "cuerpo": "John Carreyrou publicó que la máquina estrella casi no se usaba. Theranos lo negó. Ahí empezó la caída.",
+      "ganso": "cara_detective"
+    },
+    {
+      "tipo": "grafica",
+      "etiqueta": "La caída",
+      "grafica": "barras",
+      "titulo": "En un año, su fortuna pasó de 4,500 millones de dólares a cero.",
+      "serie": [
+        [
+          "2015",
+          4500,
+          "4,500"
+        ],
+        [
+          "2016",
+          0,
+          "0"
+        ]
+      ],
+      "unidad": "Fortuna de Holmes según Forbes, millones de dólares",
+      "cuerpo": "Forbes recalculó Theranos en 800 millones. Con eso, la parte de Holmes ya no valía nada: los inversionistas cobran primero.",
+      "fuente": "CNN Money con datos de Forbes, 1 de junio de 2016."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "La cuenta del fraude",
+      "cifra": "700",
+      "titulo": "millones de dólares levantó de inversionistas, según la SEC.",
+      "cuerpo": "En 2018 la acusó de un fraude «elaborado y de años». Ese mismo año, Theranos dejó de operar."
+    },
+    {
+      "tipo": "cifra",
+      "etiqueta": "El final",
+      "cifra": "135",
+      "titulo": "meses de cárcel le dieron a Holmes en noviembre de 2022.",
+      "cuerpo": "Once años y tres meses. La declararon culpable de cuatro cargos de fraude y conspiración contra inversionistas."
+    },
+    {
+      "tipo": "cuenta",
+      "etiqueta": "Saca la cuenta",
+      "titulo": "Lo que valía contra lo que vendía:",
+      "filas": [
+        [
+          "Valor en 2014",
+          "9,000 millones"
+        ],
+        [
+          "Ventas en 2014",
+          "100,000"
+        ],
+        [
+          "Valor ÷ ventas",
+          "90,000 veces"
+        ]
+      ],
+      "nota": "noventa mil veces. nadie preguntó.",
+      "fuente": "Cálculo propio con datos de Forbes y la SEC. Cifras en dólares."
+    },
+    {
+      "tipo": "leccion",
+      "etiqueta": "Lo que te llevas",
+      "titulo": "Antes de creerle a la historia, [[pide ver el producto funcionando.]]",
+      "cuerpo": "Tenía inversionistas famosos, consejeros ilustres y portadas de revista. Le faltaba lo único que importa: la prueba."
+    },
+    {
+      "tipo": "cierre",
+      "titulo": "Pide los números. Siempre.",
+      "cuerpo": "Más historias de startups, con sus números reales."
+    }
+  ],
+  "caption": "Elizabeth Holmes tenía 19 años cuando dejó Stanford para fundar Theranos, en 2003. La promesa: cientos de análisis de sangre con unas gotas de un piquete en el dedo.\n\nEn 2014, Forbes valuó la empresa en 9,000 millones de dólares. Ese mismo año, según la SEC, Theranos prometía vender más de 100 millones y vendió poco más de 100,000. Y de más de 240 análisis que ofrecía, solo 15 corrían en su propia máquina, según un exempleado citado por The Wall Street Journal.\n\nLevantó más de 700 millones de dólares de inversionistas. En 2016, Forbes bajó su fortuna de 4,500 millones a cero. En 2022, la condenaron a 11 años y 3 meses de cárcel.\n\nLa lección para cualquier negocio: antes de creerle a la historia, pide ver el producto funcionando.\n\n¿Conoces otra startup que vendía puro cuento? Cuéntanos en los comentarios.\n\nFoto de portada: [crédito pendiente].",
+  "fuentes": [
+    "SEC, «Theranos, CEO Holmes, and Former President Balwani Charged With Massive Fraud», comunicado 2018-41, 14 de marzo de 2018: https://www.sec.gov/news/press-release/2018-41",
+    "TIME, «Theranos Blood Tests Questioned by Wall Street Journal Report», 15 de octubre de 2015: https://time.com/4075198/theranos-blood-tests-wsj/",
+    "CNN Money, «From $4.5 billion to $0: Forbes revalues Elizabeth Holmes' worth», 1 de junio de 2016: https://money.cnn.com/2016/06/01/technology/elizabeth-holmes-theranos-forbes/",
+    "CBS News, «Elizabeth Holmes sentenced to more than 11 years in prison», 18 de noviembre de 2022: https://www.cbsnews.com/news/elizabeth-holmes-sentenced-theranos-fraud-11-years",
+    "Britannica, «Theranos Inc.» (fundación en 2003, a los 19 años; valuación de 9,000 millones según Forbes): https://www.britannica.com/topic/Theranos-Inc",
+    "Cálculo propio: 9,000,000,000 / 100,000 = 90,000."
+  ]
+}

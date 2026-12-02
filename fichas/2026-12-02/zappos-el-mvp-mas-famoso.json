@@ -1,0 +1,145 @@
+{
+  "id": "zappos-el-mvp-mas-famoso",
+  "fecha": "2026-12-02",
+  "seccion": "Para tu negocio",
+  "personaje": "ganzulfo",
+  "slides": [
+    {
+      "tipo": "portada",
+      "titulo": "Zappos empezó con fotos de zapatos ajenos.",
+      "pista": "Y Amazon la acabó comprando por 1,200 millones de dólares.",
+      "foto": "assets/fotos/ilu-cohete.jpg",
+      "filtro": "rosa",
+      "foto_pos": "50% 35%",
+      "credito": "Ilustración: Moneta con IA"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "¿MVP? ¿Qué es eso?",
+      "titulo": "Lo más chiquito que te dice si alguien va a pagar.",
+      "cuerpo": "Producto mínimo viable. Lo haces antes de rentar bodega, contratar gente o programar seis meses."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "1999",
+      "titulo": "Nick Swinmurn quería vender zapatos por internet.",
+      "cuerpo": "Nadie sabía si la gente iba a comprar zapatos sin probárselos. Él tampoco.",
+      "ganso": "cara_lab"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "El trato",
+      "titulo": "Fue a una zapatería y les propuso esto:",
+      "cuerpo": "«Les tomo fotos, las subo, y si alguien las compra, se las pago a precio completo.» Le dijeron que sí."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Cero bodega",
+      "titulo": "No tenía ni un par propio.",
+      "cuerpo": "Le llegaron unos cuantos pedidos. Compraba el par en la tienda y lo mandaba. Sin margen, pero con la respuesta que buscaba: sí compraban."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Con la prueba en la mano",
+      "titulo": "Levantó 150,000 dólares y renunció a su trabajo.",
+      "cuerpo": "Después llegaron 500,000 de Venture Frogs, el fondo de Tony Hsieh, que luego sería el director de Zappos."
+    },
+    {
+      "tipo": "grafica",
+      "etiqueta": "Ya en serio",
+      "grafica": "linea",
+      "titulo": "De 70 a 597 millones de dólares en tres años.",
+      "serie": [
+        [
+          "2003",
+          70
+        ],
+        [
+          "2004",
+          184
+        ],
+        [
+          "2005",
+          370
+        ],
+        [
+          "2006",
+          597
+        ]
+      ],
+      "unidad": "Ventas de Zappos, millones de dólares",
+      "nota": "y todo empezó con fotos.",
+      "fuente": "Fortune, 5 de septiembre de 2012."
+    },
+    {
+      "tipo": "cuenta",
+      "etiqueta": "Saca la cuenta",
+      "titulo": "Crecer rápido no te garantiza ganar:",
+      "filas": [
+        [
+          "Ventas de 2003",
+          "70 millones"
+        ],
+        [
+          "Ventas de 2006",
+          "597 millones"
+        ],
+        [
+          "Crecimiento",
+          "8.5 veces"
+        ],
+        [
+          "Ganancia en 2006",
+          "1 a 2 %"
+        ]
+      ],
+      "nota": "vendía mucho, ganaba poquito.",
+      "fuente": "Fortune, 5 de septiembre de 2012. Cálculo propio: 597 / 70 = 8.5."
+    },
+    {
+      "tipo": "grafica",
+      "etiqueta": "La venta",
+      "grafica": "barras",
+      "titulo": "En 2009, Amazon la compró. Y el precio subió en el camino.",
+      "serie": [
+        [
+          "Cuando se reportó el trato",
+          928,
+          "928"
+        ],
+        [
+          "Cuando se cerró",
+          1200,
+          "1,200"
+        ]
+      ],
+      "unidad": "Millones de dólares",
+      "cuerpo": "Amazon pagó con sus acciones. Como subieron antes del cierre, el trato terminó valiendo unos 1,200 millones.",
+      "fuente": "TechCrunch, 2 de noviembre de 2009."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Tu versión",
+      "titulo": "¿Cuáles son las fotos ajenas de tu negocio?",
+      "cuerpo": "Una página con preventa. Un formulario con precio. Un servicio que haces a mano antes de automatizarlo. Si alguien paga, ya tienes tu respuesta.",
+      "ganso": "cara_numeros"
+    },
+    {
+      "tipo": "leccion",
+      "etiqueta": "Lo que te llevas",
+      "titulo": "Antes de construir, [[averigua si te van a comprar.]]",
+      "cuerpo": "Si nadie paga por la versión fea, nadie va a pagar por la bonita."
+    },
+    {
+      "tipo": "cierre",
+      "titulo": "Valida antes de gastar.",
+      "cuerpo": "Más métodos de startup, con casos reales y sus números."
+    }
+  ],
+  "caption": "¿MVP? Producto mínimo viable: lo más chiquito que te dice si alguien va a pagar, antes de gastar en bodega, gente o meses de programación.\n\nEl ejemplo clásico es Zappos. En 1999, Nick Swinmurn le propuso a una zapatería: «Les tomo fotos, las subo, y si alguien las compra, se las pago a precio completo». Le llegaron unos cuantos pedidos, compraba el par en la tienda y lo mandaba. Con esa prueba levantó dinero.\n\nZappos pasó de vender 70 millones de dólares en 2003 a 597 millones en 2006, con una ganancia de apenas 1 a 2 %. En 2009, Amazon la compró por unos 1,200 millones.\n\nAntes de construir, averigua si te van a comprar. ¿Qué MVP le harías a tu idea? Cuéntanos en los comentarios.",
+  "fuentes": [
+    "Fortune, «Nick Swinmurn: Zappos' silent founder», 5 de septiembre de 2012: https://fortune.com/2012/09/05/nick-swinmurn-zappos-silent-founder",
+    "TechCrunch, «Amazon Closes Zappos Deal, Ends Up Paying $1.2 Billion», 2 de noviembre de 2009: https://techcrunch.com/2009/11/02/amazon-closes-zappos-deal-ends-up-paying-1-2-billion/",
+    "Cálculo propio: 597 / 70 = 8.5."
+  ]
+}

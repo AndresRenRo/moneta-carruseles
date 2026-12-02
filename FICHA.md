@@ -43,3 +43,7 @@ La pieza diaria lleva 8 slides; las especiales pueden llegar a 15. El primero es
 ## Fotos
 
 Solo se usan fotos que Andrés aporte o apruebe, con su crédito en la lámina y en el caption. Ningún agente descarga fotos de internet por su cuenta.
+
+| grafica | `etiqueta`, `titulo`, `grafica` (`linea` o `barras`), `serie` ([["etiqueta", número, "texto opcional"], ...]), `unidad`, `cuerpo`, `nota`, `fuente`, `resalta` (índice de la barra destacada; por defecto la última) | Gráfica sencilla con la marca: línea con área o barras con su valor encima |
+
+Cualquier slide interior acepta `ganso` (por ejemplo `cara_detective`, `cara_lab`, `cara_numeros`): Ganzulfo aparece abajo a la derecha, reaccionando. Úsalo en una o dos láminas con poco texto. Las portadas con foto llevan a Ganzulfo como sello chico junto al usuario.

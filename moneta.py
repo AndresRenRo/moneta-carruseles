@@ -31,7 +31,7 @@ SECCIONES = {
     "Para tu negocio":   dict(base=ROSA,  alt=PAPEL, traje="cara_lab"),
     "¿Cómo le hiciste?": dict(base=TINTA, alt=PAPEL, traje="cara_graznando"),
 }
-TIPOS = {"portada", "cifra", "cuenta", "texto", "leccion", "cierre"}
+TIPOS = {"portada", "cifra", "cuenta", "texto", "leccion", "grafica", "cierre"}
 DISCLAIMER = "Nada de lo que publica Moneta es recomendación de inversión."
 
 # ------------------------------------------------------------------ chequeo automático
@@ -78,6 +78,11 @@ def revisar(f):
             err.append(f"slide {i}: el tipo cifra necesita «cifra»")
         if t == "cuenta" and not s.get("filas"):
             err.append(f"slide {i}: el tipo cuenta necesita «filas»")
+        if t == "grafica":
+            if s.get("grafica") not in ("linea", "barras"):
+                err.append(f"slide {i}: «grafica» debe ser linea o barras")
+            if not s.get("serie") or any(len(x) < 2 or not isinstance(x[1], (int, float)) for x in s.get("serie", [])):
+                err.append(f"slide {i}: «serie» debe ser [[etiqueta, número, texto opcional], ...]")
         if not s.get("titulo") and t != "cifra":
             err.append(f"slide {i}: falta «titulo»")
     if sl and sl[0].get("tipo") != "portada":
@@ -226,6 +231,13 @@ def slide_html(f, i):
         col = (k + f'<p class="t" style="font-size:{px(96)};--hl:{hl}">{tx(s["titulo"])}</p>'
                + (f'<p class="b" style="font-size:{px(44)};margin-top:{px(56)}">{tx(s.get("cuerpo"))}</p>' if s.get("cuerpo") else ""))
         top, bottom = 86, 1210
+    elif t == "grafica":
+        col = (k + f'<p class="t" style="font-size:{px(70)};--hl:{hl}">{tx(s["titulo"])}</p>'
+               + f'<div style="margin-top:{px(44)}">{grafica(s, bg, fg, gris)}</div>'
+               + (f'<p class="b" style="font-size:{px(38)};margin-top:{px(36)}">{tx(s.get("cuerpo"))}</p>' if s.get("cuerpo") else "")
+               + (f'<p class="mano" style="position:static;font-size:{px(70)};color:{acento};margin-top:{px(24)};transform:rotate(-3deg)">{tx(s["nota"])}</p>' if s.get("nota") else "")
+               + (f'<p class="b" style="font-size:{px(26)};color:{gris};margin-top:auto;padding-top:{px(24)}">{tx(s["fuente"])}</p>' if s.get("fuente") else ""))
+        top, bottom = 86, 1210
     else:  # cierre
         col = (f'<p class="t" style="font-size:{px(96)}">{tx(s["titulo"])}</p>'
                + (f'<p class="b" style="font-size:{px(44)};margin-top:{px(40)};width:620px">{tx(s.get("cuerpo"))}</p>' if s.get("cuerpo") else "")
@@ -233,9 +245,49 @@ def slide_html(f, i):
                + f'<p class="k" style="font-size:24px;margin-top:22px;color:{PAPEL}">Link en el perfil</p>')
         top, bottom = 150, 1210
         extra = cara(sec["traje"], 500, 580, 790)
+    if s.get("ganso") and t not in ("portada", "cierre"):
+        extra += cara(s["ganso"], 300, 720, 905)
+        bottom = min(bottom, 920)
     pie = f'<div class="pie" style="color:{gris}"><span>{USUARIO}</span><span>{i + 1}/{n}</span></div>'
     return (f'<div class="sl" style="background:{bg};color:{fg}">'
             f'<div class="col" style="top:{top}px;height:{bottom - top}px">{col}</div>{extra}{pie}</div>')
+
+
+def grafica(s, bg, fg, gris):
+    """Gráfica simple en dos estilos: linea o barras. serie = [[etiqueta, valor, texto opcional], ...]"""
+    hi, lo = (TINTA, PAPEL) if bg == ROSA else (ROSA, "#D8D0C2") if bg == PAPEL else (ROSA, "#4A4F6A")
+    serie = s["serie"]
+    vals = [x[1] for x in serie]
+    txt = [tx(x[2]) if len(x) > 2 else f"{x[1]:,}" for x in serie]
+    mx = max(vals) or 1
+    alto = 470
+    if s["grafica"] == "barras":
+        resalta = s.get("resalta", len(serie) - 1)
+        cols = "".join(
+            f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">'
+            f'<p style="font-family:DM Mono;font-weight:500;font-size:{px(46)};letter-spacing:-.02em;margin-bottom:14px">{t_}</p>'
+            f'<div style="width:72%;height:{max(v / mx * (alto - 90), 6):.0f}px;background:{hi if j == resalta else lo}"></div></div>'
+            for j, (v, t_) in enumerate(zip(vals, txt)))
+        etiq = "".join(f'<p style="flex:1;text-align:center;font-size:{px(28)};line-height:1.25;padding:14px 8px 0">{tx(x[0])}</p>' for x in serie)
+        return (f'<div style="display:flex;gap:24px;height:calc({alto}px * var(--k));border-bottom:3px solid {fg}">{cols}</div>'
+                f'<div style="display:flex;gap:24px">{etiq}</div>'
+                + (f'<p class="k" style="font-size:{px(22)};color:{gris};margin-top:14px;letter-spacing:.1em">{tx(s["unidad"])}</p>' if s.get("unidad") else ""))
+    # linea
+    w, h, padx, top = 920, alto, 50, 70
+    n = len(serie)
+    pts = [(padx + j * (w - 2 * padx) / max(n - 1, 1), h - 60 - v / mx * (h - 60 - top)) for j, v in enumerate(vals)]
+    poly = " ".join(f"{x:.0f},{y:.0f}" for x, y in pts)
+    area = f"{padx},{h - 60} {poly} {w - padx},{h - 60}"
+    marcas = "".join(
+        f'<circle cx="{x:.0f}" cy="{y:.0f}" r="13" fill="{hi}"/>'
+        f'<text x="{x:.0f}" y="{y - 30:.0f}" text-anchor="middle" font-family="DM Mono" font-weight="500" font-size="38" fill="{fg}">{t_}</text>'
+        f'<text x="{x:.0f}" y="{h - 14}" text-anchor="middle" font-family="DM Mono" font-size="28" fill="{gris}">{tx(str(e[0]))}</text>'
+        for (x, y), t_, e in zip(pts, txt, serie))
+    return (f'<svg viewBox="0 0 {w} {h}" style="width:100%;height:calc({h}px * var(--k))">'
+            f'<polygon points="{area}" fill="{hi}" opacity=".16"/>'
+            f'<polyline points="{poly}" fill="none" stroke="{hi}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<line x1="{padx - 20}" y1="{h - 60}" x2="{w - padx + 20}" y2="{h - 60}" stroke="{fg}" stroke-width="3"/>{marcas}</svg>'
+            + (f'<p class="k" style="font-size:{px(22)};color:{gris};margin-top:6px;letter-spacing:.1em">{tx(s["unidad"])}</p>' if s.get("unidad") else ""))
 
 
 FILTROS = {
@@ -247,24 +299,43 @@ IMG_FILTRO = {"rosa": "grayscale(1) contrast(1.35) brightness(1.3)", "byn": "gra
 
 
 def portada_foto(f, s, n, etiqueta):
-    """Portada con foto a sangre. Campos: foto (ruta desde la raíz del repo), filtro (rosa|byn|natural), credito, anos."""
+    """Portada con foto o ilustración. Campos: foto (ruta desde la raíz del repo), filtro (rosa|byn|natural),
+    credito (obligatorio; «Foto: …» si no trae dos puntos), anos, foto_pos (object-position), modo (sangre|arriba)."""
     filtro = s.get("filtro", "rosa")
     foto = (RAIZ / s["foto"]).resolve()
+    pos = s.get("foto_pos", "50% 30%")
     acento = PAPEL if filtro == "rosa" else ROSA
-    grad = ('<div class="cap" style="background:linear-gradient(180deg,rgba(32,36,58,.55) 0%,rgba(32,36,58,0) 18%,'
-            'rgba(32,36,58,0) 42%,rgba(32,36,58,.92) 70%,#20243A 100%)"></div>')
-    capas = (f'<img class="cap" src="file://{foto}" style="object-fit:cover;filter:{IMG_FILTRO[filtro]}">'
-             + FILTROS[filtro] + grad)
-    arriba = (f'<p class="k" style="position:absolute;left:80px;top:86px;color:{acento}">{tx(etiqueta)}</p>'
+    cred = s.get("credito", "")
+    cred = cred if ":" in cred else f"Foto: {cred}"
+    img = (f'<img class="cap" src="file://{foto}" style="object-fit:cover;object-position:{pos};filter:{IMG_FILTRO[filtro]}">'
+           + FILTROS[filtro])
+    sec = SECCIONES[f["seccion"]]
+    if s.get("modo") == "arriba":
+        bg, fg = PAPEL, TINTA
+        capas = f'<div style="position:absolute;left:0;top:0;width:{W}px;height:640px;overflow:hidden">{img}</div>'
+        col_top, col_h, hl, tam = 690, 520, ROSA, 84
+        nota_css = f"left:80px;top:530px;width:600px;color:{PAPEL};transform:rotate(-4deg)"
+        k_color = PAPEL if filtro == "rosa" else ROSA
+        gris = GRIS
+    else:
+        bg, fg = NOCHE, PAPEL
+        grad = ('<div class="cap" style="background:linear-gradient(180deg,rgba(32,36,58,.55) 0%,rgba(32,36,58,0) 18%,'
+                'rgba(32,36,58,0) 42%,rgba(32,36,58,.92) 70%,#20243A 100%)"></div>')
+        capas = img + grad
+        col_top, col_h, hl, tam = 640, 570, ROSA, 112
+        nota_css = f"right:90px;top:430px;width:320px;text-align:right;color:{acento};transform:rotate(-6deg)"
+        k_color = acento
+        gris = PAPEL
+    arriba = (f'<p class="k" style="position:absolute;left:80px;top:86px;color:{k_color}">{tx(etiqueta)}</p>'
               + (f'<p class="k" style="position:absolute;right:80px;top:86px;color:{PAPEL};letter-spacing:.1em">{tx(s["anos"])}</p>' if s.get("anos") else "")
-              + (f'<p class="k" style="position:absolute;right:80px;top:132px;font-size:17px;color:{PAPEL};opacity:.75;letter-spacing:.12em">Foto: {tx(s["credito"])}</p>' if s.get("credito") else ""))
-    nota = (f'<p class="mano" style="right:90px;top:430px;width:320px;text-align:right;font-size:72px;color:{acento};transform:rotate(-6deg)">{tx(s["nota"])}</p>' if s.get("nota") else "")
-    titulo = tx(s["titulo"])
-    col = (f'<p class="t" style="font-size:{px(118)};--hl:{ROSA}">{titulo}</p>'
-           + (f'<p class="b" style="font-size:{px(40)};margin-top:{px(30)}">{tx(s.get("pista"))}</p>' if s.get("pista") else ""))
-    pie = f'<div class="pie" style="color:{PAPEL};opacity:.85"><span>{USUARIO}</span><span>1/{n}</span></div>'
-    return (f'<div class="sl" style="background:{NOCHE};color:{PAPEL}">{capas}{arriba}{nota}'
-            f'<div class="col" style="top:640px;height:570px;justify-content:flex-end">{col}</div>{pie}</div>')
+              + (f'<p class="k" style="position:absolute;right:80px;top:132px;font-size:17px;color:{PAPEL};opacity:.8;letter-spacing:.12em">{tx(cred)}</p>' if s.get("credito") else ""))
+    nota = (f'<p class="mano" style="{nota_css};font-size:68px">{tx(s["nota"])}</p>' if s.get("nota") else "")
+    col = (f'<p class="t" style="font-size:{px(tam)};--hl:{hl}">{tx(s["titulo"])}</p>'
+           + (f'<p class="b" style="font-size:{px(38)};margin-top:{px(28)}">{tx(s.get("pista"))}</p>' if s.get("pista") else ""))
+    sello = cara(sec["traje"], 74, 76, 1250)
+    pie = (f'<div class="pie" style="color:{gris};opacity:.85"><span style="padding-left:84px">{USUARIO}</span><span>1/{n}</span></div>')
+    return (f'<div class="sl" style="background:{bg};color:{fg}">{capas}{arriba}{nota}'
+            f'<div class="col" style="top:{col_top}px;height:{col_h}px;justify-content:flex-end">{col}</div>{sello}{pie}</div>')
 
 
 def documento(cuerpo, w=W, h=HT, extra_css=""):
