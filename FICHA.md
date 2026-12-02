@@ -26,7 +26,7 @@ El 1 es siempre `portada` y el 8 siempre `cierre`. Del 2 al 7 se combinan `cifra
 
 | tipo | campos | cómo se ve |
 |---|---|---|
-| portada | `titulo` (máx. 70 caracteres), `pista`, `nota` | Etiqueta de sección, la pregunta en grande, la pista, Ganzulfo con su traje y la nota a mano |
+| portada | `titulo` (máx. 70 caracteres), `pista`, `nota`; opcionales `foto`, `filtro`, `credito`, `anos` | Etiqueta de sección, la pregunta en grande, la pista, Ganzulfo con su traje y la nota a mano. Con `foto` (ruta en `assets/fotos/`), la foto va a sangre y sustituye a Ganzulfo; `filtro` es `rosa` (duotono de marca, por defecto), `byn` o `natural`; `credito` es obligatorio con foto y se imprime como «Foto: …»; `anos` va arriba a la derecha (ej. «1930 — 2026») |
 | cifra | `etiqueta`, `cifra`, `titulo`, `cuerpo` | La cifra enorme en DM Mono; debajo, el título que la explica y el cuerpo |
 | cuenta | `etiqueta`, `titulo`, `filas` ([["concepto", "valor"], ...]), `nota`, `fuente` | Tabla de la cuenta, nota a mano y la fuente en chico |
 | texto | `etiqueta`, `titulo`, `cuerpo` | Título grande y cuerpo, sin cifra |
@@ -39,3 +39,7 @@ El 1 es siempre `portada` y el 8 siempre `cierre`. Del 2 al 7 se combinan `cifra
 - Fecha en todo dato; nunca «actualmente».
 - Sin emojis, sin groserías y sin el contraste «No es X, es Y».
 - Textos cortos: la plantilla reduce la letra si algo no cabe y avisa; si aun así no cabe, hay que cortar texto (nunca cifras).
+
+## Fotos
+
+Solo se usan fotos que Andrés aporte o apruebe, con su crédito en la lámina y en el caption. Ningún agente descarga fotos de internet por su cuenta.

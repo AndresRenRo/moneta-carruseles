@@ -152,6 +152,7 @@ html,body{{margin:0;padding:0}}
 .row{{display:flex;justify-content:space-between;align-items:baseline;gap:30px;border-bottom:3px solid currentColor;padding:20px 0 16px;font-family:'DM Mono',monospace;font-weight:500}}
 .row:last-child{{border-bottom:none}}
 .btn{{display:inline-block;background:{ROSA};color:{TINTA};font-weight:700;line-height:1;padding:26px 38px 28px}}
+.cap{{position:absolute;inset:0;width:100%;height:100%}}
 .hl{{background:linear-gradient(transparent 72%, var(--hl) 72%, var(--hl) 100%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
 """
 
@@ -197,6 +198,8 @@ def slide_html(f, i):
     etiqueta = s.get("etiqueta") or (f["seccion"] if t == "portada" else "")
     k = f'<p class="k" style="color:{acento};margin-bottom:{px(40)}">{tx(etiqueta)}</p>' if etiqueta and t != "cierre" else ""
     extra = ""
+    if t == "portada" and s.get("foto"):
+        return portada_foto(f, s, n, etiqueta)
     if t == "portada":
         col = (k + f'<p class="t" style="font-size:{px(118)}">{tx(s["titulo"])}</p>'
                + (f'<p class="b" style="font-size:{px(44)};margin-top:{px(36)}">{tx(s.get("pista"))}</p>' if s.get("pista") else ""))
@@ -233,6 +236,35 @@ def slide_html(f, i):
     pie = f'<div class="pie" style="color:{gris}"><span>{USUARIO}</span><span>{i + 1}/{n}</span></div>'
     return (f'<div class="sl" style="background:{bg};color:{fg}">'
             f'<div class="col" style="top:{top}px;height:{bottom - top}px">{col}</div>{extra}{pie}</div>')
+
+
+FILTROS = {
+    "rosa": f'<div class="cap" style="background:{ROSA};mix-blend-mode:multiply"></div><div class="cap" style="background:{NOCHE};mix-blend-mode:lighten"></div>',
+    "byn": "",
+    "natural": "",
+}
+IMG_FILTRO = {"rosa": "grayscale(1) contrast(1.35) brightness(1.3)", "byn": "grayscale(1) contrast(1.1)", "natural": "none"}
+
+
+def portada_foto(f, s, n, etiqueta):
+    """Portada con foto a sangre. Campos: foto (ruta desde la raíz del repo), filtro (rosa|byn|natural), credito, anos."""
+    filtro = s.get("filtro", "rosa")
+    foto = (RAIZ / s["foto"]).resolve()
+    acento = PAPEL if filtro == "rosa" else ROSA
+    grad = ('<div class="cap" style="background:linear-gradient(180deg,rgba(32,36,58,.55) 0%,rgba(32,36,58,0) 18%,'
+            'rgba(32,36,58,0) 42%,rgba(32,36,58,.92) 70%,#20243A 100%)"></div>')
+    capas = (f'<img class="cap" src="file://{foto}" style="object-fit:cover;filter:{IMG_FILTRO[filtro]}">'
+             + FILTROS[filtro] + grad)
+    arriba = (f'<p class="k" style="position:absolute;left:80px;top:86px;color:{acento}">{tx(etiqueta)}</p>'
+              + (f'<p class="k" style="position:absolute;right:80px;top:86px;color:{PAPEL};letter-spacing:.1em">{tx(s["anos"])}</p>' if s.get("anos") else "")
+              + (f'<p class="k" style="position:absolute;right:80px;top:132px;font-size:17px;color:{PAPEL};opacity:.75;letter-spacing:.12em">Foto: {tx(s["credito"])}</p>' if s.get("credito") else ""))
+    nota = (f'<p class="mano" style="right:90px;top:430px;width:320px;text-align:right;font-size:72px;color:{acento};transform:rotate(-6deg)">{tx(s["nota"])}</p>' if s.get("nota") else "")
+    titulo = tx(s["titulo"])
+    col = (f'<p class="t" style="font-size:{px(118)};--hl:{ROSA}">{titulo}</p>'
+           + (f'<p class="b" style="font-size:{px(40)};margin-top:{px(30)}">{tx(s.get("pista"))}</p>' if s.get("pista") else ""))
+    pie = f'<div class="pie" style="color:{PAPEL};opacity:.85"><span>{USUARIO}</span><span>1/{n}</span></div>'
+    return (f'<div class="sl" style="background:{NOCHE};color:{PAPEL}">{capas}{arriba}{nota}'
+            f'<div class="col" style="top:640px;height:570px;justify-content:flex-end">{col}</div>{pie}</div>')
 
 
 def documento(cuerpo, w=W, h=HT, extra_css=""):
