@@ -6,8 +6,8 @@
   "slides": [
     {
       "tipo": "portada",
-      "titulo": "Se fue Warren Buffett. Y nos dejó la mejor cuenta de la historia.",
-      "pista": "Murió a los 96 años. Esto es lo que vale la pena quedarse de él.",
+      "titulo": "Se fue el GOAT de las inversiones.",
+      "pista": "Warren Buffett murió a los 96 años. Y nos dejó la mejor cuenta de la historia.",
       "nota": "gracias, maestro."
     },
     {
@@ -41,9 +41,18 @@
       "etiqueta": "Saca la cuenta",
       "titulo": "Si alguien te promete 5 % al mes:",
       "filas": [
-        ["Buffett, al año", "19.9 %"],
-        ["Te prometen, al año", "79.6 %"],
-        ["Veces Buffett", "4"]
+        [
+          "Buffett, al año",
+          "19.9 %"
+        ],
+        [
+          "Te prometen, al año",
+          "79.6 %"
+        ],
+        [
+          "Veces Buffett",
+          "4"
+        ]
       ],
       "nota": "¿cuatro veces el mejor de la historia? ajá.",
       "fuente": "Cálculo propio: 1.05 elevado a 12 = 1.796; 79.6 entre 19.9 = 4."
@@ -60,7 +69,7 @@
       "cuerpo": "Aquí le seguimos sacando la cuenta a los grandes."
     }
   ],
-  "caption": "Se fue el más grande. Warren Buffett murió el 1 de diciembre de 2026, a los 96 años. Berkshire Hathaway lo anunció ese mismo día.\n\nSus números: de 1965 a 2024, la acción de Berkshire Hathaway rindió 19.9 % al año en promedio, contra 10.4 % del S&P 500 con dividendos. En total, 5,502,284 %. Mil dólares de 1964 se volvieron unos 55 millones (cálculo propio). Y en 2025 seguía en la casa que compró en 1958 por 31,500 dólares.\n\nLa lección que nos deja para siempre: si alguien te promete 5 % al mes, te está prometiendo 79.6 % al año, cuatro veces lo que logró el mejor inversionista de la historia. Probablemente es estafa.\n\nSu último mensaje de Acción de Gracias fue sobre la bondad: dijo que también se capitaliza, «y a mejor tasa que cualquier cosa que Charlie y yo compramos».\n\n¿Qué te enseñó Buffett a ti? Cuéntanos en los comentarios.\n\nNada de lo que publica Moneta es recomendación de inversión.",
+  "caption": "Se fue el GOAT de las inversiones. Warren Buffett murió el 1 de diciembre de 2026, a los 96 años. Berkshire Hathaway lo anunció ese mismo día.\n\nSus números: de 1965 a 2024, la acción de Berkshire Hathaway rindió 19.9 % al año en promedio, contra 10.4 % del S&P 500 con dividendos. En total, 5,502,284 %. Mil dólares de 1964 se volvieron unos 55 millones (cálculo propio). Y en 2025 seguía en la casa que compró en 1958 por 31,500 dólares.\n\nLa lección que nos deja para siempre: si alguien te promete 5 % al mes, te está prometiendo 79.6 % al año, cuatro veces lo que logró el mejor inversionista de la historia. Probablemente es estafa.\n\nSu último mensaje de Acción de Gracias fue sobre la bondad: dijo que también se capitaliza, «y a mejor tasa que cualquier cosa que Charlie y yo compramos».\n\n¿Qué te enseñó Buffett a ti? Cuéntanos en los comentarios.\n\nNada de lo que publica Moneta es recomendación de inversión.",
   "fuentes": [
     "Berkshire Hathaway, comunicado «Berkshire Hathaway Announces the Passing of Warren E. Buffett, its Chairman Emeritus», 1 de diciembre de 2026 (Business Wire): https://www.businesswire.com/news/home/20261201817704/en/Berkshire-Hathaway-Announces-the-Passing-of-Warren-E.-Buffett-its-Chairman-Emeritus",
     "Fox Business, «Warren Buffett, billionaire investor who built Berkshire Hathaway, dies at 96», 1 de diciembre de 2026: https://www.foxbusiness.com/business-leaders/warren-buffett-billionaire-investor-who-built-berkshire-hathaway-dies-96",
