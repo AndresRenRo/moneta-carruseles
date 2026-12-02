@@ -33,18 +33,24 @@ Andrés aprobó este estilo de portada el 2 de diciembre de 2026. Todas las port
 
 ## Biblioteca de imágenes
 
-Solo se usan imágenes de `assets/fotos/`: ilustraciones de Moneta y fotos que Andrés aporte o apruebe, con su crédito. Ningún agente descarga fotos de internet.
+Solo se usan imágenes de `assets/fotos/`: ilustraciones de Moneta (Midjourney, mismo sref, «Ilustración: Moneta con IA») y fotos que Andrés aporte o apruebe, con su crédito. Ningún agente descarga fotos de internet. El nombre de cada archivo dice su tema; elige por tema y no repitas una imagen que se haya usado en las últimas dos semanas (revisa las portadas recientes en Notion). La hoja de contacto está en `assets/referencias/Moneta_Biblioteca.jpg`.
 
-| Archivo | Sirve para |
-|---|---|
-| `ilu-billetes.jpg` | dinero, márgenes, precios, promesas de gurús, «saca la cuenta» |
-| `ilu-bolsa.jpg` | bolsa, mercados, inversión, ecosistema de startups, Big players |
-| `ilu-banco.jpg` | bancos, fintech, instituciones, regulación |
-| `ilu-cohete.jpg` | startups, lanzamientos, MVP, crecimiento |
-| `buffett.jpg` | Warren Buffett (Foto: The Wall Street Journal) |
-| `holmes.jpg`, `burry.jpg` | Elizabeth Holmes, Michael Burry (crédito pendiente) |
+| Tema | Archivos | Sirve para |
+|---|---|---|
+| Bolsa y mercados | `bolsa-*` (edificios, barras con gente, templo, mano sobre la gráfica, podio) | Big players, valuaciones, bolsa, bancos, regulación |
+| Dinero | `dinero-*`, `ilu-billetes` | márgenes, precios, rondas, promesas de gurús, «saca la cuenta» |
+| IA | `ia-*` (chips, hardware, servidor en llamas, cerebros, programador, cabezas surrealistas, gorila, dinosaurios) | modelos nuevos, NVIDIA, centros de datos, IA en el negocio; el gorila y los dinosaurios para «gigante contra chico» o «viejo contra nuevo» |
+| Startups | `startup-*`, `ilu-cohete` (cohetes, foco, barras con escritorio) | lanzamientos, crecimiento, ideas, MVP |
+| Producto | `producto-*` (prototipo, taller, laboratorio, diseño 3D, camiseta) | construir, validar, MVP, manufactura |
+| Marketing y publicidad | `marketing-*`, `publicidad-*` (megáfono, lata, celular, espectacular) | anuncios, creator economy, ventas, marcas |
+| Negocios y personas | `negocios-*`, `emprendedor-*`, `retrato-*` | emprendedores, ejecutivos, perfiles (las personas son inventadas) |
+| Tecnología | `tecnologia-monitor-*` | software, apps, SaaS |
+| Varios | `ilu-banco`, `ilu-bolsa` | bancos y fintech; bolsa |
+| Fotos con crédito | `buffett.jpg` (The Wall Street Journal), `holmes.jpg`, `burry.jpg` (crédito pendiente) | solo para esas personas |
 
-Si ninguna imagen de la biblioteca le queda al tema, la portada se hace con el formato clásico de Ganzulfo (sin `foto`) y se anota en la pieza que hace falta una ilustración nueva.
+**Horizontales** (usa `modo: arriba` o ajusta `foto_pos`): bolsa-templo-1, bolsa-templo-2, bolsa-templo-cilindro, bolsa-templo-podio, dinero-fajos-2 y dinero-fajos-rosa.
+
+Si ninguna imagen le queda al tema, la portada se hace con el formato clásico de Ganzulfo (sin `foto`) y se anota en la pieza qué ilustración hace falta.
 
 ## Los Ganzulfos
 
