@@ -28,6 +28,7 @@ Revisa también lo que no son cifras:
 - Que no acuse a una persona real de estafa.
 - Que Vulpes solo aparezca contra promesas de gurús de IA, con cifras.
 - Que no haya groserías, emojis ni contrastes «No es X, es Y». Corre `python3 moneta.py revisar` sobre la ficha.
+- **El tono no es tuyo.** La voz de Moneta (`VOZ.md`) lleva humor a propósito: asteriscos, notas ácidas de Ganzulfo, «Ganzulfo explica». No lo suavices ni lo quites. Solo intervienes si un chiste cambia una cifra o su sentido, si un asterisco «corrige» con algo falso, o si se llama fraude o estafa a alguien sin que lo haya dicho un tribunal o un regulador. Una comparación exagerada vale si la cifra de al lado es exacta (por ejemplo: «vendía menos que el señor de la barbacoa» junto a «100,000 dólares»).
 
 ## PASO 3 — Decide
 

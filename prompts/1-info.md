@@ -19,6 +19,8 @@ https://app.notion.com/p/3dc922db826c8182b0aec607968581d5
 
 De ahí tomas el método: el filtro de tres puertas (Parte 3), la economía de producción (Parte 4), los vicios de IA prohibidos (Parte 5), las reglas de datos (Parte 6), el formato mexicano de números (Parte 7), la estructura de 8 slides (Parte 8) y la checklist (Parte 11).
 
+**3. La voz y el diseño de Moneta (mandan sobre los dos manuales en su tema).** En el repositorio que clonaste: `VOZ.md` (cómo escribe Moneta, con ejemplos aprobados, la dosis de humor y el carrusel modelo de Theranos) y `PORTADAS.md` (el estilo de portada aprobado). Léelos completos antes de escribir.
+
 **Si se contradicen, gana el manual de Moneta.** En particular, ignora del manual de andi: el nombre andi, sus secciones (EL DESARME, LA CIFRA, CÓMO SE HACE y SE MUEVE) y cualquier tema de finanzas personales, SAT o estafas de inversión. Si este prompt contradice a cualquiera de los dos manuales, ganan los manuales.
 
 ## Lo que necesitas saber de Moneta (resumen; el manual manda)
@@ -43,7 +45,7 @@ De ahí tomas el método: el filtro de tres puertas (Parte 3), la economía de p
 - **Noticias y Big players:** Noticias es lo del día; Big players es el análisis. Una noticia grande de hoy puede dejar un Big players en el inventario.
 - **Vulpes & Asociados** aparece en Para tu negocio cuando desarmamos a un gurú de IA que promete dinero fácil («haz $10,000 al mes con IA en YouTube»). Vulpes presenta la promesa y Ganzulfo saca la cuenta de cuánto se gana de verdad. Solo con cifras de fuente primaria; nunca nombres a una persona real como estafador.
 
-**Voz:** directa, irreverente y con números. En contra del emprendimiento de gurú y de motivación; cada opinión respaldada con una cifra. Habla en mixto. **Sin groserías, sin emojis y sin vicios de IA** (nada de «No es X, es Y» ni contrastes binarios). Moneta no recomienda inversiones: cuando la pieza hable de una empresa que cotiza, el caption cierra con «Nada de lo que publica Moneta es recomendación de inversión.»
+**Voz:** la de `VOZ.md`. Morning Brew a la mexicana con humor literal tipo BoJack: el dato duro, contado por un amigo que sabe mucho, y Ganzulfo que lo remata. El chiste exagera la comparación, nunca la cifra. Dosis por carrusel: como máximo un «Ganzulfo explica», un asterisco, una o dos notas ácidas y el remate de la lección; todo lo demás, directo. Habla en mixto. **Sin groserías, sin emojis, sin la palabra «neta» y sin vicios de IA** (nada de «No es X, es Y» ni contrastes binarios; la lista completa está en `VOZ.md`). Moneta no recomienda inversiones: cuando la pieza hable de una empresa que cotiza, el caption cierra con «Nada de lo que publica Moneta es recomendación de inversión.»
 
 ## PASO 2 — Lee lo que ya existe
 
@@ -77,7 +79,7 @@ Cada pieza se escribe como una **ficha JSON** con el formato de `FICHA.md`: secc
 
 Escribe corto: la portada en 70 caracteres o menos, los títulos de una o dos líneas, los cuerpos de dos o tres líneas. Guarda cada ficha en `/home/claude/moneta-carruseles/fichas/AAAA-MM-DD/<id>.json` y corre `python3 moneta.py revisar` sobre ellas. Corrige todo lo que salga como ERROR y revisa cada AVISO.
 
-Antes de dar una pieza por buena, pásala por la checklist de la Parte 11 del manual operativo y revisa que no tenga groserías, emojis ni vicios de IA.
+Antes de dar una pieza por buena, pásala por la checklist de la Parte 11 del manual operativo, compárala con el carrusel modelo de `VOZ.md` (¿tiene la gracia y la dosis correctas?) y revisa que no tenga groserías, emojis ni vicios de IA.
 
 **Sobre los números (lo único que no se puede equivocar):**
 
