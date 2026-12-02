@@ -59,16 +59,16 @@
     {
       "tipo": "grafica",
       "etiqueta": "La máquina",
-      "grafica": "barras",
+      "grafica": "puntos",
       "titulo": "Ofrecía 240 análisis. Su máquina sabía hacer 15. El resto, prestado.",
       "serie": [
         [
-          "Análisis que ofrecía",
+          "que ofrecía",
           240,
           "240"
         ],
         [
-          "Los que hacía su máquina",
+          "en su máquina",
           15,
           "15"
         ]
@@ -85,25 +85,11 @@
       "ganso": "cara_detective"
     },
     {
-      "tipo": "grafica",
+      "tipo": "cifra",
       "etiqueta": "La caída",
-      "grafica": "barras",
-      "titulo": "En un año, su fortuna pasó de 4,500 millones de dólares a cero.",
-      "serie": [
-        [
-          "2015",
-          4500,
-          "4,500"
-        ],
-        [
-          "2016",
-          0,
-          "0"
-        ]
-      ],
-      "unidad": "Fortuna de Holmes según Forbes, millones de dólares",
-      "cuerpo": "Forbes recalculó Theranos en 800 millones. Como los inversionistas cobran primero, la parte de Holmes ya no valía nada.",
-      "fuente": "CNN Money con datos de Forbes, 1 de junio de 2016."
+      "cifra": "$0",
+      "titulo": "valía la fortuna de Holmes en 2016, según Forbes.",
+      "cuerpo": "Un año antes eran 4,500 millones de dólares. Forbes recalculó Theranos en 800 millones y, como los inversionistas cobran primero, a ella no le quedó nada."
     },
     {
       "tipo": "cifra",

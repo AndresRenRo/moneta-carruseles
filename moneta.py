@@ -79,8 +79,8 @@ def revisar(f):
         if t == "cuenta" and not s.get("filas"):
             err.append(f"slide {i}: el tipo cuenta necesita «filas»")
         if t == "grafica":
-            if s.get("grafica") not in ("linea", "barras"):
-                err.append(f"slide {i}: «grafica» debe ser linea o barras")
+            if s.get("grafica") not in ("linea", "barras", "puntos"):
+                err.append(f"slide {i}: «grafica» debe ser linea, barras o puntos")
             if not s.get("serie") or any(len(x) < 2 or not isinstance(x[1], (int, float)) for x in s.get("serie", [])):
                 err.append(f"slide {i}: «serie» debe ser [[etiqueta, número, texto opcional], ...]")
         if not s.get("titulo") and t != "cifra":
@@ -261,6 +261,16 @@ def grafica(s, bg, fg, gris):
     txt = [tx(x[2]) if len(x) > 2 else f"{x[1]:,}" for x in serie]
     mx = max(vals) or 1
     alto = 470
+    if s["grafica"] == "puntos":
+        # serie = [[etiqueta del total, total], [etiqueta de la parte, parte]]: un cuadrito por unidad
+        total, parte = int(vals[0]), int(vals[1])
+        cols_n = 20 if total > 100 else 10
+        lado = 920 // cols_n - 8
+        cuad = "".join(f'<span style="width:{lado}px;height:{lado}px;background:{hi if j < parte else lo}"></span>' for j in range(total))
+        ley = (f'<p class="k" style="font-size:{px(24)};margin-top:22px;letter-spacing:.08em;display:flex;gap:34px;flex-wrap:wrap">'
+               f'<span><span style="display:inline-block;width:20px;height:20px;background:{hi};margin-right:10px;vertical-align:-2px"></span>{txt[1]} {tx(serie[1][0])}</span>'
+               f'<span><span style="display:inline-block;width:20px;height:20px;background:{lo};margin-right:10px;vertical-align:-2px"></span>{txt[0]} {tx(serie[0][0])}</span></p>')
+        return f'<div style="display:flex;flex-wrap:wrap;gap:8px">{cuad}</div>{ley}'
     if s["grafica"] == "barras":
         resalta = s.get("resalta", len(serie) - 1)
         cols = "".join(

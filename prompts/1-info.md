@@ -71,7 +71,7 @@ Investiga a fondo uno o dos casos que pasen el filtro y saca de 3 a 5 piezas rep
 
 Cada pieza se escribe como una **ficha JSON** con el formato de `FICHA.md`: sección, personaje, los 8 slides con su tipo y sus campos, el caption y las fuentes. La estructura de Moneta:
 - Slide 1, `portada`: la pregunta, una pista y una nota a mano corta. Sigue `PORTADAS.md`: elige una imagen de la biblioteca (`assets/fotos/`) que le quede al tema, con `filtro` «rosa» y su `credito`. Si ninguna le queda, usa la portada clásica sin `foto` y anótalo en «Notas».
-- Usa una `grafica` (línea o barras) en los interiores cuando una comparación o una evolución se entienda mejor dibujada, y pon `ganso` en una o dos láminas con poco texto.
+- Usa una `grafica` (línea, barras o puntos) en los interiores cuando una comparación o una evolución se entienda mejor dibujada, sin repetir el mismo tipo en un carrusel, y pon `ganso` en una o dos láminas con poco texto.
 - Slides 2 a 7: `cifra` (una cifra grande por slide con su explicación), al menos una `cuenta` («Saca la cuenta»; en Noticias es opcional), `texto` si hace falta, y casi siempre una `leccion` en el 7 (lo que te llevas, para el emprendedor).
 - Slide 8, `cierre`: una frase que invite a seguir a Moneta; el botón «Suscríbete gratis» lo pone la plantilla.
 
