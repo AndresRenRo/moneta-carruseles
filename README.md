@@ -22,6 +22,7 @@ python3 moneta.py disenar fichas/AAAA-MM-DD/*.json   # 8 PNG de 1080 x 1350 por 
 ```
 
 - `FICHA.md`: el formato de cada pieza.
+- `PORTADAS.md`: el estilo aprobado de portada, la biblioteca de imágenes y los Ganzulfos. Referencias en `assets/referencias/`.
 - `moneta.py`: el chequeo y el diseño. Colores, fondos y trajes por sección están en `SECCIONES`.
 - `render.js`: el renderizador (Playwright).
 - `assets/`: fuentes, dibujos de Ganzulfo y Vulpes, y logos.
