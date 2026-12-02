@@ -1,10 +1,10 @@
 Se fue el GOAT de las inversiones. Warren Buffett murió el 1 de diciembre de 2026, a los 96 años. Berkshire Hathaway lo anunció ese mismo día.
 
-Sus números: de 1965 a 2024, la acción de Berkshire Hathaway rindió 19.9 % al año en promedio, contra 10.4 % del S&P 500 con dividendos. En total, 5,502,284 %. Mil dólares de 1964 se volvieron unos 55 millones (cálculo propio). Y en 2025 seguía en la casa que compró en 1958 por 31,500 dólares.
+Compró su primera acción a los 11 años. Aprendió de Benjamin Graham. Solo invertía en lo que entendía, compraba para siempre y salía de compras cuando todos tenían miedo. Con eso, de 1965 a 2024 la acción de Berkshire rindió 19.9 % al año, contra 10.4 % del S&P 500.
+
+Y nunca dejó de ser codo: la misma casa desde 1958 y un desayuno de McDonald's de máximo 3.17 dólares.
 
 La lección que nos deja para siempre: si alguien te promete 5 % al mes, te está prometiendo 79.6 % al año, cuatro veces lo que logró el mejor inversionista de la historia. Probablemente es estafa.
-
-Su último mensaje de Acción de Gracias fue sobre la bondad: dijo que también se capitaliza, «y a mejor tasa que cualquier cosa que Charlie y yo compramos».
 
 ¿Qué te enseñó Buffett a ti? Cuéntanos en los comentarios.
 
@@ -19,3 +19,8 @@ Fuentes:
 - Fortune, «Billionaire Warren Buffett calls himself cheap, lives in same Nebraska house», 3 de abril de 2025: https://fortune.com/2025/04/03/billionaire-warren-buffett-calls-himself-cheap-lives-in-same-nebraska-house/
 - Cálculo propio: 1,000 × 55,023.84 = 55 millones; 1.05^12 = 1.796 (79.6 %); 79.6 / 19.9 = 4.
 - Foto de portada: The Wall Street Journal, «Warren Buffett, the Oracle of Omaha, dies at 96», 1 de diciembre de 2026: https://www.wsj.com/finance/investing/warren-buffett-the-oracle-of-omaha-dies-at-96-16de725d
+- The Motley Fool, «The Very First Stock Warren Buffett Ever Bought», 15 de marzo de 2014: https://www.fool.com/how-to-invest/2014/03/15/the-very-first-stock-warren-buffett-ever-bought.aspx
+- Cartas de Warren Buffett a los accionistas de Berkshire Hathaway: 1986 (miedo y codicia), 1988 (plazo para siempre), 2008 (precio y valor): https://www.berkshirehathaway.com/letters/letters.html
+- Money, «Here's What Warren Buffett Eats for Breakfast Every Day», 1 de febrero de 2017 (documental de HBO «Becoming Warren Buffett»): https://money.com/heres-what-warren-buffett-eats-for-breakfast-every-day/
+- Fortune, «Buffett's last lunch auction draws record $19 million bid», 18 de junio de 2022: https://fortune.com/2022/06/18/buffetts-last-lunch-auction-draws-record-19-million-bid/
+- The Giving Pledge, carta de Warren Buffett, 2010: https://givingpledge.org/pledge/warren-buffett/

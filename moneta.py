@@ -68,8 +68,8 @@ def revisar(f):
     if f["seccion"] not in SECCIONES:
         err.append(f"sección desconocida: {f['seccion']}")
     sl = f["slides"]
-    if len(sl) != 8:
-        err.append(f"deben ser 8 slides y hay {len(sl)}")
+    if not 8 <= len(sl) <= 15:
+        err.append(f"deben ser de 8 a 15 slides y hay {len(sl)}")
     for i, s in enumerate(sl, 1):
         t = s.get("tipo")
         if t not in TIPOS:
@@ -83,7 +83,7 @@ def revisar(f):
     if sl and sl[0].get("tipo") != "portada":
         err.append("el slide 1 debe ser portada")
     if sl and sl[-1].get("tipo") != "cierre":
-        err.append("el slide 8 debe ser cierre")
+        err.append("el último slide debe ser cierre")
     if not any(s.get("tipo") == "cuenta" for s in sl) and f["seccion"] != "Noticias":
         avi.append("no hay slide de «Saca la cuenta»")
     if not f["fuentes"]:
@@ -311,7 +311,8 @@ def disenar(fichas):
     # PDF de revisión por día: una página por pieza
     por_fecha = {}
     for f, out, pngs in piezas:
-        tn = "".join(f'<img src="file://{p}" style="position:absolute;left:{60 + (j % 4) * 336}px;top:{110 + (j // 4) * 450}px;width:320px;height:400px;box-shadow:0 0 0 2px rgba(28,26,23,.15)">'
+        cols, tw, th, dx, dy = (4, 320, 400, 336, 450) if len(pngs) <= 8 else (6, 210, 262, 222, 300)
+        tn = "".join(f'<img src="file://{p}" style="position:absolute;left:{60 + (j % cols) * dx}px;top:{110 + (j // cols) * dy}px;width:{tw}px;height:{th}px;box-shadow:0 0 0 2px rgba(28,26,23,.15)">'
                      for j, p in enumerate(pngs))
         cap = H.escape(f["caption"]).replace("\n", "<br>")
         fu = "".join(f"<p style='margin-top:8px'>{H.escape(x)}</p>" for x in f["fuentes"])

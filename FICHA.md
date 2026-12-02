@@ -1,6 +1,6 @@
 # La ficha de una pieza
 
-Cada carrusel de Moneta se describe en un archivo JSON. El agente de info la escribe, el verificador la corrige y el de diseño la convierte en 8 PNG con `python3 moneta.py disenar`.
+Cada carrusel de Moneta se describe en un archivo JSON. El agente de info la escribe, el verificador la corrige y el de diseño la convierte en PNG (uno por slide) con `python3 moneta.py disenar`.
 
 ```json
 {
@@ -8,7 +8,7 @@ Cada carrusel de Moneta se describe en un archivo JSON. El agente de info la esc
   "fecha": "2026-11-24",
   "seccion": "Big players",
   "personaje": "ganzulfo",
-  "slides": [ ...8 slides... ],
+  "slides": [ ...de 8 a 15 slides... ],
   "caption": "Texto del post. Puede tener saltos de línea con \\n.",
   "fuentes": ["Fuente primaria con fecha y URL", "Cálculo propio: ..."]
 }
@@ -20,9 +20,9 @@ Cada carrusel de Moneta se describe en un archivo JSON. El agente de info la esc
 - **personaje:** `ganzulfo` (por defecto) o `vulpes`. Con `vulpes`, la portada lleva al zorro en lugar de Ganzulfo; se usa en Para tu negocio cuando se desarma a un gurú de IA.
 - **caption:** el texto del post. Si la sección es Big players o habla de una empresa que cotiza, cierra con «Nada de lo que publica Moneta es recomendación de inversión.»
 
-## Los 8 slides
+## Los slides
 
-El 1 es siempre `portada` y el 8 siempre `cierre`. Del 2 al 7 se combinan `cifra`, `cuenta`, `texto` y `leccion`; debe haber al menos una `cuenta` («Saca la cuenta»), salvo en Noticias, y el 7 suele ser la `leccion`.
+La pieza diaria lleva 8 slides; las especiales pueden llegar a 15. El primero es siempre `portada` y el último siempre `cierre`. En medio se combinan `cifra`, `cuenta`, `texto` y `leccion`; debe haber al menos una `cuenta` («Saca la cuenta»), salvo en Noticias, y el penúltimo suele ser la `leccion`.
 
 | tipo | campos | cómo se ve |
 |---|---|---|
