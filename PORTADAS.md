@@ -12,7 +12,7 @@ Andrés aprobó este estilo de portada el 2 de diciembre de 2026. Todas las port
 - **Título:** Fraunces 900, grande, de una a tres líneas, abajo. Puede llevar una palabra subrayada en rosa con `[[...]]`.
 - **Pista:** DM Sans, una o dos líneas, debajo del título.
 - **Nota a mano** opcional en Reenie Beanie, corta y con actitud («gracias, maestro.», «ajá, claro», «va por tu nómina»).
-- **Ganzulfo:** sello chico abajo a la izquierda, junto a @moneta.negocios, con el traje de la sección. En los interiores aparece en una o dos láminas reaccionando (campo `ganso`), y grande en el cierre.
+- **Ganzulfo:** no va en la portada (Andrés quitó el sello el 2 de diciembre de 2026). Aparece en una o dos láminas interiores reaccionando (campo `ganso`) y grande en el cierre.
 
 ## Dos maquetas
 

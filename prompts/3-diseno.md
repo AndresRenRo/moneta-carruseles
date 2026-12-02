@@ -30,7 +30,7 @@ Abre cada PNG (con la herramienta para leer imágenes) y revisa:
 - que ningún texto se encime con otro ni con Ganzulfo, y que nada se salga de la lámina;
 - que las cifras grandes se lean completas;
 - que el fondo y el traje correspondan a la sección;
-- que la portada siga `PORTADAS.md` y se parezca a las referencias de `assets/referencias/portadas/`: imagen a sangre o arriba, título legible sobre el degradado, crédito visible y el sello de Ganzulfo abajo a la izquierda;
+- que la portada siga `PORTADAS.md` y se parezca a las referencias de `assets/referencias/portadas/`: imagen a sangre o arriba, título legible sobre el degradado y crédito visible (sin Ganzulfo en la portada);
 - que no haya texto cortado o con letra demasiado chica (el diseñador avisa cuando reduce la letra; si la redujo a menos del 80 %, mejora el texto).
 
 Si algo falla, ajusta la ficha (menos palabras, cortes de línea, un título más corto), vuelve a correr `revisar` y `disenar`, y revisa otra vez. Máximo tres vueltas por pieza; si no queda, déjala sin diseñar y explícalo.

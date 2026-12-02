@@ -332,10 +332,9 @@ def portada_foto(f, s, n, etiqueta):
     nota = (f'<p class="mano" style="{nota_css};font-size:68px">{tx(s["nota"])}</p>' if s.get("nota") else "")
     col = (f'<p class="t" style="font-size:{px(tam)};--hl:{hl}">{tx(s["titulo"])}</p>'
            + (f'<p class="b" style="font-size:{px(38)};margin-top:{px(28)}">{tx(s.get("pista"))}</p>' if s.get("pista") else ""))
-    sello = cara(sec["traje"], 74, 76, 1250)
-    pie = (f'<div class="pie" style="color:{gris};opacity:.85"><span style="padding-left:84px">{USUARIO}</span><span>1/{n}</span></div>')
+    pie = (f'<div class="pie" style="color:{gris};opacity:.85"><span>{USUARIO}</span><span>1/{n}</span></div>')
     return (f'<div class="sl" style="background:{bg};color:{fg}">{capas}{arriba}{nota}'
-            f'<div class="col" style="top:{col_top}px;height:{col_h}px;justify-content:flex-end">{col}</div>{sello}{pie}</div>')
+            f'<div class="col" style="top:{col_top}px;height:{col_h}px;justify-content:flex-end">{col}</div>{pie}</div>')
 
 
 def documento(cuerpo, w=W, h=HT, extra_css=""):
