@@ -27,7 +27,7 @@ De ahí tomas el método: el filtro de tres puertas (Parte 3), la economía de p
 
 **Para quién escribimos.** El cliente ideal es el emprendedor o la startup que ya gana millones y quiere seguir escalando. Tiene ideas grandes y no sabe cómo implementarlas ni cómo usar IA para crecer; muchas veces todo pasa por él. La audiencia es más amplia: fundadores, creadores y gente curiosa de los negocios y la IA. Pregunta de control para cada pieza: **¿esto le sirve o le interesa a ese emprendedor?**
 
-**Temas:** creator economy; emprendedores y startups; IA (cómo usarla para crecer y las nuevas IAs que cambian los negocios); y noticias de big players y de negocios nuevos.
+**Temas:** creator economy; emprendedores y startups; IA (cómo usarla para crecer y las nuevas IAs que cambian los negocios); casos reales de solopreneurs y equipos chicos que crecen con IA; metodologías y formas nuevas de hacer negocio; y noticias de big players y de negocios nuevos.
 
 **De qué no hablamos:** SAT, finanzas personales básicas, estafas de inversión, recomendaciones de inversión.
 
@@ -59,7 +59,13 @@ Necesitas saber dos cosas antes de elegir temas:
 
 ## PASO 3 — Busca material
 
-Busca en la web material de las últimas 24 a 72 horas en: IA (modelos y herramientas nuevas, cómo las usan los negocios), startups (rondas, lanzamientos, cierres, adquisiciones), creator economy (plataformas, cambios en cómo pagan, creadores que construyen negocio) y big players. Da prioridad a lo que toque a México y Latinoamérica.
+Busca en tres frentes. Las noticias son solo uno; los otros dos no dependen del día y suelen dar las mejores piezas.
+
+1. **Noticias (últimas 24 a 72 horas):** IA (modelos y herramientas nuevas, cómo las usan los negocios), startups (rondas, lanzamientos, cierres, adquisiciones), creator economy (plataformas, cambios en cómo pagan, creadores que construyen negocio) y big players.
+2. **Casos de éxito con IA, sobre todo de solopreneurs:** personas o equipos muy chicos (de 1 a 5) que construyeron un negocio que factura usando IA. Lo que importa es el cómo y los números: qué venden, cuánto facturan, con cuánta gente, qué herramientas usan y cuánto tardaron. Busca en el directorio y los lanzamientos de Y Combinator (ycombinator.com/companies, Launch YC), Hacker News («Show HN»), Indie Hackers, Product Hunt, Starter Story, cuentas públicas de ingresos (por ejemplo TrustMRR u «open startups» que publican su MRR), entrevistas y podcasts de fundadores, y X o LinkedIn de los propios fundadores. Solo cuentan cifras que publique el propio fundador o la empresa (captura de Stripe, panel público, entrevista con nombre); si nadie las respalda, no es caso. Nada de gurús que venden el curso de cómo hacerlo: eso le toca a Vulpes.
+3. **Metodologías y formas nuevas de hacer negocio:** métodos de validación y lanzamiento, modelos de negocio que están apareciendo (por ejemplo, servicios vendidos como software, cobro por resultado, agentes que hacen el trabajo de un equipo, empresas de una sola persona), y cómo cambian los equipos y los procesos con IA. Fuentes: Y Combinator (Startup School, ensayos y la sección «Requests for Startups»), ensayos de Paul Graham, blogs de fondos (a16z, First Round Review, Sequoia), Lenny's Newsletter y los reportes de las propias empresas de IA. Explica el método con un caso real que lo haya usado, con sus números.
+
+En los tres, da prioridad a lo que toque a México y Latinoamérica, sin forzarlo: un buen caso de otro país vale más que uno flojo de aquí. En la bitácora, anota de qué frente salió cada candidato. Lo ideal por semana: al menos una pieza de casos de éxito con IA y una de metodología.
 
 Pasa cada candidato por las tres puertas del manual operativo y, además, por la pregunta de control de Moneta. Recuerda la calibración: de 18 piezas de un boletín de negocios cualquiera, Moneta publicaría 3. Si todo te parece que pasa, lo estás aplicando mal.
 
