@@ -1,0 +1,88 @@
+{
+ "id": "postiz-le-vende-a-los-agentes",
+ "fecha": "2026-12-08",
+ "seccion": "Para tu negocio",
+ "personaje": "ganzulfo",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "De 18,300 a 550,718 dólares al mes. [[Abrió la puerta a los agentes.]]",
+   "pista": "Cómo creció Postiz en 2026, cuando sus clientes empezaron a mandar programas a usarlo.",
+   "nota": "el cliente ni parpadea.",
+   "foto": "assets/fotos/ia-cerebro-holograma.jpg",
+   "filtro": "rosa",
+   "credito": "Ilustración: Moneta con IA"
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "El mercado",
+   "titulo": "Programar publicaciones en redes ya lo hacían Hootsuite y Buffer.",
+   "cuerpo": "Nevo David lanzó Postiz en 2024 con el código abierto y planes desde 29 dólares al mes. Sin inversionistas, según él."
+  },
+  {
+   "tipo": "grafica",
+   "etiqueta": "Lo que cobró",
+   "grafica": "linea",
+   "titulo": "Ingreso de Postiz cada mes de 2026.",
+   "serie": [
+    ["ene", 18.3, "18.3"],
+    ["feb", 46.0, ""],
+    ["mar", 82.1, ""],
+    ["abr", 93.0, ""],
+    ["may", 117.5, ""],
+    ["jun", 152.0, ""],
+    ["jul", 178.6, ""],
+    ["ago", 192.6, ""],
+    ["sep", 247.8, ""],
+    ["oct", 386.3, ""],
+    ["nov", 550.7, "551"]
+   ],
+   "unidad": "Ingreso mensual, miles de dólares",
+   "fuente": "TrustMRR (cobros leídos de Stripe), consultado el 7 de diciembre de 2026.",
+   "cuerpo": "El salto más grande llegó entre septiembre y noviembre: de 247.8 a 550.7 miles de dólares."
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "Qué cambió",
+   "titulo": "Lo preparó para que lo usen agentes de IA, sin pantalla de por medio.",
+   "cuerpo": "Un agente es un programa que hace cosas por ti. Tú le dices publica. Publica. A las tres de la mañana también. No sabe qué hora es.",
+   "ganso": "cara_lab"
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "Lo dijo él",
+   "titulo": "«Mis ingresos explotaron cuando empecé a venderle a los agentes.»",
+   "cuerpo": "Nevo David, en Mixergy, marzo de 2026 (traducción de Moneta). Abrió una API, un servidor MCP y una herramienta de línea de comandos para que el agente agende sin que nadie haga clic."
+  },
+  {
+   "tipo": "cuenta",
+   "etiqueta": "Saca la cuenta",
+   "titulo": "Enero contra noviembre de 2026:",
+   "filas": [
+    ["Ingreso de enero", "18,300"],
+    ["Ingreso de noviembre", "550,718"],
+    ["Noviembre ÷ enero", "30 veces"]
+   ],
+   "nota": "treinta. en once meses.",
+   "fuente": "Cálculo propio con datos de TrustMRR. Cifras en dólares."
+  },
+  {
+   "tipo": "leccion",
+   "etiqueta": "Lo que te llevas",
+   "titulo": "Tu próximo cliente puede llegar [[a través de su agente.]]",
+   "cuerpo": "Si tu producto se puede usar desde una API bien documentada, un agente lo puede encontrar, elegir y usar todos los días."
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "Pide los números. Siempre.",
+   "cuerpo": "Mañana, otro caso con sus números."
+  }
+ ],
+ "caption": "En enero de 2026 Postiz cobró 18,300 dólares. En noviembre, 550,718.\n\nPostiz programa publicaciones en redes sociales, un mercado donde ya estaban Hootsuite y Buffer. Lo fundó Nevo David en 2024, con el código abierto y sin inversionistas, según él mismo.\n\nEl cambio, en sus palabras a Mixergy en marzo de 2026: «Mis ingresos explotaron cuando empecé a venderle a los agentes». Abrió su producto a agentes de IA con una API, un servidor MCP y una herramienta de línea de comandos, para que un programa agende las publicaciones sin que nadie haga clic.\n\nLos números son de TrustMRR, que lee los cobros directo de su cuenta de Stripe. Noviembre fue 30 veces enero (cálculo propio). La cuenta de Stripe confirma el crecimiento. La explicación de por qué creció es la del fundador.\n\n¿Tu producto se puede usar sin abrir una pantalla? Cuéntanos.",
+ "fuentes": [
+  "TrustMRR, perfil de Postiz (ingreso mensual de enero a noviembre de 2026, verificado vía Stripe), sincronizado el 7 de diciembre de 2026: https://trustmrr.com/startup/postiz",
+  "Mixergy, entrevista con Nevo David, «Revenue jumped when he sold to AI agents», 11 de marzo de 2026: https://mixergy.com/interviews/revenue-jumped-when-he-sold-to-ai-agents/",
+  "Postiz, página de precios (plan desde 29 dólares al mes; MCP, CLI y API incluidos en todos los planes), consultada el 7 de diciembre de 2026: https://postiz.com/pricing",
+  "Cálculo propio: 550,718 / 18,300 = 30.09, redondeado a 30 veces."
+ ]
+}

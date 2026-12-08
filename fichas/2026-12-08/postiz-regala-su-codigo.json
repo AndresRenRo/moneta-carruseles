@@ -1,0 +1,85 @@
+{
+ "id": "postiz-regala-su-codigo",
+ "fecha": "2026-12-08",
+ "seccion": "¿De qué vive?",
+ "personaje": "ganzulfo",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "Regala su código. [[Cobra 520,000 dólares al mes.]]",
+   "pista": "Postiz, la herramienta para programar publicaciones en redes, y de dónde sale su dinero.",
+   "nota": "¿y el truco? ahí va.",
+   "foto": "assets/fotos/marketing-megafono.jpg",
+   "filtro": "rosa",
+   "credito": "Ilustración: Moneta con IA"
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "¿Open source?",
+   "titulo": "Su código está publicado. Cualquiera lo baja y lo usa gratis.",
+   "cuerpo": "Open source es código abierto. Abierto. Lo ves, lo bajas, lo instalas. Gratis. Entonces cómo cobra. Cobra por que no lo instales tú."
+  },
+  {
+   "tipo": "cifra",
+   "etiqueta": "La vitrina",
+   "cifra": "43,300",
+   "titulo": "estrellas tenía su código en GitHub al 8 de diciembre de 2026.",
+   "cuerpo": "Y 8,400 copias hechas por otros programadores. Ahí lo encuentran antes de pagar."
+  },
+  {
+   "tipo": "grafica",
+   "etiqueta": "Lo que cobra",
+   "grafica": "barras",
+   "titulo": "Su nube: que alguien más lo instale, lo cuide y lo actualice.",
+   "serie": [
+    ["Standard", 29, "29"],
+    ["Team", 39, "39"],
+    ["Pro", 49, "49"],
+    ["Ultimate", 99, "99"]
+   ],
+   "unidad": "Precio mensual de Postiz en la nube, dólares, pago mes a mes",
+   "cuerpo": "Con pago anual baja cerca de 20 %. Instalarlo en tu servidor no cuesta licencia.",
+   "fuente": "postiz.com/pricing, consultada el 7 de diciembre de 2026.",
+   "resalta": 0
+  },
+  {
+   "tipo": "cifra",
+   "etiqueta": "Los que pagan",
+   "cifra": "15,272",
+   "titulo": "suscripciones activas tenía Postiz el 7 de diciembre de 2026.",
+   "cuerpo": "Dato de TrustMRR, que lee los cobros directo de su cuenta de Stripe.",
+   "ganso": "cara_detective"
+  },
+  {
+   "tipo": "cuenta",
+   "etiqueta": "Saca la cuenta",
+   "titulo": "Cuánto deja cada suscripción al mes:",
+   "filas": [
+    ["Ingreso mensual recurrente", "520,531"],
+    ["Suscripciones activas", "15,272"],
+    ["Por suscripción", "34.08"]
+   ],
+   "nota": "entre el plan de 29 y el de 39. cuadra.",
+   "fuente": "Cálculo propio con datos de TrustMRR al 7 de diciembre de 2026. Cifras en dólares."
+  },
+  {
+   "tipo": "leccion",
+   "etiqueta": "Lo que te llevas",
+   "titulo": "Regalar el producto puede ser [[tu mejor anuncio.]]",
+   "cuerpo": "Postiz regala lo que es barato de copiar, el código, y cobra lo que cuesta trabajo: servidores, actualizaciones y permisos de cada red."
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "Lo gratis también tiene números.",
+   "cuerpo": "Síguenos para ver los de mañana."
+  }
+ ],
+ "caption": "Hay software que se regala y aun así cobra más de medio millón de dólares al mes.\n\nPostiz programa publicaciones en redes sociales. Su código es abierto, con licencia AGPL-3.0: cualquiera lo baja de GitHub y lo instala en su propio servidor sin pagar licencia. Al 8 de diciembre de 2026 tenía 43,300 estrellas en GitHub.\n\nEl dinero sale de su versión en la nube, de 29 a 99 dólares al mes, para quien prefiere que alguien más lo instale y lo mantenga. Según TrustMRR, que lee los cobros directo de Stripe, al 7 de diciembre de 2026 tenía 15,272 suscripciones activas y un ingreso mensual recurrente de 520,531 dólares. Cuenta nuestra: unos 34 dólares por suscripción al mes.\n\nLo fundó Nevo David en 2024 y no tiene inversionistas, según él mismo. No encontramos un dato público de cuánta gente trabaja ahí.\n\n¿Qué parte de tu negocio podrías regalar para que te encuentren? Cuéntanos.",
+ "fuentes": [
+  "TrustMRR, perfil de Postiz (ingresos verificados vía Stripe), sincronizado el 7 de diciembre de 2026: https://trustmrr.com/startup/postiz",
+  "Postiz, página de precios, consultada el 7 de diciembre de 2026: https://postiz.com/pricing",
+  "GitHub, repositorio gitroomhq/postiz-app (licencia AGPL-3.0, estrellas y forks), consultado el 8 de diciembre de 2026: https://github.com/gitroomhq/postiz-app",
+  "Mixergy, entrevista con Nevo David, «Revenue jumped when he sold to AI agents», 11 de marzo de 2026: https://mixergy.com/interviews/revenue-jumped-when-he-sold-to-ai-agents/",
+  "Cálculo propio: 520,531 / 15,272 = 34.08 dólares por suscripción al mes."
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "anything-apaga-su-editor",
+ "fecha": "2026-12-08",
+ "seccion": "Noticias",
+ "personaje": "ganzulfo",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "Valía 100 millones de dólares. El viernes [[apaga su editor.]]",
+   "pista": "Anything, la startup que hacía apps con IA, deja de hacer apps. Rocket también cierra.",
+   "nota": "y yo que iba a hacer mi app.",
+   "foto": "assets/fotos/ia-servidor-fuego.jpg",
+   "filtro": "rosa",
+   "credito": "Ilustración: Moneta con IA"
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "¿Vibe coding?",
+   "titulo": "Le describes la app a una IA y la IA la programa.",
+   "cuerpo": "Tú pones la vibra. Ella pone el código. Si la app falla, la vibra no se hace responsable. El código tampoco. Nadie, la verdad."
+  },
+  {
+   "tipo": "cifra",
+   "etiqueta": "Septiembre de 2025",
+   "cifra": "11",
+   "titulo": "millones de dólares levantó Anything, con valuación de 100 millones.",
+   "cuerpo": "Dijo que a dos semanas de lanzar ya facturaba a un ritmo de 2 millones de dólares al año, según TechCrunch."
+  },
+  {
+   "tipo": "cifra",
+   "etiqueta": "Diciembre de 2025",
+   "cifra": "$2",
+   "titulo": "millones de dólares pagó por el dominio anything.com.",
+   "cuerpo": "Lo anunció en un comunicado. Ahí también presumía más de 1 millón de usuarios."
+  },
+  {
+   "tipo": "grafica",
+   "etiqueta": "Otra que cierra",
+   "grafica": "barras",
+   "titulo": "Las dos decían facturar millones al levantar su ronda. Las dos cierran.",
+   "serie": [
+    ["Anything", 2, "2"],
+    ["Rocket", 4.5, "4.5"]
+   ],
+   "unidad": "Ingreso anualizado que dijeron tener en septiembre de 2025, millones de dólares",
+   "cuerpo": "Rocket, de la India, apaga su plataforma el 31 de diciembre de 2026.",
+   "nota": "anualizado. palabra mágica.",
+   "fuente": "TechCrunch, 29 de septiembre de 2025 y 29 de noviembre de 2026."
+  },
+  {
+   "tipo": "texto",
+   "etiqueta": "El calendario",
+   "titulo": "11 de diciembre: editor apagado. 4 de enero: apps fuera de línea.",
+   "cuerpo": "Quien no exporte su proyecto antes del 4 de marzo de 2027 lo pierde. Anything recomienda mudarse a Replit.",
+   "ganso": "cara_alerta"
+  },
+  {
+   "tipo": "leccion",
+   "etiqueta": "Lo que te llevas",
+   "titulo": "Si tu negocio vive en la plataforma de otro, [[ten la llave de salida.]]",
+   "cuerpo": "Tu código exportado, tu dominio a tu nombre y tu cuenta de cobro aparte. Revísalo antes de que te avisen por correo."
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "Pide los números. Y el código.",
+   "cuerpo": "Mañana, otro caso con sus números."
+  }
+ ],
+ "caption": "Si tu app vive en una plataforma de vibe coding, este post es para ti.\n\nAnything levantó 11 millones de dólares en septiembre de 2025 con una valuación de 100 millones. Dijo que a dos semanas de lanzar ya facturaba a un ritmo de 2 millones de dólares al año. En diciembre de 2025 pagó 2 millones por el dominio anything.com. El fin de semana del 5 y 6 de diciembre de 2026 avisó a sus usuarios: «Tomamos la difícil decisión de llevar Anything en una nueva dirección. Ya no será un constructor de apps con IA». No dio más razones.\n\nLas fechas: el 11 de diciembre de 2026 se apaga el editor, el 4 de enero de 2027 las apps salen de línea y el 4 de marzo de 2027 se borra lo que nadie haya exportado.\n\nY no está sola. Rocket, de la India, que dijo tener 4.5 millones de dólares de ingreso anual en septiembre de 2025, cierra el 31 de diciembre. Según un vocero citado por TechCrunch, los inversionistas cancelaron su siguiente ronda después de una emergencia médica de su director general, y le quedaban un par de meses de dinero.\n\nSi tu negocio vive en la plataforma de otro, ten la llave de salida: código exportado, dominio a tu nombre y cuenta de cobro aparte.\n\n¿Construiste algo en una de estas plataformas? Cuéntanos cómo te vas a mudar.",
+ "fuentes": [
+  "Anything, «Closure» (aviso de cierre con fechas), consultado el 8 de diciembre de 2026: https://www.anything.com/docs/closure",
+  "TechCrunch, «Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation», 6 de diciembre de 2026: https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+  "TechCrunch, «Vibe coding startup Anything nabs a $100M valuation after hitting $2M ARR in its first two weeks», 29 de septiembre de 2025: https://techcrunch.com/2025/09/29/vibe-coding-startup-anything-nabs-a-100m-valuation-after-hitting-2m-arr-in-its-first-two-weeks/",
+  "Business Wire, «Anything Acquires anything.com for $2M to Let Anyone Make Money on the Internet», diciembre de 2025: https://www.businesswire.com/news/home/20251210824314/en/Anything-Acquires-anything.com-for-%242M-to-Let-Anyone-Make-Money-on-the-Internet",
+  "TechCrunch, «Rocket, an Indian rival to Lovable and Replit, is shutting down», 29 de noviembre de 2026: https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/"
+ ]
+}
