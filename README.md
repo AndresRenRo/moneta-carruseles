@@ -45,3 +45,11 @@ python3 moneta.py disenar fichas/AAAA-MM-DD/*.json   # 8 PNG de 1080 x 1350 por 
 - `salidas/AAAA-MM-DD/<id>/`: los PNG, el caption con fuentes y el PDF de cada pieza; `moneta_revision_AAAA-MM-DD.pdf` junta las del día.
 
 La marca manda: el manual de Moneta está en el proyecto Moneta de claude.ai (`moneta-manual.md`).
+
+## País Lector en Instagram
+
+El mismo publicador sirve para País Lector, con las piezas de la **Hoja maestra** de Notion.
+
+- **Publicar** (`publicar/paislector.py`, workflow «País Lector · publicar en Instagram», cada 30 min de 7:15 a 22:45): toma las ideas de País Lector en «Programada» que tengan archivos en «Láminas» y texto en «Caption», y las publica cuando llega su fecha de «Publicación» (solo fecha = desde las 9:00). Después pone «Publicada», el enlace en «Instagram» y agrega Instagram a «Dónde salió». Si algo falla, la regresa a «En acción» con la razón en «Notas».
+- **Medir** (`publicar/estadisticas.py`, workflow «País Lector · estadísticas de Instagram», diario 7:40): escribe alcance (en «Vistas»), guardados, compartidos, comentarios y el detalle en «Resultados» de cada fila con enlace de Instagram. Los domingos a las 8:40 crea un reporte en Notion dentro de «🌐 País Lector».
+- Usa los mismos secretos (`IG_TOKEN`, `NOTION_TOKEN`). El token necesita también `instagram_manage_insights`. Variable opcional `PL_IG_USUARIO` si la cuenta no es @paislector.

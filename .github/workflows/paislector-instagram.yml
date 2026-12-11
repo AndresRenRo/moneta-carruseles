@@ -1,0 +1,65 @@
+# País Lector · publica en Instagram las piezas «Programada» con láminas de la Hoja maestra de Notion.
+# Corre cada 30 minutos de 7:15 a 22:45 (hora de Ciudad de México) y con el botón «Run workflow».
+name: País Lector · publicar en Instagram
+
+on:
+  schedule:
+    - cron: "15,45 13-23,0-4 * * *"
+  workflow_dispatch:
+    inputs:
+      seco:
+        description: "Solo simular: arma las láminas y el caption, pero no publica ni toca Notion"
+        type: boolean
+        default: false
+      pagina:
+        description: "Opcional: enlace de la idea en la Hoja maestra (con «Solo simular» se prueba aunque no esté «Programada»)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write          # para subir los JPEG a la rama «publicados»
+
+concurrency:
+  group: publicar-paislector
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Revisa si hay algo que publicar
+        id: revisa
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ] || [ -z "$IG_TOKEN" ]; then
+            echo "::warning::Faltan los secretos IG_TOKEN o NOTION_TOKEN. No se hace nada."
+            if [ "$MANUAL" = "true" ]; then exit 1; fi
+            echo "hay=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          pip install --quiet requests pillow
+          if [ "$MANUAL" = "true" ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 publicar/paislector.py --hay
+
+      - name: Publica la siguiente pieza de País Lector
+        if: steps.revisa.outputs.hay == 'si'
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          PL_IG_USUARIO: ${{ vars.PL_IG_USUARIO || 'paislector' }}
+          PL_IG_USER_ID: ${{ vars.PL_IG_USER_ID }}
+          PAGINA: ${{ inputs.pagina }}
+        run: |
+          args=()
+          if [ "${{ inputs.seco }}" = "true" ]; then args+=(--seco); fi
+          if [ -n "$PAGINA" ]; then args+=(--pagina "$PAGINA"); fi
+          python3 publicar/paislector.py "${args[@]}"
