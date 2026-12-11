@@ -8,7 +8,7 @@ Con --reporte crea además una página en Notion, dentro de «🌐 País Lector�
 se guardó y compartió y cómo va cada sección.
 
 Secretos: IG_TOKEN (con instagram_manage_insights), NOTION_TOKEN.
-Variables: PL_IG_USUARIO (por defecto paislector), PL_IG_USER_ID (opcional),
+Variables: PL_IG_USUARIO (por defecto unpaislector), PL_IG_USER_ID (opcional),
            PL_REPORTE_PADRE (página donde se crean los reportes).
 
 Uso:

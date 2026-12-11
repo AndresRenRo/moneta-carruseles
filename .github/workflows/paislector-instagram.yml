@@ -55,7 +55,7 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          PL_IG_USUARIO: ${{ vars.PL_IG_USUARIO || 'paislector' }}
+          PL_IG_USUARIO: ${{ vars.PL_IG_USUARIO || 'unpaislector' }}
           PL_IG_USER_ID: ${{ vars.PL_IG_USER_ID }}
           PL_FB_PAGE_ID: ${{ vars.PL_FB_PAGE_ID }}
           PAGINA: ${{ inputs.pagina }}

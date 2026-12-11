@@ -17,7 +17,7 @@ Si Instagram salió y Facebook falló: queda Publicada con la razón en «Notas�
 «Programada» reintenta solo Facebook (nunca duplica Instagram).
 
 Secretos: IG_TOKEN, NOTION_TOKEN (los mismos de Moneta).
-Variables: PL_IG_USUARIO (por defecto paislector), PL_IG_USER_ID y PL_FB_PAGE_ID (opcionales).
+Variables: PL_IG_USUARIO (por defecto unpaislector), PL_IG_USER_ID y PL_FB_PAGE_ID (opcionales).
 
 Uso:
   python3 publicar/paislector.py                  publica la siguiente pieza que ya toque
@@ -52,7 +52,7 @@ Alto = base.Alto
 
 def usar_cuenta_pl():
     """El publicador de Moneta lee IG_USUARIO / IG_USER_ID; aquí valen los de País Lector."""
-    os.environ["IG_USUARIO"] = os.environ.get("PL_IG_USUARIO", "").strip() or "paislector"
+    os.environ["IG_USUARIO"] = os.environ.get("PL_IG_USUARIO", "").strip() or "unpaislector"
     os.environ["IG_USER_ID"] = os.environ.get("PL_IG_USER_ID", "").strip()
 
 
