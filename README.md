@@ -12,7 +12,20 @@ Tres agentes corren solos de lunes a viernes, hora de Ciudad de México. Se pasa
 | 6:20 | Verificador (`prompts/2-verificador.md`) | «Por verificar» | «Verificada», «Corregida» o «Rechazada», con su nota |
 | 7:25 | Diseño (`prompts/3-diseno.md`) | «Verificada» y «Corregida» | PNG y PDF en Google Drive («Moneta · Carruseles»), pieza en «Diseñada» |
 
-Andrés revisa el PDF antes de publicar y cambia la pieza a «Publicada».
+Andrés revisa el PDF y, si la aprueba, cambia la pieza a «Lista». El publicador hace el resto.
+
+## Publicar en Instagram
+
+`.github/workflows/publicar-instagram.yml` corre cada 30 minutos, de 7:00 a 22:30 (CDMX), y con el botón «Run workflow».
+
+1. Busca en Notion la primera pieza en «Lista» a la que ya le toca (respeta la fecha de «Publicar»; con solo fecha, desde las 9:00).
+2. Vuelve a dibujar sus láminas desde la ficha final con `moneta.py`, las pasa a JPEG y las sube a la rama `publicados`.
+3. Publica el carrusel en @moneta.negocios con la API oficial de Instagram, con el caption de la ficha y sus fuentes.
+4. Pasa la pieza a «Publicada» y deja el enlace en «Notas». Si algo falla, la regresa a «Diseñada» con la razón.
+
+Publica una pieza por corrida, como máximo 10 láminas. «Solo simular» dibuja y muestra el caption sin publicar nada.
+
+Usa la API de Instagram con inicio de sesión de Facebook (graph.facebook.com). Secretos de Actions: `IG_TOKEN` (token de usuario del sistema de Meta, empieza con EAA y no caduca) y `NOTION_TOKEN`. Variables opcionales: `IG_USUARIO` (por defecto `moneta.negocios`) e `IG_USER_ID` (si el token no encuentra la cuenta por su página de Facebook).
 
 ## La plantilla
 
@@ -26,6 +39,7 @@ python3 moneta.py disenar fichas/AAAA-MM-DD/*.json   # 8 PNG de 1080 x 1350 por 
 - `PORTADAS.md`: el estilo aprobado de portada, la biblioteca de imágenes y los Ganzulfos. Referencias en `assets/referencias/`.
 - `moneta.py`: el chequeo y el diseño. Colores, fondos y trajes por sección están en `SECCIONES`.
 - `render.js`: el renderizador (Playwright).
+- `publicar/publicar.py`: el publicador de Instagram.
 - `assets/`: fuentes, dibujos de Ganzulfo y Vulpes, y logos.
 - `fichas/ejemplo/`: una ficha de ejemplo («¿Por qué NVIDIA vale tanto?»).
 - `salidas/AAAA-MM-DD/<id>/`: los PNG, el caption con fuentes y el PDF de cada pieza; `moneta_revision_AAAA-MM-DD.pdf` junta las del día.

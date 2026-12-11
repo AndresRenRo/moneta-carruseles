@@ -1,0 +1,77 @@
+# Moneta · publica en Instagram las piezas que pongas en «Lista» en Notion.
+# Corre cada 30 minutos de 7:00 a 22:30 (hora de Ciudad de México) y con el botón «Run workflow».
+name: Publicar en Instagram
+
+on:
+  schedule:
+    - cron: "*/30 13-23,0-4 * * *"
+  workflow_dispatch:
+    inputs:
+      seco:
+        description: "Solo simular: dibuja y arma el caption, pero no publica ni toca Notion"
+        type: boolean
+        default: false
+      pagina:
+        description: "Opcional: enlace de la pieza en Notion (con «Solo simular» se prueba aunque no esté en «Lista»)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write          # para subir los JPEG a la rama «publicados»
+
+concurrency:
+  group: publicar-instagram
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Revisa si hay algo que publicar
+        id: revisa
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ] || [ -z "$IG_TOKEN" ]; then
+            echo "::warning::Faltan los secretos IG_TOKEN o NOTION_TOKEN (ver la guía). No se hace nada."
+            if [ "$MANUAL" = "true" ]; then exit 1; fi
+            echo "hay=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "$MANUAL" = "true" ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; exit 0; fi
+          pip install --quiet requests
+          python3 publicar/publicar.py --hay
+
+      - uses: actions/setup-node@v4
+        if: steps.revisa.outputs.hay == 'si'
+        with:
+          node-version: "20"
+
+      - name: Instala dependencias
+        if: steps.revisa.outputs.hay == 'si'
+        run: |
+          pip install --quiet requests pillow
+          npm install --no-save --silent playwright
+          npx playwright install --with-deps chromium
+
+      - name: Publica la siguiente pieza «Lista»
+        if: steps.revisa.outputs.hay == 'si'
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USUARIO: ${{ vars.IG_USUARIO || 'moneta.negocios' }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          PAGINA: ${{ inputs.pagina }}
+        run: |
+          args=()
+          if [ "${{ inputs.seco }}" = "true" ]; then args+=(--seco); fi
+          if [ -n "$PAGINA" ]; then args+=(--pagina "$PAGINA"); fi
+          python3 publicar/publicar.py "${args[@]}"
