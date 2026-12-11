@@ -103,6 +103,11 @@ def seccion(p):
     return s["name"] if s else "Sin sección"
 
 
+def autoria(p):
+    a = p["properties"].get("Autoría", {}).get("select") if p else None
+    return a["name"] if a else "Sin marcar"
+
+
 def escribir(p, s, hoy):
     linea = (f"Instagram ({hoy}): alcance {s.get('reach', 0):,} · vistas {s.get('views', 0):,} · guardados {s.get('saved', 0):,}"
              f" · compartidos {s.get('shares', 0):,} · comentarios {s.get('comments', 0):,} · me gusta {s.get('likes', 0):,}"
@@ -172,14 +177,19 @@ def reporte(datos, cuenta_info, ahora):
                            f"{d['s'].get('reach', 0):,}", f"{d['s'].get('saved', 0):,}", f"{d['s'].get('shares', 0):,}",
                            f"{tasa(d['s']):.1%}"] for d in top[:10]]))
 
-    por = {}
-    for d in mes:
-        por.setdefault(seccion(d["fila"]) if d["fila"] else "Sin fila en la Hoja maestra", []).append(d)
-    filas = sorted(por.items(), key=lambda kv: sum(tasa(d["s"]) for d in kv[1]) / len(kv[1]), reverse=True)
-    bloques.append(bloque("heading_2", "Por sección (últimos 30 días)"))
-    bloques.append(tabla(["Sección", "Posts", "Alcance promedio", "Tasa promedio"],
-                         [[k, len(v), f"{int(sum(d['s'].get('reach') or 0 for d in v) / len(v)):,}",
-                           f"{sum(tasa(d['s']) for d in v) / len(v):.1%}"] for k, v in filas]))
+    def agrupar(titulo_h, columna, clave):
+        por = {}
+        for d in mes:
+            por.setdefault(clave(d["fila"]) if d["fila"] else "Sin fila en la Hoja maestra", []).append(d)
+        filas = sorted(por.items(), key=lambda kv: sum(tasa(d["s"]) for d in kv[1]) / len(kv[1]), reverse=True)
+        bloques.append(bloque("heading_2", titulo_h))
+        bloques.append(tabla([columna, "Posts", "Alcance promedio", "Tasa promedio"],
+                             [[k, len(v), f"{int(sum(d['s'].get('reach') or 0 for d in v) / len(v)):,}",
+                               f"{sum(tasa(d['s']) for d in v) / len(v):.1%}"] for k, v in filas]))
+
+    if mes:
+        agrupar("Humanas contra automáticas (últimos 30 días)", "Autoría", autoria)
+        agrupar("Por sección (últimos 30 días)", "Sección", seccion)
 
     if semana:
         bloques.append(bloque("heading_2", "Esta semana, post por post"))
