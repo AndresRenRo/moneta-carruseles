@@ -1,0 +1,38 @@
+# Moneta · renueva el token de Instagram (dura 60 días) el 1 y el 15 de cada mes.
+# Si existe el secreto GH_PAT, guarda solo el token nuevo en IG_TOKEN.
+# Si no existe, la corrida falla a propósito para que GitHub te avise por correo.
+name: Renovar token de Instagram
+
+on:
+  schedule:
+    - cron: "0 15 1,15 * *"
+  workflow_dispatch:
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renueva y guarda
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          resp=$(curl -sS --get "https://graph.instagram.com/refresh_access_token" \
+                 --data-urlencode "grant_type=ig_refresh_token" \
+                 --data-urlencode "access_token=${IG_TOKEN}")
+          nuevo=$(echo "$resp" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("access_token",""))')
+          if [ -z "$nuevo" ]; then
+            echo "Instagram no renovó el token. Respuesta sin el token:"
+            echo "$resp" | python3 -c 'import sys,json; d=json.load(sys.stdin); d.pop("access_token",None); print(d)'
+            exit 1
+          fi
+          echo "::add-mask::$nuevo"
+          dias=$(echo "$resp" | python3 -c 'import sys,json; print(int(json.load(sys.stdin).get("expires_in",0))//86400)')
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "Token renovado por ${dias} días, pero no hay GH_PAT para guardarlo. Genera uno nuevo en Meta y pégalo en IG_TOKEN."
+            exit 1
+          fi
+          gh secret set IG_TOKEN --repo "$REPO" --body "$nuevo"
+          echo "Token renovado por ${dias} días y guardado en IG_TOKEN."
