@@ -25,7 +25,7 @@ Andrés revisa el PDF y, si la aprueba, cambia la pieza a «Lista». El publicad
 
 Publica una pieza por corrida, como máximo 10 láminas. «Solo simular» dibuja y muestra el caption sin publicar nada.
 
-Secretos de Actions: `IG_TOKEN` y `NOTION_TOKEN`; `GH_PAT` opcional para que `renovar-token-instagram.yml` renueve el token solo. Variable opcional `IG_USUARIO` (por defecto `moneta.negocios`).
+Usa la API de Instagram con inicio de sesión de Facebook (graph.facebook.com). Secretos de Actions: `IG_TOKEN` (token de usuario del sistema de Meta, empieza con EAA y no caduca) y `NOTION_TOKEN`. Variables opcionales: `IG_USUARIO` (por defecto `moneta.negocios`) e `IG_USER_ID` (si el token no encuentra la cuenta por su página de Facebook).
 
 ## La plantilla
 

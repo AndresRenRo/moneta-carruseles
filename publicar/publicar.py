@@ -3,13 +3,16 @@
 
 Toma de Notion las piezas en «Lista», vuelve a dibujar el carrusel con la plantilla
 (moneta.py), sube los JPEG a la rama «publicados» de este repositorio y publica el
-carrusel con la API oficial de Instagram (Instagram API with Instagram Login).
+carrusel con la API oficial de Instagram (Instagram API con inicio de sesión de Facebook,
+graph.facebook.com).
 
 Corre en GitHub Actions (.github/workflows/publicar-instagram.yml). Secretos:
-  IG_TOKEN       token largo de Instagram (instagram_business_basic + instagram_business_content_publish)
+  IG_TOKEN       token de usuario del sistema de Meta (empieza con EAA, no caduca), con
+                 instagram_basic, instagram_content_publish, pages_show_list y pages_read_engagement
   NOTION_TOKEN   secreto de la integración interna de Notion con acceso a «Piezas — andi»
-Variable opcional:
+Variables opcionales:
   IG_USUARIO     usuario de Instagram esperado (sin @). Si el token es de otra cuenta, no publica.
+  IG_USER_ID     ID de la cuenta de Instagram (1784…). Si falta, se busca en las páginas del token.
 
 Uso:
   python3 publicar/publicar.py                 publica la siguiente pieza «Lista» que ya toque
@@ -42,7 +45,7 @@ NOTION_VERSION = "2025-09-03"
 DATA_SOURCE = os.environ.get("NOTION_DATA_SOURCE", "c50be95b-20f7-4285-8d11-95021f4a6418")  # Piezas — andi
 ESTADO_LISTA, ESTADO_PUBLICADA, ESTADO_REGRESO = "Lista", "Publicada", "Diseñada"
 
-IG = "https://graph.instagram.com/" + os.environ.get("IG_API_VERSION", "v25.0")
+IG = "https://graph.facebook.com/" + os.environ.get("IG_API_VERSION", "v25.0")
 MAX_LAMINAS = 10          # límite de la API para un carrusel
 MAX_CAPTION = 2200        # límite de Instagram
 RAMA = "publicados"
@@ -205,7 +208,7 @@ def rama_publicados():
         git("worktree", "add", "--detach", str(wt), f"origin/{RAMA}", cwd=RAIZ)
     else:
         git("worktree", "add", "--detach", str(wt), cwd=RAIZ)
-        git("checkout", "--orphan", f"{RAMA}-nueva", cwd=wt)
+        git("checkout", "--orphan", f"{RAMA}-nueva-{int(time.time())}", cwd=wt)   # nombre local; se sube como «publicados»
         git("rm", "-rfq", ".", cwd=wt)
         (wt / "README.md").write_text("Imágenes publicadas en Instagram por publicar/publicar.py. No editar a mano.\n", encoding="utf-8")
     git("config", "user.name", "Moneta publicador", cwd=wt)
@@ -249,12 +252,33 @@ def ig(metodo, ruta, **params):
     return j
 
 
+def buscar_cuenta(esperado):
+    """Busca el ID de la cuenta de Instagram entre las páginas de Facebook que ve el token."""
+    vistas = []
+    try:
+        paginas = ig("GET", "/me/accounts", fields="name,instagram_business_account{id,username}", limit=100).get("data", [])
+    except RuntimeError as e:
+        log(f"No pude listar las páginas del token: {e}")
+        paginas = []
+    for pg in paginas:
+        c = pg.get("instagram_business_account") or {}
+        if c.get("id"):
+            vistas.append("@" + c.get("username", "?"))
+            if not esperado or c.get("username", "").lower() == esperado:
+                return c["id"]
+    raise SystemExit(f"No encontré la cuenta de Instagram @{esperado} con este token"
+                     + (f" (sí veo: {', '.join(vistas)})" if vistas else "")
+                     + ". Pon su ID en la variable IG_USER_ID; la guía explica cómo sacarlo.")
+
+
 def cuenta():
-    yo = ig("GET", "/me", fields="user_id,username")
     esperado = os.environ.get("IG_USUARIO", "").lstrip("@").strip().lower()
+    uid = os.environ.get("IG_USER_ID", "").strip() or buscar_cuenta(esperado)
+    yo = ig("GET", f"/{uid}", fields="id,username")
     if esperado and yo.get("username", "").lower() != esperado:
-        raise SystemExit(f"El token es de @{yo.get('username')} y IG_USUARIO dice @{esperado}. No publico nada.")
-    return yo["user_id"], yo.get("username")
+        raise SystemExit(f"La cuenta {uid} es @{yo.get('username')} y IG_USUARIO dice @{esperado}. No publico nada.")
+    log(f"Cuenta de Instagram: @{yo.get('username')} (ID {yo['id']}).")
+    return yo["id"], yo.get("username")
 
 
 def esperar_contenedor(cid):
