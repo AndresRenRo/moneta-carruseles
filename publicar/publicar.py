@@ -320,7 +320,18 @@ def main():
     ap.add_argument("--ficha", help="prueba local con una ficha JSON, sin Notion")
     ap.add_argument("--pngs", help="con --ficha: usa estos PNG en lugar de dibujar")
     ap.add_argument("--pagina", help="enlace o id de una página de Notion; con --seco la prueba sin importar su estado")
+    ap.add_argument("--hay", action="store_true", help="solo dice si hay una pieza «Lista» a la que ya le toca (hay=si/no)")
     a = ap.parse_args()
+
+    if a.hay:                                         # chequeo ligero antes de instalar el navegador
+        ahora = dt.datetime.now(TZ)
+        hay = any((cuando_toca(p) or ahora) <= ahora for p in piezas_listas())
+        log("Hay una pieza «Lista» para publicar." if hay else "No hay piezas en «Lista» que ya toque publicar.")
+        salida = os.environ.get("GITHUB_OUTPUT")
+        if salida:
+            with open(salida, "a") as fh:
+                fh.write(f"hay={'si' if hay else 'no'}\n")
+        return 0
 
     if a.ficha:
         f = json.loads(pathlib.Path(a.ficha).read_text(encoding="utf-8"))

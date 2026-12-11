@@ -34,17 +34,36 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Revisa si hay algo que publicar
+        id: revisa
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ] || [ -z "$IG_TOKEN" ]; then
+            echo "::warning::Faltan los secretos IG_TOKEN o NOTION_TOKEN (ver la guía). No se hace nada."
+            if [ "$MANUAL" = "true" ]; then exit 1; fi
+            echo "hay=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "$MANUAL" = "true" ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; exit 0; fi
+          pip install --quiet requests
+          python3 publicar/publicar.py --hay
+
       - uses: actions/setup-node@v4
+        if: steps.revisa.outputs.hay == 'si'
         with:
           node-version: "20"
 
       - name: Instala dependencias
+        if: steps.revisa.outputs.hay == 'si'
         run: |
           pip install --quiet requests pillow
           npm install --no-save --silent playwright
           npx playwright install --with-deps chromium
 
       - name: Publica la siguiente pieza «Lista»
+        if: steps.revisa.outputs.hay == 'si'
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}

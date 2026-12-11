@@ -19,6 +19,10 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          if [ -z "${IG_TOKEN}" ]; then
+            echo "::warning::Todavía no hay secreto IG_TOKEN; no hay nada que renovar."
+            exit 0
+          fi
           resp=$(curl -sS --get "https://graph.instagram.com/refresh_access_token" \
                  --data-urlencode "grant_type=ig_refresh_token" \
                  --data-urlencode "access_token=${IG_TOKEN}")
