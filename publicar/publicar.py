@@ -34,7 +34,6 @@ import tempfile
 import time
 
 import requests
-from PIL import Image
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 TZ = dt.timezone(dt.timedelta(hours=-6))          # Ciudad de México, sin horario de verano
@@ -181,6 +180,7 @@ def a_jpeg(pngs, destino):
     destino.mkdir(parents=True, exist_ok=True)
     salida = []
     for i, p in enumerate(pngs, 1):
+        from PIL import Image  # solo al convertir; la revisión de cada 30 min no instala pillow
         im = Image.open(p).convert("RGB")
         w, h = im.size
         if not 0.8 <= w / h <= 1.91:
