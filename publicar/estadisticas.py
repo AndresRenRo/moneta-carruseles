@@ -18,6 +18,7 @@ Uso:
   python3 publicar/estadisticas.py --reporte     además crea el reporte semanal
   python3 publicar/estadisticas.py --seco        solo imprime, no escribe en Notion
   python3 publicar/estadisticas.py --ultimos 12  mide los 12 posts más recientes aunque sean viejos
+                                                 (al final imprime los 10 mejores; cambia el número con --top)
                                                   (con --reporte, el reporte se arma con esos posts)
 Siempre imprime también los números de la cuenta de los últimos 28 días.
 """
@@ -64,6 +65,25 @@ def posts_recientes(uid, desde, cuantos=None):
             break
         params["after"] = pag["cursors"]["after"]
     return out
+
+
+TIPOS = {"CAROUSEL_ALBUM": "carrusel", "IMAGE": "imagen", "VIDEO": "video"}
+
+
+def tipo(m):
+    """Carrusel, imagen, reel o video, en palabras."""
+    if (m.get("media_product_type") or "").upper() == "REELS":
+        return "reel"
+    return TIPOS.get((m.get("media_type") or "").upper(), (m.get("media_type") or "post").lower())
+
+
+def de_que_trata(m, largo=90):
+    """La primera línea con texto del caption, en una sola línea."""
+    for ln in (m.get("caption") or "").splitlines():
+        ln = " ".join(ln.split())
+        if ln:
+            return ln if len(ln) <= largo else ln[:largo - 1].rstrip() + "…"
+    return "(sin caption)"
 
 
 def insights(mid):
@@ -257,12 +277,30 @@ def reporte(datos, cuenta_info, ahora, cuenta=None, ultimos=None):
     return pag.get("url")
 
 
+def mejores(datos, n=10):
+    """Imprime los N posts con más alcance y los N con más guardados + compartidos."""
+    def renglon(i, d):
+        s, m = d["s"], d["m"]
+        return (f"{i:>2}. {m['_t'].astimezone(base.TZ):%Y-%m-%d} {tipo(m)} · alcance {s.get('reach') or 0:,}"
+                f" · me gusta {s.get('likes') or 0:,} · comentarios {s.get('comments') or 0:,}"
+                f" · guardados {s.get('saved') or 0:,} · compartidos {s.get('shares') or 0:,} · tasa {tasa(s):.1%}"
+                f" · «{de_que_trata(m)}» {m['permalink']}")
+    con = [d for d in datos if d["s"].get("reach")]
+    for titulo_, clave in ((f"Los {n} con más alcance", lambda d: d["s"].get("reach") or 0),
+                           (f"Los {n} con más guardados + compartidos",
+                            lambda d: (d["s"].get("saved") or 0) + (d["s"].get("shares") or 0))):
+        log(f"— {titulo_} —")
+        for i, d in enumerate(sorted(con, key=clave, reverse=True)[:n], 1):
+            log(renglon(i, d))
+
+
 # ------------------------------------------------------------------ flujo
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reporte", action="store_true")
     ap.add_argument("--seco", action="store_true")
     ap.add_argument("--ultimos", type=int, default=0, help="medir los N posts más recientes aunque sean viejos")
+    ap.add_argument("--top", type=int, default=10, help="con --ultimos, imprime los N mejores por alcance y por guardados + compartidos")
     a = ap.parse_args()
     pl.usar_cuenta_pl()
     ahora = dt.datetime.now(base.TZ)
@@ -284,14 +322,17 @@ def main():
         fila = filas.get(codigo(m.get("permalink")))
         datos.append({"m": m, "s": s, "fila": fila})
         n = lambda k: f"{s[k]:,}" if s.get(k) is not None else "s/d"  # noqa: E731
-        log(f"{m['_t'].astimezone(base.TZ):%Y-%m-%d} {m.get('media_product_type') or m.get('media_type', '')} {m['permalink']}"
+        log(f"{m['_t'].astimezone(base.TZ):%Y-%m-%d} {tipo(m)} {m['permalink']}"
             f" · alcance {n('reach')} · me gusta {n('likes')} · comentarios {n('comments')} · guardados {n('saved')}"
-            f" · compartidos {n('shares')} · tasa {tasa(s):.1%}" + (f" → «{pl.titulo(fila)}»" if fila else ""))
+            f" · compartidos {n('shares')} · tasa {tasa(s):.1%} · «{de_que_trata(m)}»"
+            + (f" → «{pl.titulo(fila)}»" if fila else ""))
         cortes = pendientes(fila, ahora - m["_t"]) if fila else []
         if cortes and not a.seco:
             escribir(fila, [linea(c, s, hoy) for c in cortes])
             escritas += 1
     log(f"Filas actualizadas en Notion: {escritas}.")
+    if a.ultimos and a.top:
+        mejores(datos, a.top)
     if a.reporte:
         if a.seco:
             log("--seco: no creo el reporte.")
