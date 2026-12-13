@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """País Lector · estadísticas de Instagram.
 
-Cada día lee las estadísticas de los posts recientes de la cuenta de País Lector
-(alcance, vistas, guardados, compartidos, comentarios, me gusta, seguidores ganados) y las
-escribe en la fila de la «Hoja maestra» que tenga ese post en «Instagram» (o en «Enlace»).
-Con --reporte crea además una página en Notion, dentro de «🌐 País Lector», con lo que más
-se guardó y compartió y cómo va cada sección.
+Cada día lee las estadísticas de los posts recientes de @unpaislector y las escribe en
+«Resultados» de la fila de la «Hoja maestra de producción» cuyo «Enlace» es ese post: una línea
+a las 48 horas y otra a los 7 días (alcance, me gusta, comentarios, guardados, compartidos,
+vistas, seguidores ganados y visitas al perfil). Cada línea se escribe una sola vez.
+Instagram no da clics por post; las visitas al perfil son lo más cercano.
+Con --reporte crea además una página en Notion, dentro de «Producción de contenido», con lo que
+más se guardó y compartió, humanas contra automáticas y cómo va cada sección.
 
-Secretos: IG_TOKEN (con instagram_manage_insights), NOTION_TOKEN.
+Secretos: PL_IG_TOKEN (con instagram_manage_insights), NOTION_TOKEN.
 Variables: PL_IG_USUARIO (por defecto unpaislector), PL_IG_USER_ID (opcional),
            PL_REPORTE_PADRE (página donde se crean los reportes).
 
 Uso:
-  python3 publicar/estadisticas.py               actualiza Notion con los posts de los últimos 35 días
+  python3 publicar/estadisticas.py               escribe en Notion las líneas de 48 h y 7 días que falten
   python3 publicar/estadisticas.py --reporte     además crea el reporte semanal
   python3 publicar/estadisticas.py --seco        solo imprime, no escribe en Notion
 """
@@ -28,7 +30,8 @@ import publicar as base  # noqa: E402
 import paislector as pl  # noqa: E402
 
 DIAS = int(os.environ.get("PL_DIAS", "35"))
-PADRE = os.environ.get("PL_REPORTE_PADRE", "319922db826c81a58f87dae5c79a9488")   # 🌐 País Lector
+PADRE = os.environ.get("PL_REPORTE_PADRE", "434922db826c8158bfa9d755ffeff985")   # 🌐 País Lector / Producción de contenido
+CORTES = [("48 h", dt.timedelta(hours=48)), ("7 días", dt.timedelta(days=7))]
 METRICAS = ["reach", "views", "saved", "shares", "comments", "likes", "total_interactions", "follows", "profile_visits"]
 log = base.log
 
@@ -76,11 +79,8 @@ def insights(mid):
 
 # ------------------------------------------------------------------ Notion
 def filas_con_instagram():
-    filtro = {"and": [
-        {"property": "Proyecto", "select": {"equals": pl.PROYECTO}},
-        {"or": [{"property": "Instagram", "url": {"is_not_empty": True}},
-                {"property": "Enlace", "url": {"contains": "instagram.com"}}]},
-    ]}
+    """{código del post: fila} de la Hoja maestra de producción, por la columna «Enlace»."""
+    filtro = {"property": "Enlace", "url": {"contains": "instagram.com"}}
     filas, cursor = {}, None
     while True:
         cuerpo = {"filter": filtro, "page_size": 100}
@@ -88,11 +88,9 @@ def filas_con_instagram():
             cuerpo["start_cursor"] = cursor
         r = base.n_req("POST", f"/data_sources/{pl.DATA_SOURCE}/query", json=cuerpo)
         for p in r.get("results", []):
-            for prop in ("Instagram", "Enlace"):
-                c = codigo(p["properties"].get(prop, {}).get("url"))
-                if c:
-                    filas[c] = p
-                    break
+            c = codigo(p["properties"].get("Enlace", {}).get("url"))
+            if c:
+                filas[c] = p
         if not r.get("has_more"):
             return filas
         cursor = r["next_cursor"]
@@ -108,21 +106,26 @@ def autoria(p):
     return a["name"] if a else "Sin marcar"
 
 
-def escribir(p, s, hoy):
-    linea = (f"Instagram ({hoy}): alcance {s.get('reach', 0):,} · vistas {s.get('views', 0):,} · guardados {s.get('saved', 0):,}"
-             f" · compartidos {s.get('shares', 0):,} · comentarios {s.get('comments', 0):,} · me gusta {s.get('likes', 0):,}"
-             + (f" · seguidores ganados {s['follows']:,}" if s.get("follows") is not None else "")
-             + (f" · visitas al perfil {s['profile_visits']:,}" if s.get("profile_visits") is not None else ""))
-    previo = [l for l in base.texto_prop(p, "Resultados").splitlines() if not l.startswith("Instagram (")]
-    texto = "\n".join(previo + [linea]).strip()
-    props = {
-        "Vistas": {"number": s.get("reach")},
-        "Guardados": {"number": s.get("saved")},
-        "Compartidos": {"number": s.get("shares")},
-        "Comentarios": {"number": s.get("comments")},
-        "Medido el": {"date": {"start": hoy}},
-        "Resultados": {"rich_text": [{"type": "text", "text": {"content": texto[i:i + 1900]}} for i in range(0, len(texto), 1900)][:100]},
-    }
+def linea(corte, s, hoy):
+    n = lambda k: f"{s[k]:,}" if s.get(k) is not None else "s/d"  # noqa: E731
+    return (f"Instagram {corte} ({hoy}): alcance {n('reach')} · me gusta {n('likes')} · comentarios {n('comments')}"
+            f" · guardados {n('saved')} · compartidos {n('shares')} · vistas {n('views')}"
+            f" · seguidores ganados {n('follows')} · visitas al perfil {n('profile_visits')}")
+
+
+def pendientes(p, edad):
+    """Cortes (48 h, 7 días) que ya pasaron y todavía no tienen su línea en «Resultados»."""
+    hay = base.texto_prop(p, "Resultados")
+    vencidos = [c for c, t in CORTES if edad >= t]
+    ultimo = vencidos[-1:]          # si ya pasaron los 7 días, la de 48 h ya no sería de 48 h: solo se escribe la de 7 días
+    return [c for c in (vencidos if edad < CORTES[-1][1] else ultimo) if f"Instagram {c} (" not in hay]
+
+
+def escribir(p, lineas):
+    previo = base.texto_prop(p, "Resultados").strip()
+    texto = "\n".join(([previo] if previo else []) + lineas)
+    props = {"Resultados": {"rich_text": [{"type": "text", "text": {"content": texto[i:i + 1900]}}
+                                          for i in range(0, len(texto), 1900)][:100]}}
     base.n_req("PATCH", f"/pages/{p['id']}", json={"properties": props})
 
 
@@ -200,8 +203,9 @@ def reporte(datos, cuenta_info, ahora):
     sin = [d for d in mes if not d["fila"]]
     if sin:
         bloques.append(bloque("paragraph", f"{len(sin)} posts de los últimos 30 días no tienen fila en la Hoja maestra, así que salen "
-                                           "como «Sin fila». Si pegas su enlace en la columna «Instagram» de su idea, entran a su sección."))
-    bloques.append(bloque("paragraph", "Los posts de las últimas 48 horas todavía están juntando números."))
+                                           "como «Sin fila». Si pegas su enlace en la columna «Enlace» de su pieza, entran a su sección."))
+    bloques.append(bloque("paragraph", "Los posts de las últimas 48 horas todavía están juntando números. Instagram no da clics por "
+                                       "post; las visitas al perfil son lo más parecido. Las stories no entran aquí."))
     meses = "ene feb mar abr may jun jul ago sep oct nov dic".split()
     titulo = f"Instagram País Lector · semana al {ahora.day} {meses[ahora.month - 1]} {ahora.year}"
     pag = base.n_req("POST", "/pages", json={"parent": {"page_id": PADRE},
@@ -223,7 +227,7 @@ def main():
     info = base.ig("GET", f"/{uid}", fields="followers_count,media_count")
     posts = posts_recientes(uid, ahora - dt.timedelta(days=DIAS))
     filas = filas_con_instagram()
-    log(f"@{usuario}: {len(posts)} posts en {DIAS} días, {len(filas)} filas de la Hoja maestra con enlace de Instagram.")
+    log(f"@{usuario}: {len(posts)} posts en {DIAS} días, {len(filas)} piezas de la Hoja maestra de producción con enlace de Instagram.")
     datos, escritas = [], 0
     for m in posts:
         s = insights(m["id"])
@@ -232,8 +236,9 @@ def main():
         fila = filas.get(codigo(m.get("permalink")))
         datos.append({"m": m, "s": s, "fila": fila})
         log(f"{m['_t']:%Y-%m-%d} {m['permalink']} {s}" + (f" → «{pl.titulo(fila)}»" if fila else ""))
-        if fila and not a.seco:
-            escribir(fila, s, hoy)
+        cortes = pendientes(fila, ahora - m["_t"]) if fila else []
+        if cortes and not a.seco:
+            escribir(fila, [linea(c, s, hoy) for c in cortes])
             escritas += 1
     log(f"Filas actualizadas en Notion: {escritas}.")
     if a.reporte:

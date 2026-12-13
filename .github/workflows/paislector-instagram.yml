@@ -1,5 +1,7 @@
-# País Lector · publica en Instagram las piezas «Programada» con láminas de la Hoja maestra de Notion.
+# País Lector · publica las piezas en «Aprobado» de la Hoja maestra de producción (Notion) cuya fecha de
+# «Publicación» ya llegó: IG feed, IG story y Facebook, según la columna «Redes».
 # Corre cada 30 minutos de 7:15 a 22:45 (hora de Ciudad de México) y con el botón «Run workflow».
+# Usa el token propio de País Lector (secreto PL_IG_TOKEN). No toca IG_TOKEN, que es de Moneta.
 name: País Lector · publicar en Instagram y Facebook
 
 on:
@@ -7,12 +9,16 @@ on:
     - cron: "15,45 13-23,0-4 * * *"
   workflow_dispatch:
     inputs:
+      verificar:
+        description: "Solo verificar: revisa token, cuenta, página de Facebook y Notion. No publica ni escribe nada"
+        type: boolean
+        default: false
       seco:
-        description: "Solo simular: arma las láminas y el caption, pero no publica ni toca Notion"
+        description: "Solo simular: arma las láminas y los textos, pero no publica ni toca Notion"
         type: boolean
         default: false
       pagina:
-        description: "Opcional: enlace de la idea en la Hoja maestra (con «Solo simular» se prueba aunque no esté «Programada»)"
+        description: "Opcional: enlace de la pieza en la Hoja maestra de producción (con «Solo simular» se prueba aunque no esté en «Aprobado»)"
         type: string
         default: ""
 
@@ -27,6 +33,12 @@ jobs:
   publicar:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      PL_IG_TOKEN: ${{ secrets.PL_IG_TOKEN }}
+      PL_IG_USUARIO: ${{ vars.PL_IG_USUARIO || 'unpaislector' }}
+      PL_IG_USER_ID: ${{ vars.PL_IG_USER_ID }}
+      PL_FB_PAGE_ID: ${{ vars.PL_FB_PAGE_ID }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,12 +49,10 @@ jobs:
       - name: Revisa si hay algo que publicar
         id: revisa
         env:
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
           MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
-          if [ -z "$NOTION_TOKEN" ] || [ -z "$IG_TOKEN" ]; then
-            echo "::warning::Faltan los secretos IG_TOKEN o NOTION_TOKEN. No se hace nada."
+          if [ -z "$NOTION_TOKEN" ] || [ -z "$PL_IG_TOKEN" ]; then
+            echo "::warning::Faltan los secretos PL_IG_TOKEN o NOTION_TOKEN. No se hace nada."
             if [ "$MANUAL" = "true" ]; then exit 1; fi
             echo "hay=no" >> "$GITHUB_OUTPUT"; exit 0
           fi
@@ -50,14 +60,13 @@ jobs:
           if [ "$MANUAL" = "true" ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; exit 0; fi
           python3 publicar/paislector.py --hay
 
+      - name: Verifica la conexión (no publica)
+        if: steps.revisa.outputs.hay == 'si' && inputs.verificar
+        run: python3 publicar/paislector.py --verificar
+
       - name: Publica la siguiente pieza de País Lector
-        if: steps.revisa.outputs.hay == 'si'
+        if: steps.revisa.outputs.hay == 'si' && !inputs.verificar
         env:
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          PL_IG_USUARIO: ${{ vars.PL_IG_USUARIO || 'unpaislector' }}
-          PL_IG_USER_ID: ${{ vars.PL_IG_USER_ID }}
-          PL_FB_PAGE_ID: ${{ vars.PL_FB_PAGE_ID }}
           PAGINA: ${{ inputs.pagina }}
         run: |
           args=()
