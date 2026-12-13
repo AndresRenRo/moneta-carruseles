@@ -45,3 +45,20 @@ python3 moneta.py disenar fichas/AAAA-MM-DD/*.json   # 8 PNG de 1080 x 1350 por 
 - `salidas/AAAA-MM-DD/<id>/`: los PNG, el caption con fuentes y el PDF de cada pieza; `moneta_revision_AAAA-MM-DD.pdf` junta las del día.
 
 La marca manda: el manual de Moneta está en el proyecto Moneta de claude.ai (`moneta-manual.md`).
+
+## País Lector en Instagram y Facebook
+
+Un publicador aparte para @unpaislector, con su propio token y la **Hoja maestra de producción** de Notion (🌐 País Lector / Producción de contenido). No usa nada de la cuenta de Moneta.
+
+- **Publicar** (`publicar/paislector.py`, workflow «País Lector · publicar en Instagram y Facebook», cada 30 min de 7:15 a 22:45 CDMX): toma las piezas en «Aprobado» cuya fecha de «Publicación» ya llegó (solo fecha = desde las 9:00) y publica en cada red marcada en «Redes»:
+  - **IG feed**: «Láminas» (1 a 10, en orden por número: PROD-7_01, PROD-7_02…) con «Caption».
+  - **IG story**: cada archivo de «Story» (1080 × 1920) como una story.
+  - **Facebook**: las mismas «Láminas» con «Caption Facebook» (vacío = el mismo «Caption»).
+  - TikTok, YouTube Shorts, X y WordPress todavía no: se anota en «Notas».
+- Al terminar pone el enlace en «Enlace» (el de Instagram, o el de Facebook si no hubo feed), pasa la pieza a «Publicado» y deja los enlaces de cada red en «Notas».
+- Si algo falla, la pasa a «Error» con la razón en «Notas» y no reintenta. Cuando la regresas a «Aprobado», sube solo lo que faltó: lo que ya salió queda anotado en la rama `publicados` y no se duplica.
+- **Verificar** («Run workflow» con «Solo verificar»): revisa el token, la cuenta, el permiso para publicar, las estadísticas, la página de Facebook y el acceso a Notion. No publica ni escribe nada.
+- **Medir** (`publicar/estadisticas.py`, workflow «País Lector · estadísticas de Instagram», diario 7:40): en «Resultados» de cada pieza con enlace de Instagram escribe una línea a las 48 horas y otra a los 7 días (alcance, me gusta, comentarios, guardados, compartidos, vistas, seguidores ganados y visitas al perfil). Instagram no da clics por post. Los domingos a las 8:40 crea un reporte en «Producción de contenido» que compara «Humana» contra «Automática» (columna «Autoría») y secciones.
+- **Secretos:** `PL_IG_TOKEN` (usuario del sistema «Publicador País Lector», con `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`, `pages_show_list`, `pages_read_engagement` y `pages_manage_posts`) y `NOTION_TOKEN`. `IG_TOKEN` es de Moneta y este publicador no lo lee.
+- **Variables opcionales:** `PL_IG_USUARIO` si la cuenta deja de ser @unpaislector, `PL_FB_PAGE_ID` para fijar la página de Facebook.
+- La API no pone música en carruseles (solo en Reels) ni guarda borradores; el borrador es la Hoja maestra antes de «Aprobado».

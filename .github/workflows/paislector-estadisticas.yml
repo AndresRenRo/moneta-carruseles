@@ -1,0 +1,49 @@
+# País Lector · estadísticas de Instagram.
+# Todos los días a las 7:40 (CDMX) escribe en «Resultados» de la Hoja maestra de producción la línea de 48 h y la de 7 días.
+# Los domingos a las 8:40 también crea el reporte semanal en Notion, dentro de «Producción de contenido».
+# Usa el token propio de País Lector (secreto PL_IG_TOKEN). No toca IG_TOKEN, que es de Moneta.
+name: País Lector · estadísticas de Instagram
+
+on:
+  schedule:
+    - cron: "40 13 * * *"
+    - cron: "40 14 * * 0"
+  workflow_dispatch:
+    inputs:
+      reporte:
+        description: "Crear también el reporte semanal en Notion"
+        type: boolean
+        default: false
+      seco:
+        description: "Solo imprimir, sin escribir en Notion"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Mide los posts y escribe en Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          PL_IG_TOKEN: ${{ secrets.PL_IG_TOKEN }}
+          PL_IG_USUARIO: ${{ vars.PL_IG_USUARIO || 'unpaislector' }}
+          PL_IG_USER_ID: ${{ vars.PL_IG_USER_ID }}
+          REPORTE: ${{ github.event.schedule == '40 14 * * 0' || inputs.reporte }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ] || [ -z "$PL_IG_TOKEN" ]; then
+            echo "::warning::Faltan los secretos PL_IG_TOKEN o NOTION_TOKEN. No se hace nada."; exit 0
+          fi
+          pip install --quiet requests pillow
+          args=()
+          if [ "$REPORTE" = "true" ]; then args+=(--reporte); fi
+          if [ "${{ inputs.seco }}" = "true" ]; then args+=(--seco); fi
+          python3 publicar/estadisticas.py "${args[@]}"
