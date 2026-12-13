@@ -17,6 +17,9 @@ Uso:
   python3 publicar/estadisticas.py               escribe en Notion las líneas de 48 h y 7 días que falten
   python3 publicar/estadisticas.py --reporte     además crea el reporte semanal
   python3 publicar/estadisticas.py --seco        solo imprime, no escribe en Notion
+  python3 publicar/estadisticas.py --ultimos 12  mide los 12 posts más recientes aunque sean viejos
+                                                  (con --reporte, el reporte se arma con esos posts)
+Siempre imprime también los números de la cuenta de los últimos 28 días.
 """
 import argparse
 import datetime as dt
@@ -42,17 +45,20 @@ def codigo(url):
 
 
 # ------------------------------------------------------------------ Instagram
-def posts_recientes(uid, desde):
+def posts_recientes(uid, desde, cuantos=None):
+    """Posts desde una fecha; con «cuantos», los N más recientes sin importar la fecha."""
     out = []
     params = {"fields": "id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count", "limit": 50}
     for _ in range(20):
         j = base.ig("GET", f"/{uid}/media", **params)
         for m in j.get("data", []):
             t = dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
-            if t < desde:
+            if not cuantos and t < desde:
                 return out
             m["_t"] = t
             out.append(m)
+            if cuantos and len(out) >= cuantos:
+                return out
         pag = j.get("paging", {})
         if not pag.get("next"):
             break
@@ -75,6 +81,39 @@ def insights(mid):
             except RuntimeError:
                 pass
         return res
+
+
+CUENTA = [("reach", "alcance"), ("views", "vistas"), ("accounts_engaged", "cuentas que interactuaron"),
+          ("total_interactions", "interacciones"), ("likes", "me gusta"), ("comments", "comentarios"),
+          ("saves", "guardados"), ("shares", "compartidos"), ("profile_links_taps", "toques en enlaces del perfil")]
+
+
+def numeros_cuenta(uid, ahora, dias=28):
+    """Totales de la cuenta en los últimos «dias» días (la API acepta hasta 30) y seguidores ganados por día."""
+    desde, hasta = int((ahora - dt.timedelta(days=dias)).timestamp()), int(ahora.timestamp())
+    res = {}
+    for m, _ in CUENTA:
+        try:
+            j = base.ig("GET", f"/{uid}/insights", metric=m, period="day", metric_type="total_value", since=desde, until=hasta)
+            for d in j.get("data", []):
+                res[d["name"]] = (d.get("total_value") or {}).get("value")
+        except RuntimeError as e:
+            log(f"(la cuenta no da «{m}»: {str(e)[:120]})")
+    try:
+        j = base.ig("GET", f"/{uid}/insights", metric="follower_count", period="day", since=desde, until=hasta)
+        vals = [v.get("value") or 0 for d in j.get("data", []) for v in d.get("values", [])]
+        if vals:
+            res["follower_count"] = sum(vals)
+    except RuntimeError as e:
+        log(f"(la cuenta no da seguidores por día: {str(e)[:120]})")
+    return res
+
+
+def texto_cuenta(c, dias=28):
+    partes = [f"{c[k]:,} {n}" for k, n in CUENTA if c.get(k) is not None]
+    if c.get("follower_count") is not None:
+        partes.append(f"{c['follower_count']:,} seguidores nuevos")
+    return f"Cuenta, últimos {dias} días: " + (" · ".join(partes) if partes else "sin datos")
 
 
 # ------------------------------------------------------------------ Notion
@@ -162,9 +201,10 @@ def bloque(tipo, texto):
     return {"type": tipo, tipo: {"rich_text": [txt(texto)]}}
 
 
-def reporte(datos, cuenta_info, ahora):
+def reporte(datos, cuenta_info, ahora, cuenta=None, ultimos=None):
     semana = [d for d in datos if d["m"]["_t"] >= ahora - dt.timedelta(days=7)]
-    mes = [d for d in datos if d["m"]["_t"] >= ahora - dt.timedelta(days=30)]
+    mes = datos if ultimos else [d for d in datos if d["m"]["_t"] >= ahora - dt.timedelta(days=30)]
+    periodo = f"últimos {len(datos)} posts" if ultimos else "últimos 30 días"
     suma = lambda ds, k: sum((d["s"].get(k) or 0) for d in ds)  # noqa: E731
     bloques = [bloque("paragraph",
                       f"Últimos 7 días: {len(semana)} posts, alcance sumado {suma(semana, 'reach'):,}, "
@@ -172,9 +212,11 @@ def reporte(datos, cuenta_info, ahora):
                       f"{suma(semana, 'follows'):,} seguidores ganados desde los posts. "
                       f"La cuenta tiene {cuenta_info.get('followers_count', 0):,} seguidores. "
                       "La tasa es (guardados + compartidos) entre alcance: dice qué tanto la gente quiso quedarse o pasar la pieza.")]
+    if cuenta:
+        bloques.append(bloque("paragraph", texto_cuenta(cuenta) + "."))
 
     top = sorted(mes, key=lambda d: tasa(d["s"]), reverse=True)
-    bloques.append(bloque("heading_2", "Lo que más se guardó y compartió (últimos 30 días)"))
+    bloques.append(bloque("heading_2", f"Lo que más se guardó y compartió ({periodo})"))
     bloques.append(tabla(["Post", "Sección", "Alcance", "Guardados", "Compartidos", "Tasa"],
                          [[[txt(nombre_post(d["m"], d["fila"]), d["m"]["permalink"])], seccion(d["fila"]) if d["fila"] else "Sin fila",
                            f"{d['s'].get('reach', 0):,}", f"{d['s'].get('saved', 0):,}", f"{d['s'].get('shares', 0):,}",
@@ -191,8 +233,8 @@ def reporte(datos, cuenta_info, ahora):
                                f"{sum(tasa(d['s']) for d in v) / len(v):.1%}"] for k, v in filas]))
 
     if mes:
-        agrupar("Humanas contra automáticas (últimos 30 días)", "Autoría", autoria)
-        agrupar("Por sección (últimos 30 días)", "Sección", seccion)
+        agrupar(f"Humanas contra automáticas ({periodo})", "Autoría", autoria)
+        agrupar(f"Por sección ({periodo})", "Sección", seccion)
 
     if semana:
         bloques.append(bloque("heading_2", "Esta semana, post por post"))
@@ -202,12 +244,13 @@ def reporte(datos, cuenta_info, ahora):
                                f"{d['s'].get('follows', 0) or 0:,}"] for d in sorted(semana, key=lambda d: d["m"]["_t"])]))
     sin = [d for d in mes if not d["fila"]]
     if sin:
-        bloques.append(bloque("paragraph", f"{len(sin)} posts de los últimos 30 días no tienen fila en la Hoja maestra, así que salen "
+        bloques.append(bloque("paragraph", f"{len(sin)} posts de los {periodo} no tienen fila en la Hoja maestra, así que salen "
                                            "como «Sin fila». Si pegas su enlace en la columna «Enlace» de su pieza, entran a su sección."))
     bloques.append(bloque("paragraph", "Los posts de las últimas 48 horas todavía están juntando números. Instagram no da clics por "
                                        "post; las visitas al perfil son lo más parecido. Las stories no entran aquí."))
     meses = "ene feb mar abr may jun jul ago sep oct nov dic".split()
-    titulo = f"Instagram País Lector · semana al {ahora.day} {meses[ahora.month - 1]} {ahora.year}"
+    fecha = f"{ahora.day} {meses[ahora.month - 1]} {ahora.year}"
+    titulo = f"Instagram País Lector · {periodo} al {fecha}" if ultimos else f"Instagram País Lector · semana al {fecha}"
     pag = base.n_req("POST", "/pages", json={"parent": {"page_id": PADRE},
                                               "properties": {"title": {"title": [txt(titulo)]}},
                                               "children": bloques})
@@ -219,15 +262,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reporte", action="store_true")
     ap.add_argument("--seco", action="store_true")
+    ap.add_argument("--ultimos", type=int, default=0, help="medir los N posts más recientes aunque sean viejos")
     a = ap.parse_args()
     pl.usar_cuenta_pl()
     ahora = dt.datetime.now(base.TZ)
     hoy = ahora.strftime("%Y-%m-%d")
     uid, usuario = base.cuenta()
     info = base.ig("GET", f"/{uid}", fields="followers_count,media_count")
-    posts = posts_recientes(uid, ahora - dt.timedelta(days=DIAS))
+    log(f"@{usuario}: {info.get('followers_count', 0):,} seguidores, {info.get('media_count', 0):,} posts.")
+    cuenta = numeros_cuenta(uid, ahora)
+    log(texto_cuenta(cuenta))
+    posts = posts_recientes(uid, ahora - dt.timedelta(days=DIAS), a.ultimos or None)
     filas = filas_con_instagram()
-    log(f"@{usuario}: {len(posts)} posts en {DIAS} días, {len(filas)} piezas de la Hoja maestra de producción con enlace de Instagram.")
+    log((f"Los {len(posts)} posts más recientes" if a.ultimos else f"{len(posts)} posts en {DIAS} días")
+        + f"; {len(filas)} piezas de la Hoja maestra de producción con enlace de Instagram.")
     datos, escritas = [], 0
     for m in posts:
         s = insights(m["id"])
@@ -235,7 +283,10 @@ def main():
         s.setdefault("comments", m.get("comments_count"))
         fila = filas.get(codigo(m.get("permalink")))
         datos.append({"m": m, "s": s, "fila": fila})
-        log(f"{m['_t']:%Y-%m-%d} {m['permalink']} {s}" + (f" → «{pl.titulo(fila)}»" if fila else ""))
+        n = lambda k: f"{s[k]:,}" if s.get(k) is not None else "s/d"  # noqa: E731
+        log(f"{m['_t'].astimezone(base.TZ):%Y-%m-%d} {m.get('media_product_type') or m.get('media_type', '')} {m['permalink']}"
+            f" · alcance {n('reach')} · me gusta {n('likes')} · comentarios {n('comments')} · guardados {n('saved')}"
+            f" · compartidos {n('shares')} · tasa {tasa(s):.1%}" + (f" → «{pl.titulo(fila)}»" if fila else ""))
         cortes = pendientes(fila, ahora - m["_t"]) if fila else []
         if cortes and not a.seco:
             escribir(fila, [linea(c, s, hoy) for c in cortes])
@@ -245,7 +296,7 @@ def main():
         if a.seco:
             log("--seco: no creo el reporte.")
         else:
-            log("Reporte: " + str(reporte(datos, info, ahora)))
+            log("Reporte: " + str(reporte(datos, info, ahora, cuenta, a.ultimos or None)))
     return 0
 
 

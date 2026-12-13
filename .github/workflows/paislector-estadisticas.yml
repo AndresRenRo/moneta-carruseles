@@ -18,6 +18,10 @@ on:
         description: "Solo imprimir, sin escribir en Notion"
         type: boolean
         default: false
+      ultimos:
+        description: "Opcional: medir los N posts más recientes aunque sean viejos (por ejemplo 12)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -38,6 +42,7 @@ jobs:
           PL_IG_USUARIO: ${{ vars.PL_IG_USUARIO || 'unpaislector' }}
           PL_IG_USER_ID: ${{ vars.PL_IG_USER_ID }}
           REPORTE: ${{ github.event.schedule == '40 14 * * 0' || inputs.reporte }}
+          ULTIMOS: ${{ inputs.ultimos }}
         run: |
           if [ -z "$NOTION_TOKEN" ] || [ -z "$PL_IG_TOKEN" ]; then
             echo "::warning::Faltan los secretos PL_IG_TOKEN o NOTION_TOKEN. No se hace nada."; exit 0
@@ -46,4 +51,5 @@ jobs:
           args=()
           if [ "$REPORTE" = "true" ]; then args+=(--reporte); fi
           if [ "${{ inputs.seco }}" = "true" ]; then args+=(--seco); fi
+          if [[ "$ULTIMOS" =~ ^[0-9]+$ ]] && [ "$ULTIMOS" -gt 0 ]; then args+=(--ultimos "$ULTIMOS"); fi
           python3 publicar/estadisticas.py "${args[@]}"
