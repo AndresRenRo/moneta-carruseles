@@ -21,6 +21,7 @@ FUENTES = RAIZ / "assets" / "fuentes" / "fuentes.css"
 SALIDAS = RAIZ / "salidas"
 
 ROSA, PAPEL, NOCHE, TINTA, PICO, ROSA_T, GRIS = "#FF5FA8", "#F2ECDF", "#20243A", "#1C1A17", "#F5A623", "#B0175F", "#5A554D"
+VERDE = "#0E2A22"  # fondo de las portadas con ilustración en colores originales
 USUARIO = "@moneta.negocios"
 W, HT = 1080, 1350
 
@@ -312,6 +313,8 @@ def portada_foto(f, s, n, etiqueta):
     """Portada con foto o ilustración. Campos: foto (ruta desde la raíz del repo), filtro (rosa|byn|natural),
     credito (obligatorio; «Foto: …» si no trae dos puntos), anos, foto_pos (object-position), modo (sangre|arriba)."""
     filtro = s.get("filtro", "rosa")
+    if filtro == "verde":
+        filtro = "natural"
     foto = (RAIZ / s["foto"]).resolve()
     pos = s.get("foto_pos", "50% 30%")
     acento = PAPEL if filtro == "rosa" else ROSA
@@ -328,11 +331,19 @@ def portada_foto(f, s, n, etiqueta):
         k_color = PAPEL if filtro == "rosa" else ROSA
         gris = GRIS
     else:
-        bg, fg = NOCHE, PAPEL
-        grad = ('<div class="cap" style="background:linear-gradient(180deg,rgba(32,36,58,.55) 0%,rgba(32,36,58,0) 18%,'
-                'rgba(32,36,58,0) 42%,rgba(32,36,58,.92) 70%,#20243A 100%)"></div>')
+        # natural (verde): degradado verde de las ilustraciones; rosa y byn: azul noche
+        fondo, rgb = (VERDE, "14,42,34") if filtro == "natural" else (NOCHE, "32,36,58")
+        bg, fg = fondo, PAPEL
+        if s.get("titulo_pos") == "arriba":
+            grad = (f'<div class="cap" style="background:linear-gradient(180deg,{fondo} 0%,{fondo} 40%,rgba({rgb},0) 62%,'
+                    f'rgba({rgb},0) 85%,rgba({rgb},.8) 100%)"></div>')
+            col_top, col_h = 170, 560
+        else:
+            grad = (f'<div class="cap" style="background:linear-gradient(180deg,rgba({rgb},.55) 0%,rgba({rgb},0) 18%,'
+                    f'rgba({rgb},0) 42%,rgba({rgb},.92) 70%,{fondo} 100%)"></div>')
+            col_top, col_h = 640, 570
         capas = img + grad
-        col_top, col_h, hl, tam = 640, 570, ROSA, 112
+        hl, tam = ROSA, 112
         nota_css = f"right:90px;top:430px;width:320px;text-align:right;color:{acento};transform:rotate(-6deg)"
         k_color = acento
         gris = PAPEL
@@ -344,7 +355,7 @@ def portada_foto(f, s, n, etiqueta):
            + (f'<p class="b" style="font-size:{px(38)};margin-top:{px(28)}">{tx(s.get("pista"))}</p>' if s.get("pista") else ""))
     pie = (f'<div class="pie" style="color:{gris};opacity:.85"><span>{USUARIO}</span><span>1/{n}</span></div>')
     return (f'<div class="sl" style="background:{bg};color:{fg}">{capas}{arriba}{nota}'
-            f'<div class="col" style="top:{col_top}px;height:{col_h}px;justify-content:flex-end">{col}</div>{pie}</div>')
+            f'<div class="col" style="top:{col_top}px;height:{col_h}px;justify-content:{"flex-start" if s.get("titulo_pos") == "arriba" else "flex-end"}">{col}</div>{pie}</div>')
 
 
 def documento(cuerpo, w=W, h=HT, extra_css=""):

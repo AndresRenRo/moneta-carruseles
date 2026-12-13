@@ -26,7 +26,7 @@ La pieza diaria lleva 8 slides; las especiales pueden llegar a 15. El primero es
 
 | tipo | campos | cómo se ve |
 |---|---|---|
-| portada | `titulo` (máx. 70 caracteres), `pista`, `nota`; opcionales `foto`, `filtro`, `credito`, `anos` | Etiqueta de sección, la pregunta en grande, la pista, Ganzulfo con su traje y la nota a mano. Con `foto` (ruta en `assets/fotos/`), la foto va a sangre y sustituye a Ganzulfo; `filtro` es `rosa` (duotono de marca, por defecto), `byn` o `natural`; `credito` es obligatorio con foto y se imprime como «Foto: …»; `anos` va arriba a la derecha (ej. «1930 — 2026») |
+| portada | `titulo` (máx. 70 caracteres), `pista`, `nota`; opcionales `foto`, `filtro`, `credito`, `anos` | Etiqueta de sección, la pregunta en grande, la pista, Ganzulfo con su traje y la nota a mano. Con `foto` (ruta en `assets/fotos/`), la foto va a sangre y sustituye a Ganzulfo; `filtro` es `verde` (colores originales de la ilustración sobre degradado verde), `rosa` (duotono de marca, por defecto) o `byn`; `titulo_pos: arriba` sube el título; `credito` es obligatorio con foto y se imprime como «Foto: …»; `anos` va arriba a la derecha (ej. «1930 — 2026») |
 | cifra | `etiqueta`, `cifra`, `titulo`, `cuerpo` | La cifra enorme en DM Mono; debajo, el título que la explica y el cuerpo |
 | cuenta | `etiqueta`, `titulo`, `filas` ([["concepto", "valor"], ...]), `nota`, `fuente` | Tabla de la cuenta, nota a mano y la fuente en chico |
 | texto | `etiqueta`, `titulo`, `cuerpo` | Título grande y cuerpo, sin cifra |
