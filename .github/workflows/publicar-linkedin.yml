@@ -1,0 +1,76 @@
+# LinkedIn · publica en el perfil personal de Andrés las filas «Aprobado» (Tipo «Post») de la tabla
+# «Posts de LinkedIn» en Notion cuya fecha de «Publicación» ya llegó. Una por corrida.
+# Lo dispara cron-job.org (botón «Run workflow» por API) para no depender del horario de GitHub;
+# el horario de abajo es solo respaldo. Sistema aparte: no usa IG_TOKEN ni PL_IG_TOKEN.
+name: LinkedIn · publicar en el perfil
+
+on:
+  schedule:
+    - cron: "7 14-23/3 * * *"        # respaldo: 8:07, 11:07, 14:07 y 17:07 hora CDMX
+  workflow_dispatch:
+    inputs:
+      verificar:
+        description: "Solo verificar: revisa el token de LinkedIn, los días que le quedan y Notion. No publica"
+        type: boolean
+        default: false
+      seco:
+        description: "Solo simular: arma el post, pero no publica ni toca Notion"
+        type: boolean
+        default: false
+      pagina:
+        description: "Opcional: enlace de la fila en Notion (con «Solo simular» se prueba aunque no esté en «Aprobado»)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-linkedin
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      LI_TOKEN: ${{ secrets.LI_TOKEN }}
+      LI_CLIENT_ID: ${{ secrets.LI_CLIENT_ID }}
+      LI_CLIENT_SECRET: ${{ secrets.LI_CLIENT_SECRET }}
+      LI_DATA_SOURCE: ${{ vars.LI_DATA_SOURCE }}
+      LI_API_VERSION: ${{ vars.LI_API_VERSION }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Revisa si hay algo que publicar
+        id: revisa
+        env:
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' && (inputs.verificar || inputs.seco || inputs.pagina != '') }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ] || [ -z "$LI_TOKEN" ]; then
+            echo "::warning::Faltan los secretos LI_TOKEN o NOTION_TOKEN (ver la guía). No se hace nada."
+            if [ "$MANUAL" = "true" ]; then exit 1; fi
+            echo "hay=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          pip install --quiet requests
+          if [ "$MANUAL" = "true" ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python3 publicar/linkedin.py --hay
+
+      - name: Verifica la conexión (no publica)
+        if: steps.revisa.outputs.hay == 'si' && inputs.verificar
+        run: python3 publicar/linkedin.py --verificar
+
+      - name: Publica el siguiente post de LinkedIn
+        if: steps.revisa.outputs.hay == 'si' && !inputs.verificar
+        env:
+          PAGINA: ${{ inputs.pagina }}
+        run: |
+          args=()
+          if [ "${{ inputs.seco }}" = "true" ]; then args+=(--seco); fi
+          if [ -n "$PAGINA" ]; then args+=(--pagina "$PAGINA"); fi
+          python3 publicar/linkedin.py "${args[@]}"

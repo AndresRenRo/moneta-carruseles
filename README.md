@@ -62,3 +62,13 @@ Un publicador aparte para @unpaislector, con su propio token y la **Hoja maestra
 - **Secretos:** `PL_IG_TOKEN` (usuario del sistema «Publicador País Lector», con `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`, `pages_show_list`, `pages_read_engagement` y `pages_manage_posts`) y `NOTION_TOKEN`. `IG_TOKEN` es de Moneta y este publicador no lo lee.
 - **Variables opcionales:** `PL_IG_USUARIO` si la cuenta deja de ser @unpaislector, `PL_FB_PAGE_ID` para fijar la página de Facebook.
 - La API no pone música en carruseles (solo en Reels) ni guarda borradores; el borrador es la Hoja maestra antes de «Aprobado».
+
+## LinkedIn (perfil personal de Andrés)
+
+Un publicador aparte para el perfil personal de Andrés, con su propia tabla **Posts de LinkedIn** en Notion (🧠 Sistema Andrés / LinkedIn · Andrés Rendón). No usa nada de Moneta ni de País Lector.
+
+- **Publicar** (`publicar/linkedin.py`, workflow «LinkedIn · publicar en el perfil»): toma una fila por corrida en «Aprobado», de tipo «Post», cuya fecha de «Publicación» ya llegó (solo fecha = desde las 9:00 CDMX). Publica «Texto» y, si hay, una imagen de «Imagen» (JPG, PNG o GIF de menos de 8 MB) con «Texto alternativo». Al salir pone el enlace en «Enlace» y la pasa a «Publicado». Si falla, la pasa a «Error» con la razón en «Notas». Las filas «Perfil» no se publican.
+- **Disparo:** cron-job.org llama al botón «Run workflow» por API (`.../actions/workflows/publicar-linkedin.yml/dispatches`). El horario de GitHub (8:07, 11:07, 14:07 y 17:07 CDMX) es solo respaldo.
+- **Verificar** («Run workflow» con «Solo verificar»): revisa el token, los días que le quedan, el perfil y el acceso a Notion. No publica. **Solo simular** con el enlace de una fila arma el post sin publicarlo.
+- **Secretos:** `LI_TOKEN` (token de la app de LinkedIn con `openid`, `profile` y `w_member_social`; dura 60 días) y `NOTION_TOKEN`. Opcionales: `LI_CLIENT_ID` y `LI_CLIENT_SECRET`, para avisar cuando al token le quedan 10 días o menos. Sin `LI_TOKEN`, las corridas programadas no hacen nada.
+- **Variables opcionales:** `LI_DATA_SOURCE` (otra tabla de Notion) y `LI_API_VERSION` (fijar la versión de la API de LinkedIn, formato AAAAMM).
