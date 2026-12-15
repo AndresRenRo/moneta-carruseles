@@ -321,7 +321,10 @@ def una_pieza(p, seco, uid, wt):
     if usa_lams and not lams:
         raise Alto("la columna «Láminas» está vacía")
     if "instagram" in faltan and len(lams) > base.MAX_LAMINAS:
-        raise Alto(f"la pieza tiene {len(lams)} láminas y la API de Instagram acepta {base.MAX_LAMINAS} por carrusel")
+        msg = f"la pieza tiene {len(lams)} láminas y la API de Instagram acepta {base.MAX_LAMINAS} por carrusel"
+        if not seco:
+            raise Alto(msg)
+        log(f"✗ {msg}. La publicación real se detendría aquí; sigo la simulación para enseñar lo demás.")
     if "story" in faltan and not stos:
         raise Alto("«Redes» pide IG story y la columna «Story» está vacía")
     page = pagina_fb(uid) if "facebook" in faltan else None    # si falta el permiso, se sabe antes de publicar nada
