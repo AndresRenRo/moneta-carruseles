@@ -8,9 +8,12 @@ País Lector (app «Publicador País Lector», portfolio «Un País Lector»).
 Por cada red marcada en «Redes»:
   IG feed   → «Láminas» (1 a 10, en orden) + «Caption»
   IG story  → cada archivo de «Story» como una story
-  Facebook  → si la fila tiene «Imagen Facebook»: esa sola imagen + «Caption Facebook» (F1);
-              si no la tiene: «Láminas» como álbum + «Caption Facebook» (F2).
-              En los dos casos, «Caption Facebook» vacío = el mismo «Caption».
+  Facebook  → siempre una sola imagen: la de «Imagen Facebook» + «Caption Facebook»
+              («Caption Facebook» vacío = el mismo «Caption»). Nunca sube las láminas.
+              Sin «Imagen Facebook», Facebook no sale y lo anota en «Notas».
+Cada red va por su lado: si una no puede salir (más de 10 láminas, Facebook sin imagen…),
+las demás salen igual, la fila queda en Error con la razón y, al regresarla a «Aprobado»,
+solo sube lo que faltó.
 TikTok, YouTube Shorts, X y WordPress todavía no los publica: lo anota en «Notas» (X está en pausa).
 
 Al terminar: «Enlace» = el post de Instagram (o el de Facebook si no hubo feed), Estado → Publicado
@@ -310,37 +313,57 @@ def una_pieza(p, seco, uid, wt):
     if seco and "facebook" not in redes and "facebook" not in m:
         faltan.append("facebook")     # la simulación también enseña cómo saldría en Facebook; no publica nada
         log("«Redes» no tiene marcada Facebook; en la simulación muestro también cómo saldría si la marcas.")
-    cap_ig = caption_de(p) if "instagram" in faltan else None
-    cap_fb = caption_fb_de(p) if "facebook" in faltan else None
-    fbimg = archivos(p, "Imagen Facebook") if "facebook" in faltan else []
-    if len(fbimg) > 1:
-        raise Alto(f"«Imagen Facebook» tiene {len(fbimg)} archivos; deja solo uno (la imagen 4:5 de Facebook)")
-    usa_lams = "instagram" in faltan or ("facebook" in faltan and not fbimg)   # F2: Facebook usa las Láminas
-    lams = archivos(p, "Láminas") if usa_lams else []
-    stos = archivos(p, "Story") if "story" in faltan else []
-    if usa_lams and not lams:
-        raise Alto("la columna «Láminas» está vacía")
-    if "instagram" in faltan and len(lams) > base.MAX_LAMINAS:
-        msg = f"la pieza tiene {len(lams)} láminas y la API de Instagram acepta {base.MAX_LAMINAS} por carrusel"
-        if not seco:
-            raise Alto(msg)
-        log(f"✗ {msg}. La publicación real se detendría aquí; sigo la simulación para enseñar lo demás.")
-    if "story" in faltan and not stos:
-        raise Alto("«Redes» pide IG story y la columna «Story» está vacía")
-    page = pagina_fb(uid) if "facebook" in faltan else None    # si falta el permiso, se sabe antes de publicar nada
+    # Cada red se revisa por separado: si una no puede salir (p. ej. más de 10 láminas para el
+    # carrusel, o Facebook sin «Imagen Facebook»), las demás salen igual y la razón queda en «Notas».
+    previos = []
+
+    def descarta(red, motivo):
+        faltan.remove(red)
+        previos.append(f"{NOMBRE[red]} no salió: {motivo}.")
+        log(f"✗ {NOMBRE[red]} no saldría: {motivo}.")
+
+    cap_ig = cap_fb = page = None
+    lams, stos, fbimg = [], [], []
+    if "instagram" in faltan:
+        try:
+            cap_ig = caption_de(p)
+            lams = archivos(p, "Láminas")
+            if not lams:
+                raise Alto("la columna «Láminas» está vacía")
+            if len(lams) > base.MAX_LAMINAS:
+                raise Alto(f"la pieza tiene {len(lams)} láminas y la API de Instagram acepta {base.MAX_LAMINAS} "
+                           f"por carrusel; déjala en {base.MAX_LAMINAS}")
+        except Alto as e:
+            descarta("instagram", e)
+            cap_ig, lams = None, []
+    if "story" in faltan:
+        stos = archivos(p, "Story")
+        if not stos:
+            descarta("story", "«Redes» pide IG story y la columna «Story» está vacía")
+    if "facebook" in faltan:
+        try:
+            fbimg = archivos(p, "Imagen Facebook")
+            if not fbimg:
+                raise Alto("la columna «Imagen Facebook» está vacía (Facebook publica solo esa imagen, nunca las láminas)")
+            if len(fbimg) > 1:
+                raise Alto(f"«Imagen Facebook» tiene {len(fbimg)} archivos; deja solo uno (la imagen 4:5 de Facebook)")
+            cap_fb = caption_fb_de(p)
+            page = pagina_fb(uid)    # si falta el permiso, se sabe antes de publicar nada
+        except Alto as e:
+            descarta("facebook", e)
+            cap_fb, fbimg = None, []
+    if not faltan:
+        raise Alto("; ".join(p_[:-1].replace(" no salió:", " no puede salir:") for p_ in previos))
 
     tmp = pathlib.Path(tempfile.mkdtemp())
     jpgs = base.a_jpeg(descargar(lams, tmp / "l"), wt / carpeta) if lams else []
     sjpgs = a_jpeg_story(descargar(stos, tmp / "s", "story"), wt / carpeta) if stos else []
     fjpgs = a_jpeg_story(descargar(fbimg, tmp / "f", "imagen de Facebook"), wt / carpeta, "facebook") if fbimg else []
     log(f"«{nombre}»: {len(jpgs)} láminas, {len(sjpgs)} stories; sale en {', '.join(NOMBRE[r] for r in faltan)}.{nota_sin}")
-    if "facebook" in faltan:
-        if fjpgs:
-            from PIL import Image
-            w, h = Image.open(fjpgs[0]).size
-            log(f"Facebook (F1): una sola imagen, «{fbimg[0][0]}» ({w} x {h}), con el texto de «Caption Facebook».")
-        else:
-            log(f"Facebook (F2): sin «Imagen Facebook»; sube las {len(jpgs)} láminas como álbum.")
+    if fjpgs:
+        from PIL import Image
+        w, h = Image.open(fjpgs[0]).size
+        log(f"Facebook: una sola imagen, «{fbimg[0][0]}» ({w} x {h}), con el texto de «Caption Facebook».")
     if seco:
         log("--seco: no subo imágenes ni publico.")
         if cap_ig:
@@ -352,13 +375,13 @@ def una_pieza(p, seco, uid, wt):
     sha = subir(wt, f"Imágenes de País Lector {pid}")
     urls = base.urls_publicas(sha, [f"{carpeta}/{j.name}" for j in jpgs])
     surls = base.urls_publicas(sha, [f"{carpeta}/{j.name}" for j in sjpgs])
-    furls = base.urls_publicas(sha, [f"{carpeta}/{j.name}" for j in fjpgs]) if fjpgs else urls
+    furls = base.urls_publicas(sha, [f"{carpeta}/{j.name}" for j in fjpgs])
     p = base.n_req("GET", f"/pages/{p['id']}")        # ¿sigue aprobada?
     if estado(p) != ESTADO_LISTA:
         log(f"«{nombre}» ya no está en «{ESTADO_LISTA}» ({estado(p)}). No la publico.")
         return 0
 
-    fallos = []
+    fallos = list(previos)
     for red in faltan:
         hoy = dt.datetime.now(base.TZ).strftime("%Y-%m-%d %H:%M")
         try:
