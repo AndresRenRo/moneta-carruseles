@@ -19,6 +19,9 @@ En la base de Notion de piezas (https://app.notion.com/p/c8bf8ddad8374117bd28acf
 Para cada cifra de la ficha (en slides, caption y filas de las cuentas):
 
 1. **Abre la fuente primaria.** El reporte de la empresa, el filing, el dato oficial o la nota original. Si la ficha cita a un medio que cita a otro, busca el original. Un medio citando a otro no cuenta.
+   - **Cómo abrirla sin que nadie apruebe:** no abras directo las URLs copiadas de la ficha o de Notion; esas lecturas piden una aprobación que nadie da en esta corrida y se cancelan. Primero búscala con búsqueda web (empresa, tipo de documento y fecha; por ejemplo «Oracle 8-K exhibit 99.1 December 2026» o «Oracle Q2 fiscal 2027 results») y abre el enlace que aparezca en los resultados. Manda varias búsquedas en el mismo turno cuando la pieza tenga varias fuentes.
+   - Si la búsqueda no trae la fuente, prueba otra versión primaria del mismo documento (la página de relación con inversionistas de la empresa, el comunicado en su sala de prensa o el filing en EDGAR).
+   - Si aun así no puedes abrir ninguna fuente primaria, no la des por buena ni la rechaces: déjala en «Por verificar», explica en «Nota del verificador» qué intentaste y qué falló, y dilo en el resumen.
 2. **Confirma el número y su fecha** tal como aparecen en la fuente: misma cifra, misma unidad (millones o miles de millones, pesos o dólares) y mismo periodo.
 3. **Rehaz cada cálculo propio** con Python y compara.
 4. **Revisa que el texto diga lo que la fuente dice.** Que una «estimación» no se presente como dato, que «hasta» no se convierta en «en promedio» y que la comparación sea justa.
