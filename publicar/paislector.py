@@ -8,8 +8,10 @@ País Lector (app «Publicador País Lector», portfolio «Un País Lector»).
 Por cada red marcada en «Redes»:
   IG feed   → «Láminas» (1 a 10, en orden) + «Caption»
   IG story  → cada archivo de «Story» como una story
-  Facebook  → «Láminas» + «Caption Facebook» (vacío = el mismo «Caption»)
-TikTok, YouTube Shorts, X y WordPress todavía no los publica: lo anota en «Notas».
+  Facebook  → si la fila tiene «Imagen Facebook»: esa sola imagen + «Caption Facebook» (F1);
+              si no la tiene: «Láminas» como álbum + «Caption Facebook» (F2).
+              En los dos casos, «Caption Facebook» vacío = el mismo «Caption».
+TikTok, YouTube Shorts, X y WordPress todavía no los publica: lo anota en «Notas» (X está en pausa).
 
 Al terminar: «Enlace» = el post de Instagram (o el de Facebook si no hubo feed), Estado → Publicado
 y los enlaces de cada red en «Notas». Si algo falla: Estado → Error con la razón en «Notas»; no
@@ -167,13 +169,13 @@ def descargar(lams, destino, que="lámina"):
     return out
 
 
-def a_jpeg_story(origs, destino):
+def a_jpeg_story(origs, destino, prefijo="story"):
     from PIL import Image
     destino.mkdir(parents=True, exist_ok=True)
     out = []
     for i, f in enumerate(origs, 1):
         im = Image.open(f).convert("RGB")
-        j = destino / f"story_{i:02d}.jpg"
+        j = destino / f"{prefijo}_{i:02d}.jpg"
         im.save(j, "JPEG", quality=92, optimize=True)
         out.append(j)
     return out
@@ -305,11 +307,18 @@ def una_pieza(p, seco, uid, wt):
                        {"Enlace": {"url": enlace_principal(m)}})
         return 0
 
+    if seco and "facebook" not in redes and "facebook" not in m:
+        faltan.append("facebook")     # la simulación también enseña cómo saldría en Facebook; no publica nada
+        log("«Redes» no tiene marcada Facebook; en la simulación muestro también cómo saldría si la marcas.")
     cap_ig = caption_de(p) if "instagram" in faltan else None
     cap_fb = caption_fb_de(p) if "facebook" in faltan else None
-    lams = archivos(p, "Láminas") if {"instagram", "facebook"} & set(faltan) else []
+    fbimg = archivos(p, "Imagen Facebook") if "facebook" in faltan else []
+    if len(fbimg) > 1:
+        raise Alto(f"«Imagen Facebook» tiene {len(fbimg)} archivos; deja solo uno (la imagen 4:5 de Facebook)")
+    usa_lams = "instagram" in faltan or ("facebook" in faltan and not fbimg)   # F2: Facebook usa las Láminas
+    lams = archivos(p, "Láminas") if usa_lams else []
     stos = archivos(p, "Story") if "story" in faltan else []
-    if {"instagram", "facebook"} & set(faltan) and not lams:
+    if usa_lams and not lams:
         raise Alto("la columna «Láminas» está vacía")
     if "instagram" in faltan and len(lams) > base.MAX_LAMINAS:
         raise Alto(f"la pieza tiene {len(lams)} láminas y la API de Instagram acepta {base.MAX_LAMINAS} por carrusel")
@@ -320,10 +329,19 @@ def una_pieza(p, seco, uid, wt):
     tmp = pathlib.Path(tempfile.mkdtemp())
     jpgs = base.a_jpeg(descargar(lams, tmp / "l"), wt / carpeta) if lams else []
     sjpgs = a_jpeg_story(descargar(stos, tmp / "s", "story"), wt / carpeta) if stos else []
+    fjpgs = a_jpeg_story(descargar(fbimg, tmp / "f", "imagen de Facebook"), wt / carpeta, "facebook") if fbimg else []
     log(f"«{nombre}»: {len(jpgs)} láminas, {len(sjpgs)} stories; sale en {', '.join(NOMBRE[r] for r in faltan)}.{nota_sin}")
+    if "facebook" in faltan:
+        if fjpgs:
+            from PIL import Image
+            w, h = Image.open(fjpgs[0]).size
+            log(f"Facebook (F1): una sola imagen, «{fbimg[0][0]}» ({w} x {h}), con el texto de «Caption Facebook».")
+        else:
+            log(f"Facebook (F2): sin «Imagen Facebook»; sube las {len(jpgs)} láminas como álbum.")
     if seco:
+        log("--seco: no subo imágenes ni publico.")
         if cap_ig:
-            log("--seco: no subo imágenes ni publico.\n----- caption Instagram -----\n" + cap_ig)
+            log("----- caption Instagram -----\n" + cap_ig)
         if cap_fb:
             log("----- texto Facebook -----\n" + cap_fb)
         return 0
@@ -331,6 +349,7 @@ def una_pieza(p, seco, uid, wt):
     sha = subir(wt, f"Imágenes de País Lector {pid}")
     urls = base.urls_publicas(sha, [f"{carpeta}/{j.name}" for j in jpgs])
     surls = base.urls_publicas(sha, [f"{carpeta}/{j.name}" for j in sjpgs])
+    furls = base.urls_publicas(sha, [f"{carpeta}/{j.name}" for j in fjpgs]) if fjpgs else urls
     p = base.n_req("GET", f"/pages/{p['id']}")        # ¿sigue aprobada?
     if estado(p) != ESTADO_LISTA:
         log(f"«{nombre}» ya no está en «{ESTADO_LISTA}» ({estado(p)}). No la publico.")
@@ -345,7 +364,7 @@ def una_pieza(p, seco, uid, wt):
             elif red == "story":
                 media, link = publicar_stories(uid, surls)
             else:
-                media, link = publicar_fb(page[0], page[1], urls, cap_fb)
+                media, link = publicar_fb(page[0], page[1], furls, cap_fb)
         except (RuntimeError, Alto) as e:
             fallos.append(f"{NOMBRE[red]} falló: {e}")
             log(fallos[-1])
