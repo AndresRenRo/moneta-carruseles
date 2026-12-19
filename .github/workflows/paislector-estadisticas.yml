@@ -1,6 +1,7 @@
 # País Lector · estadísticas de Instagram.
 # Todos los días a las 7:40 (CDMX) escribe en «Resultados» de la Hoja maestra de producción la línea de 48 h y la de 7 días.
-# Los domingos a las 8:40 también crea el reporte semanal en Notion, dentro de «Producción de contenido».
+# Los domingos a las 8:40 también crea el reporte semanal en Notion, dentro de «Producción de contenido», actualiza
+# «Redes · Biblioteca», cierra experimentos y reescribe «Redes · Ganadores y lecciones».
 # Usa el token propio de País Lector (secreto PL_IG_TOKEN). No toca IG_TOKEN, que es de Moneta.
 name: País Lector · estadísticas de Instagram
 
@@ -43,6 +44,10 @@ jobs:
           PL_IG_USER_ID: ${{ vars.PL_IG_USER_ID }}
           REPORTE: ${{ github.event.schedule == '40 14 * * 0' || inputs.reporte }}
           ULTIMOS: ${{ inputs.ultimos }}
+          PL_BIBLIOTECA: ${{ vars.PL_BIBLIOTECA }}
+          PL_EXPERIMENTOS: ${{ vars.PL_EXPERIMENTOS }}
+          PL_BITACORA: ${{ vars.PL_BITACORA }}
+          PL_GANADORES: ${{ vars.PL_GANADORES }}
         run: |
           if [ -z "$NOTION_TOKEN" ] || [ -z "$PL_IG_TOKEN" ]; then
             echo "::warning::Faltan los secretos PL_IG_TOKEN o NOTION_TOKEN. No se hace nada."; exit 0

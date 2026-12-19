@@ -1,0 +1,43 @@
+# País Lector · revisar reglas (sin IA).
+# Los lunes a la 1:35 (CDMX), entre el Agente 1 (0:47) y el Revisor (1:52), valida las filas en «Por verificar»
+# de la Hoja maestra de producción y escribe el resultado en la columna «Reglas». No cambia estados.
+name: País Lector · revisar reglas
+
+on:
+  schedule:
+    - cron: "35 7 * * 1"
+  workflow_dispatch:
+    inputs:
+      seco:
+        description: "Solo imprimir, sin escribir en Notion"
+        type: boolean
+        default: false
+      estado:
+        description: "Estado a revisar"
+        type: string
+        default: "Por verificar"
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Revisa las reglas y escribe en Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          ESTADO: ${{ inputs.estado || 'Por verificar' }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ]; then echo "::warning::Falta el secreto NOTION_TOKEN. No se hace nada."; exit 0; fi
+          pip install --quiet requests pillow
+          args=(--estado "$ESTADO")
+          if [ "${{ inputs.seco }}" = "true" ]; then args+=(--seco); fi
+          python3 publicar/revisar.py "${args[@]}"
+      - name: Pruebas sin red
+        run: python3 -m unittest discover -s pruebas
