@@ -18,6 +18,7 @@ MINIMO_PREVIOS = 3             # con menos posts anteriores no hay Índice
 MINIMO_DECIDIR = 3             # posts por Motor para decir insistir o soltar
 INSISTIR, SOLTAR = 1.0, 0.8    # mediana del Índice a 7 días
 GANA_EXPERIMENTO = 1.0
+SCRIPTS = {"Estadísticas"}     # corridas de la Bitácora que no cuentan como minutos de agente
 
 MOTORES = ["Poema para mandar", "Libro desde la vida", "Literatura en pantalla", "Historia", "Voz de Andrés", "Anticlub"]
 HUMANOS = {"Voz de Andrés"}
@@ -42,16 +43,22 @@ def tasa_mil(views, guardados, compartidos):
 
 
 def indices(posts):
-    """posts: lista de (clave, fecha, views). Devuelve {clave: Índice} comparando cada post contra
-    la mediana de views de sus 10 posts anteriores (por fecha). Sin al menos 3 anteriores: None."""
+    """posts: lista de (clave, fecha, views[, formato[, views_base]]). Devuelve {clave: Índice}: views del
+    post entre la mediana de views de sus 10 posts anteriores DEL MISMO FORMATO (un carrusel se compara con
+    carruseles, nunca con reels). Para los anteriores se usa «views_base» (sus views a 7 días, si ya se
+    midieron) y, si no hay, sus views de hoy. Sin al menos 3 anteriores del mismo formato: None."""
     orden = sorted(posts, key=lambda p: p[1])
-    res, previos = {}, []
-    for clave, _, views in orden:
-        base = previos[-VENTANA_INDICE:]
+    res, previos = {}, {}
+    for p in orden:
+        clave, _, views = p[0], p[1], p[2]
+        formato = p[3] if len(p) > 3 else None
+        base_v = p[4] if len(p) > 4 and p[4] is not None else views
+        hist = previos.setdefault(formato, [])
+        base = hist[-VENTANA_INDICE:]
         med = st.median(base) if len(base) >= MINIMO_PREVIOS else None
         res[clave] = round(views / med, 2) if (med and views is not None) else None
-        if views is not None:
-            previos.append(views)
+        if base_v is not None:
+            hist.append(base_v)
     return res
 
 
@@ -127,6 +134,8 @@ def economia(corridas, piezas, desde):
     {"publicado", "decision", "cambios", "creado"}. Todo desde la fecha «desde»."""
     minutos = 0.0
     for c in corridas:
+        if c.get("agente") in SCRIPTS:       # el tiempo de los scripts no es tiempo de agente
+            continue
         if c.get("inicio") and c.get("fin") and c["inicio"] >= desde:
             minutos += max((c["fin"] - c["inicio"]).total_seconds() / 60, 0)
     publicadas = [p for p in piezas if p.get("publicado") and p["publicado"] >= desde]
@@ -143,19 +152,14 @@ def economia(corridas, piezas, desde):
     }
 
 
-def ganadores_por_motor(candidatas, hoy, top=3, dias=120):
-    """candidatas: [{"clave", "motor", "indice", "fecha"}]. Top 3 por Motor con Índice de 1.0 o más,
-    dando prioridad a los últimos «dias» días; si un Motor no junta 3 recientes, se completa con los mejores anteriores.
-    Devuelve el conjunto de claves que deben quedar activas."""
-    activas = set()
-    limite = hoy - dt.timedelta(days=dias)
-    por = {}
+def ganadores_por_motor(candidatas, hoy, top=3):
+    """candidatas: [{"clave", "motor", "indice", "fecha"}], todas con Índice a 7 días. Top 3 por Motor
+    según el Índice (solo de 1.0 o más); en empate gana la más reciente. Devuelve las claves activas."""
+    activas, por = set(), {}
     for c in candidatas:
         if c.get("motor") and (c.get("indice") or 0) >= 1.0:
             por.setdefault(c["motor"], []).append(c)
-    for m, cs in por.items():
-        recientes = sorted([c for c in cs if c.get("fecha") and c["fecha"] >= limite], key=lambda c: -c["indice"])
-        viejas = sorted([c for c in cs if not (c.get("fecha") and c["fecha"] >= limite)], key=lambda c: -c["indice"])
-        for c in (recientes + viejas)[:top]:
-            activas.add(c["clave"])
+    for cs in por.values():
+        orden = sorted(cs, key=lambda c: (-c["indice"], -(c["fecha"].timestamp() if c.get("fecha") else 0)))
+        activas.update(c["clave"] for c in orden[:top])
     return activas

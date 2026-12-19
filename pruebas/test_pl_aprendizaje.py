@@ -36,6 +36,26 @@ class Aprendizaje(unittest.TestCase):
         idx = ap.indices([(i, d0 + dt.timedelta(days=i), v) for i, v in enumerate(vistas)])
         self.assertEqual(idx[15], 1.0)                                 # solo cuentan los 10 anteriores
 
+    def test_indice_por_formato(self):
+        # Caso real (Reporte 2026): «Corazón de perro», 24,416 views el 17 dic. Contra los 10 posts anteriores
+        # mezclando reels salía 2.87 (ganador); contra los 10 carruseles anteriores es 0.30.
+        d0 = dt.datetime(2026, 7, 1, tzinfo=TZ)
+        carr = [194782, 13637, 69127, 297042, 91674, 122662, 32678, 131901, 35601, 7231]
+        reels = [6420, 5024, 2621, 9788, 230]
+        posts = [(f"c{i}", d0 + dt.timedelta(days=i), v, "carrusel") for i, v in enumerate(carr)]
+        posts += [(f"r{i}", d0 + dt.timedelta(days=20 + i), v, "reel") for i, v in enumerate(reels)]
+        posts.append(("perro", d0 + dt.timedelta(days=40), 24416, "carrusel"))
+        self.assertEqual(ap.indices(posts)["perro"], 0.3)
+        mezclado = [(c, f, v) for c, f, v, _ in sorted(posts, key=lambda p: p[1])]
+        self.assertGreater(ap.indices(mezclado)["perro"], 1.0)          # el error que se corrige
+
+    def test_indice_base_a_7_dias(self):
+        d0 = dt.datetime(2026, 1, 1, tzinfo=TZ)
+        # los anteriores hoy tienen 5,000 views de toda la vida, pero a los 7 días tenían 1,000
+        posts = [(i, d0 + dt.timedelta(days=i), 5000, "carrusel", 1000) for i in range(5)]
+        posts.append(("nuevo", d0 + dt.timedelta(days=9), 1500, "carrusel", None))
+        self.assertEqual(ap.indices(posts)["nuevo"], 1.5)
+
     def test_tasa(self):
         self.assertEqual(ap.tasa_mil(1000, 20, 5), 25.0)
         self.assertIsNone(ap.tasa_mil(0, 1, 1))
@@ -75,7 +95,7 @@ class Aprendizaje(unittest.TestCase):
             [{"clave": "malo", "motor": "Anticlub", "indice": 0.5, "fecha": reciente},
              {"clave": "solo", "motor": "Anticlub", "indice": 1.5, "fecha": vieja}]
         act = ap.ganadores_por_motor(c, hoy)
-        self.assertEqual(act, {"r0", "r1", "r2", "solo"})      # recientes primero; viejo solo si faltan; <1.0 nunca
+        self.assertEqual(act, {"viejo", "r2", "r1", "solo"})   # manda el Índice, no la fecha; <1.0 nunca
 
     def test_economia(self):
         desde = dt.datetime(2026, 12, 14, tzinfo=TZ)
@@ -86,6 +106,8 @@ class Aprendizaje(unittest.TestCase):
                          {"publicado": None, "decision": "Rechazada", "cambios": False, "creado": t(0)}], desde)
         self.assertEqual(e["minutos"], 90); self.assertEqual(e["minutos_por_pieza"], 45.0)
         self.assertEqual(e["aprobacion"], 0.67); self.assertEqual(e["retrabajo"], 0.5)
+        e2 = ap.economia([{"inicio": t(1), "fin": t(1.5), "agente": "Ideas"}, {"inicio": t(2), "fin": t(3), "agente": "Estadísticas"}], [], desde)
+        self.assertEqual(e2["minutos"], 30)                            # el script no cuenta como agente
 
 
 class Reglas(unittest.TestCase):
@@ -106,6 +128,20 @@ class Reglas(unittest.TestCase):
 
 
 # ------------------------------------------------------------------ estadísticas con Instagram y Notion de mentira
+    def test_notas_no_se_contaminan(self):
+        f = {"Título": "Para el que no se iba", "Autoría": "Automática", "Texto": "Para el que no se iba\n---\nMándaselo a alguien",
+             "Caption": "", "Notas": "Reglas: Falla (2026-12-14): Notas no tiene «Fuentes:» con enlaces. http://viejo"}
+        self.assertIn("Notas no tiene «Fuentes:» con enlaces", revisar.revisar(f)[0])
+
+    def test_laminas_y_comenta(self):
+        f = {"Título": "Hay que estar siempre borracho", "Autoría": "Automática", "Sección": "Lee esto",
+             "Texto": "Hay que estar siempre borracho\n---\nUno\n---\nComenta «GUAU» y te lo mando. Mándaselo a alguien",
+             "Caption": "Comenta cuál te gustó", "Notas": "Fuentes: http://a"}
+        fal, av = revisar.revisar(f)
+        self.assertIn("tiene 3 láminas (Lee esto: de 8 a 13)", fal)
+        self.assertEqual(len([a for a in av if "comenta" in a]), 1)     # «Comenta cuál…» no es aviso
+
+
 class Simulacion(unittest.TestCase):
     def setUp(self):
         import publicar as base

@@ -13,7 +13,8 @@ Aprendizaje (ver README, «Cómo aprende el sistema»):
 - En los mismos cortes llena las columnas numéricas de la fila (Views, Alcance, Guardados, Compartidos,
   Seguidores ganados, Visitas al perfil, % no seguidores, Tasa, Índice y Medido a). A los 7 días las sobrescribe.
   «Resultados» se queda como historial de texto.
-- Índice = views del post entre la mediana de views de sus 10 posts anteriores en la cuenta.
+- Índice = views del post entre la mediana de views de sus 10 posts anteriores del mismo formato
+  (para esos anteriores, sus views a 7 días si ya se midieron).
 - % no seguidores: solo si la API da el desglose follow_type por post. Si no, se queda vacía; nunca se estima.
 - Con --reporte (domingos): actualiza «Redes · Biblioteca» (top 3 por Motor con el Índice a 7 días), cierra
   los experimentos que ya juntaron sus posts y reescribe «Redes · Ganadores y lecciones».
@@ -123,8 +124,6 @@ def insights(mid):
 def no_seguidores(mid):
     """% de no seguidores del post, si la API da el desglose follow_type para ese post. Nunca se estima:
     si no lo da, devuelve None y lo anota una vez en SIN_FOLLOW_TYPE."""
-    if SIN_FOLLOW_TYPE:
-        return None
     errores = []
     for metrica in ("views", "reach"):
         try:
@@ -144,8 +143,9 @@ def no_seguidores(mid):
                 if total and nf is not None:
                     return round(nf / total * 100, 1)
         errores.append(f"{metrica}: sin desglose")
-    SIN_FOLLOW_TYPE.append("; ".join(errores))
-    log(f"(la API no da seguidores / no seguidores por post: {SIN_FOLLOW_TYPE[0]}. La columna se queda vacía.)")
+    if not SIN_FOLLOW_TYPE:     # se avisa una vez; cada post se vuelve a intentar (un reel que falla no apaga los carruseles)
+        log(f"(la API no da seguidores / no seguidores por post {mid}: {'; '.join(errores)}. La columna se queda vacía.)")
+    SIN_FOLLOW_TYPE.append(mid)
     return None
 
 
@@ -249,8 +249,8 @@ def escribir(p, lineas, nums=None):
 
 # ------------------------------------------------------------------ reporte
 def tasa(s):
-    a = s.get("reach") or 0
-    return ((s.get("saved") or 0) + (s.get("shares") or 0)) / a if a else 0.0
+    """Guardados + compartidos por cada 1,000 views: la misma Tasa de la columna de la Hoja."""
+    return apr.tasa_mil(s.get("views"), s.get("saved"), s.get("shares")) or 0.0
 
 
 def nombre_post(m, fila):
@@ -290,7 +290,7 @@ def reporte(datos, cuenta_info, ahora, cuenta=None, ultimos=None):
                       f"{suma(semana, 'saved'):,} guardados, {suma(semana, 'shares'):,} compartidos, "
                       f"{suma(semana, 'follows'):,} seguidores ganados desde los posts. "
                       f"La cuenta tiene {cuenta_info.get('followers_count', 0):,} seguidores. "
-                      "La tasa es (guardados + compartidos) entre alcance: dice qué tanto la gente quiso quedarse o pasar la pieza.")]
+                      "La tasa es guardados + compartidos por cada 1,000 views: dice qué tanto la gente quiso quedarse o pasar la pieza.")]
     if cuenta:
         bloques.append(bloque("paragraph", texto_cuenta(cuenta) + "."))
 
@@ -299,7 +299,7 @@ def reporte(datos, cuenta_info, ahora, cuenta=None, ultimos=None):
     bloques.append(tabla(["Post", "Sección", "Alcance", "Guardados", "Compartidos", "Tasa"],
                          [[[txt(nombre_post(d["m"], d["fila"]), d["m"]["permalink"])], seccion(d["fila"]) if d["fila"] else "Sin fila",
                            f"{d['s'].get('reach', 0):,}", f"{d['s'].get('saved', 0):,}", f"{d['s'].get('shares', 0):,}",
-                           f"{tasa(d['s']):.1%}"] for d in top[:10]]))
+                           f"{tasa(d['s']):.1f}"] for d in top[:10]]))
 
     def agrupar(titulo_h, columna, clave):
         por = {}
@@ -309,7 +309,7 @@ def reporte(datos, cuenta_info, ahora, cuenta=None, ultimos=None):
         bloques.append(bloque("heading_2", titulo_h))
         bloques.append(tabla([columna, "Posts", "Alcance promedio", "Tasa promedio"],
                              [[k, len(v), f"{int(sum(d['s'].get('reach') or 0 for d in v) / len(v)):,}",
-                               f"{sum(tasa(d['s']) for d in v) / len(v):.1%}"] for k, v in filas]))
+                               f"{sum(tasa(d['s']) for d in v) / len(v):.1f}"] for k, v in filas]))
 
     if mes:
         agrupar(f"Humanas contra automáticas ({periodo})", "Autoría", autoria)
@@ -342,7 +342,7 @@ def mejores(datos, n=10):
         s, m = d["s"], d["m"]
         return (f"{i:>2}. {m['_t'].astimezone(base.TZ):%Y-%m-%d} {tipo(m)} · alcance {s.get('reach') or 0:,}"
                 f" · me gusta {s.get('likes') or 0:,} · comentarios {s.get('comments') or 0:,}"
-                f" · guardados {s.get('saved') or 0:,} · compartidos {s.get('shares') or 0:,} · tasa {tasa(s):.1%}"
+                f" · guardados {s.get('saved') or 0:,} · compartidos {s.get('shares') or 0:,} · tasa {tasa(s):.1f}"
                 f" · «{de_que_trata(m)}» {m['permalink']}")
     con = [d for d in datos if d["s"].get("reach")]
     for titulo_, clave in ((f"Los {n} con más alcance", lambda d: d["s"].get("reach") or 0),
@@ -416,7 +416,7 @@ def a_7_dias(filas):
     for p in filas:
         if sel(p, "Medido a") == "7 días":
             out.append({"id": p["id"], "p": p, "motor": motor(p), "indice": num(p, "Índice"), "apuesta": num(p, "Apuesta"),
-                        "Diseño": sel(p, "Diseño"), "Color": sel(p, "Color"), "fecha": fecha(p, "Publicación") or creado(p)})
+                        "Diseño": sel(p, "Diseño"), "Color": sel(p, "Color"), "nf": num(p, "% no seguidores"), "fecha": fecha(p, "Publicación") or creado(p)})
     return out
 
 
@@ -555,10 +555,12 @@ def reescribir_ganadores(filas, hoy, biblioteca, experimentos, seco):
     fmt = lambda x: "s/d" if x is None else f"{x}"  # noqa: E731
     bl = [bloque("paragraph", f"Página viva: la reescribe estadisticas.py cada domingo. Actualizada el {hoy:%Y-%m-%d}. "
                               "Base: piezas de las últimas 8 semanas con Índice a 7 días (views del post entre la mediana de views "
-                              "de sus 10 posts anteriores). Las lecciones escritas viven en «Redes · Lecciones».")]
+                              "de sus 10 posts anteriores del mismo formato). La decisión sale del Índice; el % de no seguidores "
+                              "dice si Instagram la llevó fuera de la cuenta. Las lecciones escritas viven en «Redes · Lecciones».")]
     bl.append(bloque("heading_2", "Insistir y soltar por Motor (mínimo 3 posts)"))
-    bl.append(tabla(["Motor", "Posts", "Mediana del Índice", "Decisión"],
-                    [[m, n, fmt(med), d] for m, n, med, d in apr.decidir_motores(piezas)]))
+    nf = {m: med for m, _, med in apr.por_grupo([{"motor": d["motor"], "indice": d["nf"]} for d in piezas], "motor")}
+    bl.append(tabla(["Motor", "Posts", "Mediana del Índice", "% no seguidores (mediana)", "Decisión"],
+                    [[m, n, fmt(med), fmt(nf.get(m)), d] for m, n, med, d in apr.decidir_motores(piezas)]))
     cal = apr.calibracion([(d["apuesta"], d["indice"]) for d in piezas])
     bl.append(bloque("heading_2", "Calibración del Revisor"))
     bl.append(bloque("paragraph", "Sin piezas con Apuesta e Índice a 7 días todavía." if not cal else
@@ -592,10 +594,11 @@ def reescribir_ganadores(filas, hoy, biblioteca, experimentos, seco):
         if not r.get("has_more"):
             break
         cursor = r["next_cursor"]
-    for b in viejos:
-        base.n_req("DELETE", f"/blocks/{b}")
+    # Primero se escribe lo nuevo y después se borra lo viejo: si algo falla a medias, la página nunca queda vacía.
     for i in range(0, len(bl), 90):
         base.n_req("PATCH", f"/blocks/{GANADORES}/children", json={"children": bl[i:i + 90]})
+    for b in viejos:
+        base.n_req("DELETE", f"/blocks/{b}")
     log("«Redes · Ganadores y lecciones» reescrita.")
 
 
@@ -628,7 +631,11 @@ def main():
         s.setdefault("likes", m.get("like_count"))
         s.setdefault("comments", m.get("comments_count"))
         stats[m["id"]] = s
-    idx = apr.indices([(m["id"], m["_t"], stats[m["id"]].get("views")) for m in todos])
+    # Índice: cada post contra los 10 anteriores de su mismo formato; para esos anteriores, sus views a 7 días
+    # (columna Views con «Medido a» = 7 días) si ya se midieron, para no comparar 7 días contra toda la vida.
+    base7 = {c: num(f, "Views") for c, f in filas.items() if sel(f, "Medido a") == "7 días" and num(f, "Views") is not None}
+    idx = apr.indices([(m["id"], m["_t"], stats[m["id"]].get("views"), tipo(m), base7.get(codigo(m.get("permalink"))))
+                       for m in todos])
     datos, escritas = [], 0
     for m in posts:
         s = stats[m["id"]]
@@ -637,7 +644,7 @@ def main():
         n = lambda k: f"{s[k]:,}" if s.get(k) is not None else "s/d"  # noqa: E731
         log(f"{m['_t'].astimezone(base.TZ):%Y-%m-%d} {tipo(m)} {m['permalink']}"
             f" · alcance {n('reach')} · vistas {n('views')} · me gusta {n('likes')} · comentarios {n('comments')} · guardados {n('saved')}"
-            f" · compartidos {n('shares')} · tasa {tasa(s):.1%} · Índice {idx.get(m['id']) or 's/d'} · «{de_que_trata(m)}»"
+            f" · compartidos {n('shares')} · tasa {tasa(s):.1f} · Índice {idx.get(m['id']) or 's/d'} · «{de_que_trata(m)}»"
             + (f" → «{pl.titulo(fila)}»" if fila else ""))
         cortes = pendientes(fila, ahora - m["_t"]) if fila else []
         if cortes:

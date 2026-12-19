@@ -1,0 +1,25 @@
+# Pruebas sin red de los scripts de País Lector. Corren en cada push y en cada PR, para que un cambio
+# que rompe el Índice, las reglas o la Biblioteca no llegue a main.
+name: Pruebas
+
+on:
+  push:
+    paths: ["publicar/**", "pruebas/**", ".github/workflows/pruebas.yml"]
+  pull_request:
+    paths: ["publicar/**", "pruebas/**", ".github/workflows/pruebas.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests pillow
+      - run: python3 -m unittest discover -s pruebas -v

@@ -14,7 +14,9 @@ Reglas:
   5. Cero hashtags en Texto y Caption.
   6. Nada de «¿sabías que…?».
   7. Cierre con «Mándaselo a…» (solo piezas Automáticas).
-  8. «Fuentes:» con al menos un enlace en Notas.
+  8. «Fuentes:» con al menos un enlace en Notas (sin contar las líneas «Reglas: …» que deja este script).
+  9. Número de láminas según la sección: poemas y versos de 3 a 10; las demás automáticas de 8 a 13.
+Avisos (no frenan): «comenta PALABRA y te lo mando» (solo vale para un regalo real que pida Andrés).
 El lugar del texto completo que pega Andrés ([TEXTO COMPLETO: lo pega Andrés]) no es falla: se anota como aviso.
 
 Uso:
@@ -35,6 +37,8 @@ import unicodedata
 MAX_PALABRAS = 45
 PLACEHOLDER = "[TEXTO COMPLETO: lo pega Andrés]"
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+POEMAS = {"Recomendación de poema", "Versos"}
+LAMINAS = {"poema": (3, 10), "otra": (8, 13)}
 ARTICULOS = {"el", "la", "los", "las", "un", "una", "lo", "mi", "tu", "su", "por", "para", "si", "no", "y", "a", "de", "en"}
 
 
@@ -59,8 +63,13 @@ def autor_del_cierre(ultima):
     return m.group(1).strip() if m else ""
 
 
+def sin_reglas(notas):
+    """Notas sin las líneas «Reglas: …» que escribió este script en corridas anteriores."""
+    return "\n".join(ln for ln in (notas or "").splitlines() if not ln.strip().startswith("Reglas:")).strip()
+
+
 def revisar(f):
-    """f: dict con Título, Texto, Caption, Notas, Autoría. Devuelve (fallas, avisos)."""
+    """f: dict con Título, Texto, Caption, Notas, Autoría y, opcional, Sección. Devuelve (fallas, avisos)."""
     fallas, avisos = [], []
     titulo = (f.get("Título") or "").strip()
     palabras = titulo.split()
@@ -109,9 +118,16 @@ def revisar(f):
         fallas.append("usa «¿sabías que…?»")
     if (f.get("Autoría") or "Automática") == "Automática" and "mandaselo" not in sin_acentos(lams[-1] + "\n" + (lams[-2] if len(lams) > 1 else "")):
         fallas.append("el cierre no tiene «Mándaselo a…»")
-    notas = f.get("Notas") or ""
+    notas = sin_reglas(f.get("Notas"))
     if "fuentes" not in sin_acentos(notas) or "http" not in notas:
         fallas.append("Notas no tiene «Fuentes:» con enlaces")
+    seccion = f.get("Sección")
+    if seccion and (f.get("Autoría") or "Automática") == "Automática":
+        lo, hi = LAMINAS["poema" if seccion in POEMAS else "otra"]
+        if not lo <= len(lams) <= hi:
+            fallas.append(f"tiene {len(lams)} láminas ({seccion}: de {lo} a {hi})")
+    if re.search(r"(?i:\bcomenta)\s+(?:[«\"“'][^»\"”'\n]{2,20}[»\"”']|[A-ZÁÉÍÓÚÑ]{3,}\b)", (f.get("Texto") or "") + "\n" + (f.get("Caption") or "")):
+        avisos.append("pide «comenta PALABRA»: solo vale si Andrés lo pidió para un regalo real")
     return fallas, avisos
 
 
@@ -146,8 +162,10 @@ def con_notion(estado, seco):
     malas = 0
     for p in filas:
         a = (p["properties"].get("Autoría") or {}).get("select")
+        sec = (p["properties"].get("Sección") or {}).get("select")
         f = {k: base.texto_prop(p, k) for k in ("Título", "Texto", "Caption", "Notas")}
         f["Autoría"] = a["name"] if a else "Automática"
+        f["Sección"] = sec["name"] if sec else None
         fallas, avisos = revisar(f)
         res = texto_resultado(fallas, avisos, hoy)
         malas += bool(fallas)
@@ -155,9 +173,9 @@ def con_notion(estado, seco):
         if seco:
             continue
         props = {"Reglas": {"rich_text": [{"type": "text", "text": {"content": res[:1900]}}]}}
-        if fallas:
-            previo = f["Notas"].strip()
-            nota = (previo + "\n" if previo else "") + "Reglas: " + res
+        previo = sin_reglas(f["Notas"])          # la línea «Reglas:» se reemplaza, nunca se acumula
+        nota = previo + ("\n" if previo and fallas else "") + ("Reglas: " + res if fallas else "")
+        if nota != (f["Notas"] or "").strip():
             props["Notas"] = {"rich_text": [{"type": "text", "text": {"content": nota[i:i + 1900]}} for i in range(0, len(nota), 1900)][:100]}
         base.n_req("PATCH", f"/pages/{p['id']}", json={"properties": props})
     base.log(f"Con fallas: {malas} de {len(filas)}.")
