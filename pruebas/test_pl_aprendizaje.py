@@ -235,6 +235,15 @@ class Simulacion(unittest.TestCase):
         self.assertTrue(any(c[2]["parent"].get("data_source_id") == self.es.BITACORA for c in posts))
         self.assertTrue(any(c[0] == "DELETE" for c in self.llamadas))   # reescribe la página viva
 
+    def test_enlace_de_facebook(self):
+        # La pieza salió en Instagram por fuera del publicador: «Enlace» es de Facebook y el de Instagram está en Resultados.
+        f = self.filas[1]["properties"]
+        f["Enlace"] = {"url": "https://www.facebook.com/166/posts/166"}
+        f["Resultados"] = {"rich_text": [{"plain_text": "Instagram al 18 dic: https://www.instagram.com/p/C3/ (fuente: Reporte)"}]}
+        self.correr()
+        patches = {c[1]: c[2] for c in self.llamadas if c[0] == "PATCH"}
+        self.assertEqual(patches["/pages/fila3"]["properties"]["Medido a"]["select"]["name"], "7 días")
+
     def test_sin_follow_type(self):
         viejo = self.base.ig
 

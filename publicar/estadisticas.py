@@ -183,9 +183,25 @@ def texto_cuenta(c, dias=28):
 
 
 # ------------------------------------------------------------------ Notion
+def codigo_de_fila(p):
+    """Código del post de Instagram de una fila: el de «Enlace» y, si «Enlace» es de otra red (por ejemplo,
+    Facebook, o un post que salió en Instagram por fuera del publicador), el primer enlace de Instagram
+    que aparezca en «Resultados» o en «Notas»."""
+    c = codigo((p["properties"].get("Enlace") or {}).get("url"))
+    if c:
+        return c
+    for col in ("Resultados", "Notas"):
+        c = codigo(base.texto_prop(p, col))
+        if c:
+            return c
+    return None
+
+
 def filas_con_instagram():
-    """{código del post: fila} de la Hoja maestra de producción, por la columna «Enlace»."""
-    filtro = {"property": "Enlace", "url": {"contains": "instagram.com"}}
+    """{código del post: fila} de la Hoja maestra de producción (ver codigo_de_fila)."""
+    filtro = {"or": [{"property": "Enlace", "url": {"contains": "instagram.com"}},
+                     {"property": "Resultados", "rich_text": {"contains": "instagram.com"}},
+                     {"property": "Notas", "rich_text": {"contains": "instagram.com"}}]}
     filas, cursor = {}, None
     while True:
         cuerpo = {"filter": filtro, "page_size": 100}
@@ -193,9 +209,9 @@ def filas_con_instagram():
             cuerpo["start_cursor"] = cursor
         r = base.n_req("POST", f"/data_sources/{pl.DATA_SOURCE}/query", json=cuerpo)
         for p in r.get("results", []):
-            c = codigo(p["properties"].get("Enlace", {}).get("url"))
+            c = codigo_de_fila(p)
             if c:
-                filas[c] = p
+                filas.setdefault(c, p)
         if not r.get("has_more"):
             return filas
         cursor = r["next_cursor"]
@@ -457,19 +473,22 @@ def por_que(d):
 
 def actualizar_biblioteca(filas, hoy, seco):
     """Top 3 por Motor según el Índice a 7 días: crea o actualiza su ficha y archiva las que salen del top."""
-    piezas = [d for d in a_7_dias(filas) if base.texto_prop(d["p"], "Título") and d["p"]["properties"].get("Enlace", {}).get("url")]
+    piezas = [d for d in a_7_dias(filas) if base.texto_prop(d["p"], "Título") and codigo_de_fila(d["p"])]
+    ig_url = lambda p: f"https://www.instagram.com/p/{codigo_de_fila(p)}/"  # noqa: E731
     fichas = consultar(BIBLIOTECA)
-    por_enlace = {(f["properties"].get("Enlace") or {}).get("url"): f for f in fichas}
-    candidatas = [{"clave": d["p"]["properties"]["Enlace"]["url"], "motor": d["motor"], "indice": d["indice"], "fecha": d["fecha"]} for d in piezas]
+    por_enlace = {f"https://www.instagram.com/p/{codigo((f['properties'].get('Enlace') or {}).get('url'))}/"
+                  if codigo((f["properties"].get("Enlace") or {}).get("url")) else (f["properties"].get("Enlace") or {}).get("url"): f
+                  for f in fichas}
+    candidatas = [{"clave": ig_url(d["p"]), "motor": d["motor"], "indice": d["indice"], "fecha": d["fecha"]} for d in piezas]
     vistas = {c["clave"] for c in candidatas}
     for f in fichas:     # las fichas que no vienen de la Hoja (por ejemplo, las sembradas con 2026) también compiten
-        u = (f["properties"].get("Enlace") or {}).get("url")
+        u = next((k for k, v in por_enlace.items() if v is f), None)
         if u and u not in vistas:
             candidatas.append({"clave": u, "motor": sel(f, "Motor"), "indice": num(f, "Índice"), "fecha": fecha(f, "Fecha")})
     activas = apr.ganadores_por_motor(candidatas, hoy)
     cambios = []
     for d in piezas:
-        url = d["p"]["properties"]["Enlace"]["url"]
+        url = ig_url(d["p"])
         if url not in activas:
             continue
         p = d["p"]
