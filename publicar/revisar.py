@@ -13,7 +13,7 @@ Reglas:
   4. Cero rayas largas (—).
   5. Cero hashtags en Texto y Caption.
   6. Nada de «¿sabías que…?».
-  7. Cierre con «Mándaselo a…» (solo piezas Automáticas).
+  7. Cierre con «Mándaselo a…» (solo piezas Automáticas; Literatura en pantalla cierra solo con el logo, como Ozymandias).
   8. «Fuentes:» con al menos un enlace en Notas (sin contar las líneas «Reglas: …» que deja este script).
   9. Número de láminas según el molde de su sección (Agente 1, «Moldes»): poema y versos de 3 a 6; Lee esto
      de 12 a 16; Literatura en pantalla de 10 a 13; Explainers, Cartas y diarios y Biografía de 5 a 15.
@@ -43,6 +43,7 @@ MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre no
 # Láminas por sección, copiadas de los ganadores de 2026 (Agente 1, «Moldes»).
 LAMINAS = {"Recomendación de poema": (3, 6), "Versos": (3, 6), "Lee esto": (12, 16), "Literatura en pantalla": (10, 13),
            "Explainers (sin nombre)": (5, 15), "Cartas y diarios": (5, 15), "Biografía": (5, 15)}
+SIN_MANDASELO = {"Literatura en pantalla"}     # el molde de Ozymandias cierra solo con el logo
 SIN_MOLDE = {"Citas", "Palabras con autor", "Prohibido", "Mi primera chamba", "Primeras líneas", "Perdido en la traducción"}
 ARTICULOS = {"el", "la", "los", "las", "un", "una", "lo", "mi", "tu", "su", "por", "para", "si", "no", "y", "a", "de", "en"}
 
@@ -56,9 +57,12 @@ def laminas(texto):
 
 
 def es_verso(lam):
-    """Una lámina de poema: 3 o más renglones cortos."""
+    """Una lámina de poema: 3 o más renglones de largo de verso. Admite versos largos como los de Whitman
+    (promedio de hasta 90 caracteres, ninguno de más de 140); un párrafo de prosa no pasa."""
     renglones = [r for r in lam.splitlines() if r.strip()]
-    return len(renglones) >= 3 and sum(len(r) for r in renglones) / len(renglones) <= 60
+    if len(renglones) < 3:
+        return False
+    return sum(len(r) for r in renglones) / len(renglones) <= 90 and max(len(r) for r in renglones) <= 140
 
 
 def autor_del_cierre(ultima):
@@ -121,7 +125,7 @@ def revisar(f):
         fallas.append("tiene hashtags")
     if "sabias que" in sin_acentos(todo):
         fallas.append("usa «¿sabías que…?»")
-    if (f.get("Autoría") or "Automática") == "Automática" and "mandaselo" not in sin_acentos(lams[-1] + "\n" + (lams[-2] if len(lams) > 1 else "")):
+    if (f.get("Autoría") or "Automática") == "Automática" and f.get("Sección") not in SIN_MANDASELO and "mandaselo" not in sin_acentos(lams[-1] + "\n" + (lams[-2] if len(lams) > 1 else "")):
         fallas.append("el cierre no tiene «Mándaselo a…»")
     notas = sin_reglas(f.get("Notas"))
     if "fuentes" not in sin_acentos(notas) or "http" not in notas:
