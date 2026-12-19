@@ -138,7 +138,11 @@ class Reglas(unittest.TestCase):
              "Texto": "Hay que estar siempre borracho\n---\nUno\n---\nComenta «GUAU» y te lo mando. Mándaselo a alguien",
              "Caption": "Comenta cuál te gustó", "Notas": "Fuentes: http://a"}
         fal, av = revisar.revisar(f)
-        self.assertIn("tiene 3 láminas (Lee esto: de 8 a 13)", fal)
+        self.assertIn("tiene 3 láminas (Lee esto: de 12 a 16)", fal)
+        g = dict(f, Sección="Prohibido")
+        self.assertTrue(any("no tiene molde" in x for x in revisar.revisar(g)[0]))
+        h = dict(f, Sección="Versos")
+        self.assertFalse(any("láminas" in x for x in revisar.revisar(h)[0]))   # 3 láminas: entra en 3 a 6
         self.assertEqual(len([a for a in av if "comenta" in a]), 1)     # «Comenta cuál…» no es aviso
 
 

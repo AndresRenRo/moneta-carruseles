@@ -15,7 +15,10 @@ Reglas:
   6. Nada de «¿sabías que…?».
   7. Cierre con «Mándaselo a…» (solo piezas Automáticas).
   8. «Fuentes:» con al menos un enlace en Notas (sin contar las líneas «Reglas: …» que deja este script).
-  9. Número de láminas según la sección: poemas y versos de 3 a 10; las demás automáticas de 8 a 13.
+  9. Número de láminas según el molde de su sección (Agente 1, «Moldes»): poema y versos de 3 a 6; Lee esto
+     de 12 a 16; Literatura en pantalla de 10 a 13; Explainers, Cartas y diarios y Biografía de 5 a 15.
+  10. Sección automática sin molde ganador (Citas, Palabras con autor, Prohibido, Mi primera chamba,
+      Primeras líneas, Perdido en la traducción): falla.
 Avisos (no frenan): «comenta PALABRA y te lo mando» (solo vale para un regalo real que pida Andrés).
 El lugar del texto completo que pega Andrés ([TEXTO COMPLETO: lo pega Andrés]) no es falla: se anota como aviso.
 
@@ -37,8 +40,10 @@ import unicodedata
 MAX_PALABRAS = 45
 PLACEHOLDER = "[TEXTO COMPLETO: lo pega Andrés]"
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
-POEMAS = {"Recomendación de poema", "Versos"}
-LAMINAS = {"poema": (3, 10), "otra": (8, 13)}
+# Láminas por sección, copiadas de los ganadores de 2026 (Agente 1, «Moldes»).
+LAMINAS = {"Recomendación de poema": (3, 6), "Versos": (3, 6), "Lee esto": (12, 16), "Literatura en pantalla": (10, 13),
+           "Explainers (sin nombre)": (5, 15), "Cartas y diarios": (5, 15), "Biografía": (5, 15)}
+SIN_MOLDE = {"Citas", "Palabras con autor", "Prohibido", "Mi primera chamba", "Primeras líneas", "Perdido en la traducción"}
 ARTICULOS = {"el", "la", "los", "las", "un", "una", "lo", "mi", "tu", "su", "por", "para", "si", "no", "y", "a", "de", "en"}
 
 
@@ -123,9 +128,12 @@ def revisar(f):
         fallas.append("Notas no tiene «Fuentes:» con enlaces")
     seccion = f.get("Sección")
     if seccion and (f.get("Autoría") or "Automática") == "Automática":
-        lo, hi = LAMINAS["poema" if seccion in POEMAS else "otra"]
-        if not lo <= len(lams) <= hi:
-            fallas.append(f"tiene {len(lams)} láminas ({seccion}: de {lo} a {hi})")
+        if seccion in SIN_MOLDE:
+            fallas.append(f"«{seccion}» no tiene molde ganador en 2026 (ver Agente 1, «Moldes»)")
+        elif seccion in LAMINAS:
+            lo, hi = LAMINAS[seccion]
+            if not lo <= len(lams) <= hi:
+                fallas.append(f"tiene {len(lams)} láminas ({seccion}: de {lo} a {hi})")
     if re.search(r"(?i:\bcomenta)\s+(?:[«\"“'][^»\"”'\n]{2,20}[»\"”']|[A-ZÁÉÍÓÚÑ]{3,}\b)", (f.get("Texto") or "") + "\n" + (f.get("Caption") or "")):
         avisos.append("pide «comenta PALABRA»: solo vale si Andrés lo pidió para un regalo real")
     return fallas, avisos
