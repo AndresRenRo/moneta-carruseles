@@ -5,9 +5,6 @@ name: Moneta · estadísticas de Instagram
 on:
   schedule:
     - cron: "10 8 * * *"
-  push:                       # temporal: verificación de solo lectura en la rama
-    branches: [aprendizaje-moneta]
-    paths: [".github/workflows/moneta-estadisticas.yml"]
   workflow_dispatch:
     inputs:
       modo:
@@ -34,7 +31,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USUARIO: ${{ vars.IG_USUARIO || 'moneta.negocios' }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
-          MODO: ${{ github.event_name == 'push' && 'verificar' || inputs.modo || 'medir' }}
+          MODO: ${{ inputs.modo || 'medir' }}
         run: |
           pip install --quiet requests pillow
           case "$MODO" in
