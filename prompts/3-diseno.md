@@ -14,6 +14,8 @@ Clona el repositorio público de la plantilla con `git clone --depth 1 https://g
 
 En la base de Notion de piezas (https://app.notion.com/p/c8bf8ddad8374117bd28acf6ccbfa322), busca las filas con Estado = «Verificada» o «Corregida». Si no hay ninguna, termina y dilo. De cada una, toma la ficha JSON del cuerpo de la página, bajo «Ficha», y guárdala en `fichas/AAAA-MM-DD/<id>.json`.
 
+Consulta también en Notion las lecciones vigentes de diseño (`collection://444922db-826c-819e-9ad7-000b0e27f92f`, Estado = «Vigente», «Aplica a» con «Diseño» o «Todas») y aplícalas.
+
 ## PASO 2 — Diseña
 
 ```
@@ -45,6 +47,7 @@ No hagas commit ni push al repositorio. Las entregas van a Google Drive, a la ca
    - **Estado:** «Diseñada».
    - **Carpeta de diseño:** el enlace a la carpeta de Drive de la pieza.
    - Si ajustaste texto, reemplaza el bloque JSON bajo «Ficha» por la versión final y anota en «Notas» qué cambiaste.
+   - Anota siempre en «Notas» cuántas vueltas necesitó («Diseño: 2 vueltas») y, si fue más de una, la causa. El analista usa ese dato.
 4. Deja también el PDF de revisión del día como archivo de esta corrida.
 
 Cierra con un resumen de cinco líneas: cuántas piezas diseñaste, cuántas vueltas necesitaste, qué ajustaste, el enlace a la carpeta de Drive del día y cualquier cosa rara.

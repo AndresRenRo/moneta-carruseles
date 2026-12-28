@@ -43,14 +43,35 @@ Cada pieza termina en uno de tres estados:
 
 Si corregiste, vuelve a correr `python3 moneta.py revisar` y deja la ficha sin errores.
 
+## PASO 3B — Califica como juez
+
+Solo para las piezas «Verificada» o «Corregida», y después de cerrar las cifras. Aquí no corriges la pieza: la calificas. Lee antes las lecciones vigentes que apliquen (`collection://444922db-826c-819e-9ad7-000b0e27f92f`, en Notion) y, si hay, las 3 piezas de la misma sección con «Índice» más alto y las 2 con el más bajo («Medido a» = «7 días»).
+
+Pon de 1 a 5 en cada criterio:
+
+| Criterio | 5 | 1 |
+|---|---|---|
+| Portada | Entiendo el conflicto en 2 segundos y necesito la siguiente lámina | Hay que conocer la empresa para que importe |
+| Interés para quien no nos sigue | Se la mandaría a un amigo que emprende | Solo le sirve a un analista de esa empresa |
+| Voz | Suena a Moneta, con la dosis de `VOZ.md` | Informa sin gracia, o tiene chiste en todo |
+| Ritmo | Cada lámina da un motivo para pasar | Dos láminas dicen lo mismo |
+| Lección | El lector puede usarla esta semana | Moraleja genérica |
+
+- **Rúbrica:** el promedio de los cinco, con un decimal. Si Portada o Voz sacan 2 o menos, la Rúbrica no pasa de 3. Casi todo debería caer entre 2.5 y 4: un 4 es de lo mejor de la semana. No sabes quién la escribió ni te toca animarlo.
+- **Apuesta:** el Índice que esperas a 7 días. 1.0 es una pieza normal para la cuenta, 2.0 el doble de vistas y 0.5 la mitad. Se va a comparar contra el número real, así que apuesta en serio.
+- **Juicio:** una o dos líneas con las cinco notas, lo que más la frena y qué cambiarías.
+
+La Rúbrica no rechaza piezas: solo las cifras rechazan.
+
 ## PASO 4 — Escribe en Notion
 
 En cada fila:
 - **Estado:** «Verificada», «Corregida» o «Rechazada».
 - **Nota del verificador:** qué confirmaste y contra qué; qué corregiste (antes y después) y con qué fuente; o por qué la rechazaste. Breve y concreto.
+- **Rúbrica**, **Apuesta** y **Juicio:** los del paso 3B.
 - **Cifras por verificar:** vacíala si quedó todo confirmado.
 - Si corregiste, reemplaza el bloque JSON bajo «Ficha» por la ficha corregida, completa.
 
 No hagas commit ni push al repositorio.
 
-Cierra con un resumen de cinco líneas: cuántas piezas revisaste, cuántas verificadas, corregidas y rechazadas, qué corregiste y cualquier cosa rara.
+Cierra con un resumen de cinco líneas: cuántas piezas revisaste, cuántas verificadas, corregidas y rechazadas, qué corregiste, la Rúbrica más alta y la más baja, y cualquier cosa rara.

@@ -27,6 +27,17 @@ Publica una pieza por corrida, como máximo 10 láminas. «Solo simular» dibuja
 
 Usa la API de Instagram con inicio de sesión de Facebook (graph.facebook.com). Secretos de Actions: `IG_TOKEN` (token de usuario del sistema de Meta, empieza con EAA y no caduca) y `NOTION_TOKEN`. Variables opcionales: `IG_USUARIO` (por defecto `moneta.negocios`) e `IG_USER_ID` (si el token no encuentra la cuenta por su página de Facebook).
 
+## Cómo aprende Moneta
+
+Metas, tablero, lecciones y experimentos viven en Notion, en «Moneta · Objetivos y aprendizaje».
+
+1. **Medir.** `publicar/moneta_estadisticas.py` (workflow «Moneta · estadísticas de Instagram», diario 2:10) escribe los números de cada post en su fila a las 48 horas y a los 7 días, pone al día el Tablero y cierra experimentos. El token `IG_TOKEN` necesita además `instagram_manage_insights`; se revisa con «Run workflow» en modo «verificar». Los posts que ya tenían más de 7 días en la primera corrida quedan con sus números de ese día.
+2. **Recordar (RAG).** Antes de elegir temas, Info recupera de Notion lo que le toca: lecciones vigentes de su sección, las ganadoras por Índice, lo parecido que ya salió y los experimentos abiertos. Es búsqueda por campos y texto, sin vectores: con decenas de piezas es más exacta y no cuesta. Conviene pasar a vectores cuando haya unas 200 publicadas.
+3. **Evaluar (evals).** (a) `moneta.py revisar`, reglas sin IA. (b) El verificador confirma cada cifra. (c) El verificador califica de 1 a 5 (Rúbrica) y apuesta el Índice (Apuesta). (d) Cada semana la apuesta se compara con el resultado real.
+4. **Corregir.** El analista (`prompts/4-analista.md`, lunes) escribe hasta dos lecciones con evidencia. No cambia prompts: los propone.
+
+**Selección automática (apagada).** Con la variable `MONETA_AUTO` = `si`, si no hay nada en «Lista», el publicador toma una pieza «Diseñada» al día con Rúbrica de 4 o más (`MONETA_RUBRICA_MIN`). Sin esa variable solo sale lo que Andrés pase a «Lista».
+
 ## La plantilla
 
 ```

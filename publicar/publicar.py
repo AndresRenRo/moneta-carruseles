@@ -45,6 +45,7 @@ DATA_SOURCE = os.environ.get("NOTION_DATA_SOURCE", "c50be95b-20f7-4285-8d11-9502
 ESTADO_LISTA, ESTADO_PUBLICADA, ESTADO_REGRESO = "Lista", "Publicada", "Diseñada"
 
 IG = "https://graph.facebook.com/" + os.environ.get("IG_API_VERSION", "v25.0")
+RUBRICA_MIN = float(os.environ.get("MONETA_RUBRICA_MIN") or 4)   # solo cuenta con MONETA_AUTO=si
 MAX_LAMINAS = 10          # límite de la API para un carrusel
 MAX_CAPTION = 2200        # límite de Instagram
 RAMA = "publicados"
@@ -76,6 +77,33 @@ def piezas_listas():
     orden = [{"property": "Publicar", "direction": "ascending"}, {"timestamp": "created_time", "direction": "ascending"}]
     res = n_req("POST", f"/data_sources/{DATA_SOURCE}/query", json={"filter": filtro, "sorts": orden, "page_size": 50})
     return res.get("results", [])
+
+
+def candidata_auto(ahora):
+    """La mejor pieza «Diseñada» para salir hoy sin que nadie la escoja, o None.
+
+    Solo se usa con MONETA_AUTO=si. Una al día, desde las 9:00 y si no hay nada en «Lista». Pide Rúbrica
+    de RUBRICA_MIN o más; las Noticias caducan a los 3 días y no se repite la sección anterior si hay otra."""
+    if os.environ.get("MONETA_AUTO", "").strip().lower() not in ("si", "sí") or ahora.hour < HORA_DIA_SOLO or piezas_listas():
+        return None
+    def filas(filtro, orden=None):
+        cuerpo = {"filter": filtro, "page_size": 100, **({"sorts": orden} if orden else {})}
+        return n_req("POST", f"/data_sources/{DATA_SOURCE}/query", json=cuerpo).get("results", [])
+    sec = lambda p: ((p["properties"].get("Sección") or {}).get("select") or {}).get("name")  # noqa: E731
+    ultimas = filas({"and": [{"property": "Estado", "select": {"equals": ESTADO_PUBLICADA}},
+                             {"property": "Publicar", "date": {"is_not_empty": True}}]},
+                    [{"property": "Publicar", "direction": "descending"}])
+    if ultimas and cuando_toca(ultimas[0]).astimezone(TZ).date() >= ahora.date():
+        return None
+    def vigente(p):
+        d = (p["properties"].get("Producida") or {}).get("date") or {}
+        return sec(p) != "Noticias" or (d.get("start") or "")[:10] >= (ahora.date() - dt.timedelta(days=3)).isoformat()
+    cands = [p for p in filas({"and": [{"property": "Estado", "select": {"equals": ESTADO_REGRESO}},
+                                       {"property": "Rúbrica", "number": {"greater_than_or_equal_to": RUBRICA_MIN}}]},
+                              [{"property": "Rúbrica", "direction": "descending"}])
+             if vigente(p) and "no se publicó porque" not in texto_prop(p, "Notas")]
+    otra = [p for p in cands if not ultimas or sec(p) != sec(ultimas[0])]
+    return (otra or cands or [None])[0]
 
 
 def texto_prop(p, nombre):
@@ -349,6 +377,12 @@ def main():
 
     if a.hay:                                         # chequeo ligero antes de instalar el navegador
         ahora = dt.datetime.now(TZ)
+        auto = candidata_auto(ahora)
+        if auto:
+            log(f"Selección automática: «{texto_prop(auto, 'Pieza')}».")
+            n_req("PATCH", f"/pages/{auto['id']}", json={"properties": {
+                "Estado": {"select": {"name": ESTADO_LISTA}}, "Publicar": {"date": {"start": ahora.isoformat(timespec="seconds")}},
+                "Notas": notas_mas(auto, f"Selección automática {ahora:%Y-%m-%d %H:%M}: la escogió la Rúbrica.")}})
         hay = any((cuando_toca(p) or ahora) <= ahora for p in piezas_listas())
         log("Hay una pieza «Lista» para publicar." if hay else "No hay piezas en «Lista» que ya toque publicar.")
         salida = os.environ.get("GITHUB_OUTPUT")

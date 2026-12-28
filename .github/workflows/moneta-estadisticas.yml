@@ -1,0 +1,41 @@
+# Moneta · mide los posts de @moneta.negocios todos los días a las 2:10 (CDMX), antes de que corran los agentes.
+# Usa IG_TOKEN (con instagram_manage_insights) y NOTION_TOKEN. No publica nada.
+name: Moneta · estadísticas de Instagram
+
+on:
+  schedule:
+    - cron: "10 8 * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "verificar = revisa permisos; seco = mide sin escribir; medir = mide y escribe"
+        type: choice
+        options: [verificar, seco, medir]
+        default: verificar
+
+permissions:
+  contents: read
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Mide y escribe en Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USUARIO: ${{ vars.IG_USUARIO || 'moneta.negocios' }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          MODO: ${{ inputs.modo || 'medir' }}
+        run: |
+          pip install --quiet requests pillow
+          case "$MODO" in
+            verificar) python3 publicar/moneta_estadisticas.py --verificar ;;
+            seco) python3 publicar/moneta_estadisticas.py --seco ;;
+            *) python3 publicar/moneta_estadisticas.py ;;
+          esac

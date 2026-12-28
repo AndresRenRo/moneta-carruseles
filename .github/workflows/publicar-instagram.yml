@@ -40,6 +40,8 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+          MONETA_AUTO: ${{ vars.MONETA_AUTO }}          # «si» = escoge sola una pieza al día con Rúbrica de 4 o más
+          MONETA_RUBRICA_MIN: ${{ vars.MONETA_RUBRICA_MIN }}
         run: |
           if [ -z "$NOTION_TOKEN" ] || [ -z "$IG_TOKEN" ]; then
             echo "::warning::Faltan los secretos IG_TOKEN o NOTION_TOKEN (ver la guía). No se hace nada."

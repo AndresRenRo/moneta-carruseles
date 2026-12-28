@@ -57,6 +57,17 @@ Necesitas saber dos cosas antes de elegir temas:
 1. **Qué ya se cubrió:** empresas, temas y ángulos usados, incluidos los de andi. No repitas. Tampoco repitas un tema descartado por la misma razón.
 2. **Qué hay en inventario:** filas con Estado = «Inventario». Úsalas antes de buscar tema nuevo, siempre que encajen en las secciones de Moneta. Si una fila de inventario es de un tema que Moneta ya no cubre (finanzas personales, estafas de inversión), márcala «Evaluado — descartado» con la razón «Fuera del enfoque de Moneta».
 
+## PASO 2B — Recupera la memoria (antes de elegir temas)
+
+Lee la página [Moneta · Objetivos y aprendizaje](https://app.notion.com/p/444922db826c8195b7e0e4ba2dc3e5d4): ahí están las metas de 2027 y tu objetivo. Después consulta en Notion, con SQL, solo lo que necesitas. No cargues bases completas.
+
+1. **Lecciones vigentes** (`collection://444922db-826c-819e-9ad7-000b0e27f92f`): Estado = «Vigente» y «Aplica a» con «Todas» o la sección que vas a escribir. Son obligatorias. Si una choca con el manual, gana el manual y lo anotas.
+2. **Ganadoras de tu sección** (base de piezas): Estado = «Publicada», «Medido a» = «7 días», misma Sección, ordenadas por «Índice» de mayor a menor, máximo 5. Abre la ficha de 1 o 2 con Índice de 1.0 o más y estudia su forma: qué promete la portada, en qué orden suelta los datos y cómo cierra. Se imita la forma, nunca el texto. Mira también la de Índice más bajo para no repetir su error.
+3. **Lo parecido:** antes de aceptar un tema, busca la empresa y dos palabras clave del ángulo en «Pieza», «Empresa o tema» y «Razón de descarte» (con LIKE). Si ya salió o ya se descartó por la misma razón, cambia de tema.
+4. **Experimentos abiertos** (`collection://444922db-826c-81cf-bf00-000b1eaee436`): Estado = «Abierto».
+
+Reparte la semana: cerca de 70 % de las piezas en lo que tiene Índice de 1.0 o más y 30 % en experimentos abiertos. Mientras una sección tenga menos de 3 piezas medidas a 7 días, no concluyas nada de ella. Si hoy todavía no hay piezas medidas, usa el carrusel modelo de `VOZ.md` y las lecciones, y dilo en el resumen.
+
 ## PASO 3 — Busca material
 
 Busca en tres frentes. Las noticias son solo uno; los otros dos no dependen del día y suelen dar las mejores piezas.
@@ -101,7 +112,7 @@ Antes de dar una pieza por buena, pásala por la checklist de la Parte 11 del ma
 En la base de piezas, crea una fila por cada tema que evaluaste, incluidos los descartados. Es la bitácora de selección que permite auditar el criterio en treinta segundos.
 
 - **Descartados:** Estado = «Evaluado — descartado», «Pasa el filtro» sin marcar, y la razón en una línea en «Razón de descarte» (qué puerta falló, o «Fuera del enfoque de Moneta»).
-- **Piezas producidas:** Estado = «Por verificar», «Pasa el filtro» marcado. En el cuerpo de la página va un encabezado «Ficha» y debajo la ficha JSON completa, en un solo bloque de código JSON, exactamente como pasó el chequeo. El verificador y el de diseño trabajan solo con ese bloque. Llena Sección (con los nombres de Moneta; si la opción no existe en la base, créala), Empresa o tema, Cifra protagonista, **Cifras por verificar** (qué confirmar y contra qué fuente), Fuentes primarias, Investigación madre (si es derivada) y Producida (la fecha de hoy).
+- **Piezas producidas:** Estado = «Por verificar», «Pasa el filtro» marcado. En el cuerpo de la página va un encabezado «Ficha» y debajo la ficha JSON completa, en un solo bloque de código JSON, exactamente como pasó el chequeo. El verificador y el de diseño trabajan solo con ese bloque. Llena Sección (con los nombres de Moneta; si la opción no existe en la base, créala), Empresa o tema, Cifra protagonista, **Cifras por verificar** (qué confirmar y contra qué fuente), Fuentes primarias, Investigación madre (si es derivada), Producida (la fecha de hoy) y **Modelo** (qué pieza ganadora o carrusel modelo seguiste y qué tomaste de su forma, en una línea). Si la pieza prueba un experimento, agrégala a la relación «Piezas» de ese experimento, sin quitar las que ya tiene.
 - **Derivadas que no desarrollaste hoy:** una fila con Estado = «Inventario» y lo que sepas del ángulo. Los candidatos a entrevista van igual, con «Candidato a entrevista» al inicio del nombre.
 
 ## PASO 6 — Entrega el archivo
@@ -115,4 +126,4 @@ Escribe un archivo markdown en `/mnt/user-data/outputs/` llamado `moneta-AAAA-MM
 
 No hagas commit ni push al repositorio: las fichas oficiales son las de Notion.
 
-Cierra tu respuesta con un resumen de cinco líneas: cuántas piezas, de cuántas investigaciones, qué secciones, si pudiste leer los dos manuales y cualquier cosa que haya salido rara.
+Cierra tu respuesta con un resumen de cinco líneas: cuántas piezas, de cuántas investigaciones, qué secciones, si pudiste leer los dos manuales y la memoria, qué lecciones aplicaste y cualquier cosa que haya salido rara.
