@@ -66,7 +66,7 @@ Lee la página [Moneta · Objetivos y aprendizaje](https://app.notion.com/p/4449
 3. **Lo parecido:** antes de aceptar un tema, busca la empresa y dos palabras clave del ángulo en «Pieza», «Empresa o tema» y «Razón de descarte» (con LIKE). Si ya salió o ya se descartó por la misma razón, cambia de tema.
 4. **Experimentos abiertos** (`collection://444922db-826c-81cf-bf00-000b1eaee436`): Estado = «Abierto».
 
-Reparte la semana: cerca de 70 % de las piezas en lo que tiene Índice de 1.0 o más y 30 % en experimentos abiertos. Mientras una sección tenga menos de 3 piezas medidas a 7 días, no concluyas nada de ella. Si hoy todavía no hay piezas medidas, usa el carrusel modelo de `VOZ.md` y las lecciones, y dilo en el resumen.
+Reparte la semana: cerca de 70 % de las piezas en lo que tiene Índice de 1.0 o más y 30 % en experimentos abiertos. Mientras una sección tenga menos de 3 piezas medidas a 7 días, no concluyas nada de ella. El Índice se queda vacío mientras la cuenta tenga menos de unas 100 vistas por post: una pieza sin Índice no es ganadora ni perdedora. Si todavía no hay piezas con Índice, usa el carrusel modelo de `VOZ.md` y las lecciones, y dilo en el resumen.
 
 ## PASO 3 — Busca material
 

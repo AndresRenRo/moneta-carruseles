@@ -8,6 +8,7 @@ publicadas del mes) y cierra los experimentos que ya juntaron sus piezas. Nunca 
 Instagram no da, se queda vacío.
 
 Índice = views del post entre la mediana de views de sus 10 anteriores del mismo formato.
+Si esa mediana no llega a 100 vistas, el Índice se queda vacío: sería ruido.
 Usa las funciones de estadisticas.py y aprendizaje.py, con el token de Moneta (IG_TOKEN), que además
 de los permisos del publicador necesita instagram_manage_insights.
 
@@ -32,6 +33,7 @@ EXPERIMENTOS = os.environ.get("MONETA_EXPERIMENTOS") or "444922db-826c-81cf-bf00
 SEMANA = dt.timedelta(days=7)
 DOS_DIAS = dt.timedelta(hours=48)
 BASE_POSTS = 60
+MEDIANA_MINIMA = 100      # vistas: con una mediana menor, el Índice es ruido y se deja vacío
 log = base.log
 
 
@@ -60,6 +62,14 @@ def propiedades(s, indice, que_corte, enlace):
     props["Medido a"] = {"select": {"name": que_corte}}
     props["Enlace"] = {"url": enlace}
     return props
+
+
+def indice_confiable(views, indice):
+    """El Índice, o None si la mediana con la que se comparó (views / Índice) no llega a MEDIANA_MINIMA.
+    Pasar de 1 a 4 vistas no es un ganador."""
+    if not views or not indice or views / indice < MEDIANA_MINIMA * 0.995:
+        return None
+    return indice
 
 
 def fila_del_mes(filas, clave):
@@ -122,6 +132,7 @@ def main():
     base7 = {c: est.num(f, "Views") for c, f in filas.items() if est.sel(f, "Medido a") == "7 días"}
     idx = apr.indices([(m["id"], m["_t"], stats[m["id"]].get("views"), est.tipo(m),
                         base7.get(est.codigo(m.get("permalink")))) for m in posts])
+    idx = {k: indice_confiable(stats[k].get("views"), v) for k, v in idx.items()}
 
     escritas = 0
     for m in posts:

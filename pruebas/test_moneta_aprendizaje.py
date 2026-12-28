@@ -35,6 +35,12 @@ class Moneta(unittest.TestCase):
     def test_enlace_sale_de_notas(self):
         self.assertEqual(me.codigo_de_fila(pieza(1, "DhBbo87Dz0O")), "DhBbo87Dz0O")
 
+    def test_indice_con_pocas_vistas_es_ruido(self):
+        self.assertIsNone(me.indice_confiable(4, 4.0))            # caso real: diciembre de 2026
+        self.assertIsNone(me.indice_confiable(0, 0.0))
+        self.assertEqual(me.indice_confiable(400, 2.0), 2.0)
+        self.assertEqual(me.indice_confiable(333, 3.33), 3.33)    # el redondeo no lo descarta
+
     def test_experimento_solo_cuenta_7_dias(self):
         e = {"id": "e", "properties": {"Estado": {"select": {"name": "Abierto"}}, "Mínimo de piezas": {"number": 3},
              "Hipótesis": {"title": [{"plain_text": "H"}]}, "Piezas": {"relation": [{"id": f"p{i}"} for i in range(3)]}}}

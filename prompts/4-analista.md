@@ -16,6 +16,8 @@ Haz las cuentas con SQL o Python, nunca a ojo.
 
 Cuenta las piezas «Publicada» con «Medido a» = «7 días». Si las publicadas de hace más de 8 días siguen sin medir, el medidor está fallando: dilo primero en tu mensaje y no saques lecciones de números.
 
+Si las piezas están medidas pero sin Índice, la cuenta todavía no junta unas 100 vistas por post. Entonces el problema es de distribución, no de contenido: no saques lecciones de números, no evalúes secciones ni al juez, y dile a Andrés cuántas vistas por post hay y qué acción concreta traería a la primera gente.
+
 ## PASO 2 — Evalúa
 
 1. **Por sección:** número de piezas y mediana del Índice a 7 días de las últimas 8 semanas. Con 3 o más: insistir (1.0 o más), mantener (de 0.8 a 0.99) o soltar (menos de 0.8). Con menos de 3: «faltan datos».
