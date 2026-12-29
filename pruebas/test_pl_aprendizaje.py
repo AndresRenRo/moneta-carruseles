@@ -146,6 +146,22 @@ class Reglas(unittest.TestCase):
         self.assertEqual(len([a for a in av if "comenta" in a]), 1)     # «Comenta cuál…» no es aviso
 
 
+    def test_literatura_en_pantalla(self):
+        poema = ("Cuando oí al sabio astrónomo · Walt Whitman\nCuando oí al sabio astrónomo,\n"
+                 "cuando las pruebas, las cifras, se alinearon en columnas frente a mí,\n"
+                 "cuando me mostraron las cartas y los diagramas para sumarlos, dividirlos y medirlos,\n"
+                 "cuando, sentado, oí al astrónomo dar su clase entre muchos aplausos en el aula,\n"
+                 "qué pronto, sin poder explicarlo, me sentí cansado y enfermo,\n"
+                 "hasta que me levanté, me deslicé afuera y me fui a vagar solo\n"
+                 "en el místico aire húmedo de la noche, y de vez en cuando\n"
+                 "alcé la vista, en perfecto silencio, hacia las estrellas.")
+        texto = "\n---\n".join(["El otro poema que debes conocer si te gustó Breaking Bad"] + ["Lámina corta."] * 9 + [poema, "País Lector"])
+        f = {"Título": "El otro poema de Breaking Bad", "Autoría": "Automática", "Sección": "Literatura en pantalla",
+             "Texto": texto, "Caption": "Serie: Breaking Bad.", "Notas": "Fuentes: http://a"}
+        self.assertEqual(revisar.revisar(f)[0], [])                    # sin «Mándaselo» y con versos largos: OK
+        self.assertTrue(any("Mándaselo" in x for x in revisar.revisar(dict(f, Sección="Versos", Texto="Uno\n---\nDos\n---\nTres"))[0]))
+
+
 class Simulacion(unittest.TestCase):
     def setUp(self):
         import publicar as base
